@@ -1,0 +1,153 @@
+@import 'tailwindcss';
+
+/* Site tokens: burgundy, near-black and cream; the dark theme swaps page and ink */
+:root {
+  --page: #f4f0e8;
+  --ink: #171416;
+  --accent: #641f37;
+  --muted: #6e655f;
+  --work-bg: #171416;
+  --work-ink: #f4f0e8;
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --page: #171416;
+  --ink: #f4f0e8;
+  --accent: #b07a8c;
+  --muted: #ada39c;
+  --work-bg: #221d21;
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--page);
+  color: var(--ink);
+  font-family: 'Figtree Variable', ui-sans-serif, system-ui, sans-serif;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  z-index: 100;
+  top: -100px;
+  left: 16px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--page);
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+/* The light / dark switch, matching the hero's outlined pill */
+.theme-toggle {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid color-mix(in srgb, var(--ink) 40%, transparent);
+  border-radius: 50%;
+  color: var(--ink);
+  transition: border-color 0.3s, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.theme-toggle:hover {
+  border-color: var(--ink);
+  transform: rotate(-20deg);
+}
+
+.theme-icon {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s;
+}
+
+.theme-icon-sun {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.4);
+}
+
+:root[data-theme='dark'] .theme-icon-sun {
+  opacity: 1;
+  transform: none;
+}
+
+:root[data-theme='dark'] .theme-icon-moon {
+  opacity: 0;
+  transform: rotate(90deg) scale(0.4);
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* Selected work: a dark table for the project folders */
+.work {
+  background: var(--work-bg);
+  color: var(--work-ink);
+  padding-top: clamp(64px, 9vw, 128px);
+  scroll-margin-top: 0;
+}
+
+.work-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px 48px;
+  width: min(100% - 32px, 1360px);
+  margin: 0 auto clamp(8px, 2vw, 24px);
+}
+
+.work-head h2 {
+  font-family: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(44px, 8vw, 120px);
+  font-weight: 900;
+  line-height: 0.85;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.work-head p {
+  max-width: 32ch;
+  color: color-mix(in srgb, var(--work-ink) 80%, transparent);
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.work .ffl-root {
+  --ffl-font: 'Figtree Variable', ui-sans-serif, system-ui, sans-serif;
+  --ffl-display: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+}
+
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 24px max(16px, (100% - 1360px) / 2);
+  color: var(--muted);
+  font-size: 14px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
