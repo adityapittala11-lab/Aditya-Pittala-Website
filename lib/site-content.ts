@@ -59,36 +59,66 @@ export const LETTER: EliasLetter = {
   counter: 'Goal'
 }
 
-export const RIDGE_TANK_SHEETS: FolderSheet[] = [
+export type ProjectFile = {
+  id: string
+  step: string
+  period: string
+  title: string
+  subtitle: string
+  line: string
+  footer: string
+  intro: string
+  sheets: FolderSheet[]
+}
+
+// The journey, in order. Photos come from Aditya's Google Photos; posters are his own Ridge Tank designs
+export const PROJECTS: ProjectFile[] = [
   {
-    code: 'Sheet 01',
-    title: 'Turnout',
-    detail: 'Up from 40+ in October',
-    panel: { big: '60+', small: 'students at the November meeting', tone: 'burgundy' }
+    id: 'snap-freeze',
+    step: '01',
+    period: 'Freshman year',
+    title: 'Snap Freeze',
+    subtitle: 'DECA innovation plan',
+    line: 'Product concept · 2025–26',
+    footer: 'Concept and research',
+    intro: 'A slushy drink concept for DECA, built on research into supercooling and nucleation. It took me to DECA States.',
+    sheets: [
+      { image: '/work/snap-freeze-lineup.webp', alt: 'Six Snap Freeze tropical drink prototypes in a row beside a wooden Snap Freeze crate', code: 'Sheet 01', title: 'Prototype lineup', detail: 'Six tropical flavors' },
+      { image: '/work/snap-freeze-cans.webp', alt: 'Two pink dragon fruit Snap Freeze can designs', code: 'Sheet 02', title: 'Can design', detail: 'Packaging concepts' },
+      { image: '/work/snap-freeze-logo.webp', alt: 'Snap Freeze Tropical logo with palm leaves and icicle lettering', code: 'Sheet 03', title: 'Brand', detail: 'Snap Freeze Tropical' },
+      { code: 'Sheet 04', title: 'DECA States', detail: 'Freshman year', panel: { big: 'States', small: 'Advanced to the DECA state competition', tone: 'burgundy' } }
+    ]
   },
   {
-    code: 'Sheet 02',
-    title: 'Funding',
-    detail: 'Goal: up to $8,000 this year',
-    panel: { big: '$1.5K', small: 'raised from local sponsors so far', tone: 'paper' }
+    id: 'fbla',
+    step: '02',
+    period: 'Freshman year to now',
+    title: 'FBLA',
+    subtitle: 'Future Business Leaders of America',
+    line: 'Mountain Ridge chapter',
+    footer: 'Competitor and member',
+    intro: 'Competing in FBLA taught me how business works. I qualified for Nationals as a freshman, and the chapter later became Ridge Tank’s home.',
+    sheets: [
+      { image: '/work/fbla-stage.webp', alt: 'Aditya on stage at an FBLA conference receiving recognition', code: 'Sheet 01', title: 'On stage', detail: 'FBLA conference' },
+      { code: 'Sheet 02', title: 'Nationals', detail: 'Freshman year', panel: { big: 'Nats', small: 'Qualified for FBLA Nationals as a freshman', tone: 'ink' } },
+      { code: 'Sheet 03', title: 'Member of the Month', detail: 'November 2026', panel: { big: 'Nov', small: 'Named FBLA Member of the Month', tone: 'paper' } },
+      { image: '/work/ridge-tank-thank-you-fbla.webp', alt: 'Ridge Tank poster thanking the Mountain Ridge FBLA chapter for giving Ridge Tank a home', code: 'Sheet 04', title: 'Home chapter', detail: 'Where Ridge Tank lives' }
+    ]
   },
   {
-    code: 'Sheet 03',
-    title: 'Speakers',
-    detail: 'A founder at every meeting',
-    panel: {
-      lines: [
-        { name: 'Chaitanya NK', note: 'Co-founder and CEO, Track3D' },
-        { name: 'Sabin Lomac', note: 'Co-founder, Cousins Maine Lobster' }
-      ],
-      tone: 'ink'
-    }
-  },
-  {
-    code: 'Sheet 04',
-    title: 'In the news',
-    detail: 'Peoria Independent, Nov 2026',
-    panel: { big: 'Press', small: 'Shark Tank-style program taking off at Mountain Ridge High', tone: 'burgundy' },
-    link: { href: ARTICLE_URL, label: 'Read the article' }
+    id: 'ridge-tank',
+    step: '03',
+    period: 'October 2026 to now',
+    title: 'Ridge Tank',
+    subtitle: 'Student startup incubator',
+    line: 'Mountain Ridge FBLA · 2026',
+    footer: 'Founder and president',
+    intro: 'I launched Ridge Tank so students could pitch real business ideas to student Sharks and hear from real founders.',
+    sheets: [
+      { image: '/work/ridge-tank-meeting.webp', alt: 'A Ridge Tank meeting in the school media center with a guest speaker on the screens', code: 'Sheet 01', title: 'Meetings', detail: '60+ students in November' },
+      { image: '/work/ridge-tank-hoodie-sponsors.webp', alt: 'Ridge Tank poster thanking its hoodie sponsors', code: 'Sheet 02', title: 'Sponsors', detail: '$1,500 raised so far' },
+      { code: 'Sheet 03', title: 'Speakers', detail: 'A founder at every meeting', panel: { lines: [ { name: 'Chaitanya NK', note: 'Co-founder and CEO, Track3D' }, { name: 'Sabin Lomac', note: 'Co-founder, Cousins Maine Lobster' } ], tone: 'ink' } },
+      { code: 'Sheet 04', title: 'In the news', detail: 'Peoria Independent, Nov 2026', panel: { big: 'Press', small: 'Shark Tank-style program taking off at Mountain Ridge High', tone: 'burgundy' }, link: { href: ARTICLE_URL, label: 'Read the article' } }
+    ]
   }
 ]

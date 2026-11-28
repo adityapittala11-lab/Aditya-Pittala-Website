@@ -1,7 +1,7 @@
 import Elias from '@/components/ui/elias-author-hero'
 import FrostedFolderLookbook from '@/components/ui/frosted-folder-lookbook'
 import ThemeToggle from '@/components/theme-toggle'
-import { ARTICLE_URL, BOOKS, LETTER, RIDGE_TANK_SHEETS, RIDGE_TANK_URL } from '@/lib/site-content'
+import { ARTICLE_URL, BOOKS, LETTER, PROJECTS, RIDGE_TANK_URL } from '@/lib/site-content'
 
 export default function Home() {
   return (
@@ -52,18 +52,32 @@ export default function Home() {
         <section id='work' className='work' aria-labelledby='work-title'>
           <div className='work-head'>
             <h2 id='work-title'>Selected work</h2>
-            <p>Project files from things I’ve built. Open one to see inside. More files are on the way.</p>
+            <p>My journey so far, one project at a time. Open each file to see inside.</p>
           </div>
-          <FrostedFolderLookbook
-            title='Ridge Tank'
-            subtitle='Student startup incubator'
-            line='Mountain Ridge FBLA · 2026'
-            footer='Founder and president'
-            wordmark='AP'
-            sheets={RIDGE_TANK_SHEETS}
-            background='var(--work-bg)'
-            height='clamp(620px, 86svh, 820px)'
-          />
+          <ol className='journey'>
+            {PROJECTS.map(project => (
+              <li key={project.id} id={project.id} className='journey-step'>
+                <div className='journey-head'>
+                  <span className='journey-num'>{project.step}</span>
+                  <div>
+                    <p className='journey-period'>{project.period}</p>
+                    <h3>{project.title}</h3>
+                  </div>
+                  <p className='journey-intro'>{project.intro}</p>
+                </div>
+                <FrostedFolderLookbook
+                  title={project.title}
+                  subtitle={project.subtitle}
+                  line={project.line}
+                  footer={project.footer}
+                  wordmark='AP'
+                  sheets={project.sheets}
+                  background='var(--work-bg)'
+                  height='clamp(600px, 80svh, 760px)'
+                />
+              </li>
+            ))}
+          </ol>
         </section>
       </main>
       <footer className='site-footer'>

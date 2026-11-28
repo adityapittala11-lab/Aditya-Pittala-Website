@@ -131,6 +131,66 @@ body {
   line-height: 1.5;
 }
 
+.journey {
+  display: grid;
+  gap: clamp(24px, 4vw, 48px);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.journey-head {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: end;
+  gap: 8px 20px;
+  width: min(100% - 32px, 1360px);
+  margin: clamp(32px, 5vw, 64px) auto 0;
+  padding-top: 24px;
+  border-top: 1px solid color-mix(in srgb, var(--work-ink) 18%, transparent);
+}
+
+.journey-num {
+  font-family: 'Inter Variable', ui-sans-serif, sans-serif;
+  font-size: clamp(40px, 6vw, 80px);
+  font-weight: 900;
+  line-height: 0.8;
+  color: #9a6a78;
+}
+
+.journey-period {
+  color: color-mix(in srgb, var(--work-ink) 75%, transparent);
+  font-size: 14px;
+}
+
+.journey-head h3 {
+  font-family: 'Inter Variable', ui-sans-serif, sans-serif;
+  font-size: clamp(28px, 4vw, 48px);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.journey-intro {
+  grid-column: 1 / -1;
+  max-width: 60ch;
+  color: color-mix(in srgb, var(--work-ink) 85%, transparent);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+@media (min-width: 900px) {
+  .journey-head {
+    grid-template-columns: auto auto 1fr;
+  }
+
+  .journey-intro {
+    grid-column: 3;
+    justify-self: end;
+  }
+}
+
 .work .ffl-root {
   --ffl-font: 'Figtree Variable', ui-sans-serif, system-ui, sans-serif;
   --ffl-display: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
