@@ -30,17 +30,6 @@ export const BOOKS: EliasBook[] = [
     text: 'A slushy product concept for DECA, built on research into supercooling and nucleation.'
   },
   {
-    label: 'Side project',
-    title: 'Vajra',
-    coverLines: ['Vajra'],
-    topics: ['Python', 'Machine learning'],
-    art: 'days',
-    colors: { cover: '#efe7dc', type: '#171416', spine: '#641f37' },
-    chapter: 'Chapter one',
-    chapterTitle: 'The model',
-    text: 'A LightGBM model trained on SPY data since 2010 to study five-day moves. A learning project, not advice.'
-  },
-  {
     label: 'Competitions',
     title: 'FBLA',
     coverLines: ['FBLA'],
