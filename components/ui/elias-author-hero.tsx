@@ -299,9 +299,9 @@ const AuthorInkFilters = (props: SVGProps< SVGSVGElement >) => {
           values='0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0 0 0 1 0'
         />
         <feComponentTransfer>
-          <feFuncR type='table' tableValues='0.090 0.30 0.690 0.957' />
-          <feFuncG type='table' tableValues='0.078 0.07 0.280 0.941' />
-          <feFuncB type='table' tableValues='0.086 0.12 0.370 0.910' />
+          <feFuncR type='table' tableValues='0.090 0.090 0.300 0.690 0.800 0.880 0.920 0.950 0.957' />
+          <feFuncG type='table' tableValues='0.078 0.078 0.070 0.280 0.420 0.600 0.750 0.860 0.941' />
+          <feFuncB type='table' tableValues='0.086 0.086 0.120 0.370 0.500 0.640 0.760 0.840 0.910' />
         </feComponentTransfer>
       </filter>
 
