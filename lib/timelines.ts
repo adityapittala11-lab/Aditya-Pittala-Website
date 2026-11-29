@@ -166,11 +166,15 @@ export const TIMELINES: Timeline[] = [
     milestones: [
       {
         id: 'first-programs',
-        short: 'First programs',
+        short: 'Scratch',
         title: 'From Scratch to Python',
-        date: 'Under 12',
+        date: 'Ages 8–10',
         imageSlot: 6,
-        intro: 'I learned to code in Scratch, taught it to beginners, then switched to Python to build things that actually run.'
+        image: '/timeline/6.webp',
+        imageAlt: 'Title screen of Pong Pro, a Scratch game Aditya made, with Play and Easy buttons',
+        intro: 'I built 50+ Scratch projects (animations, games and stories), taught beginners, then moved to Python.',
+        metrics: [{ value: '50+', label: 'Scratch projects' }],
+        details: ['Pong Pro, one of my Scratch games, is pictured.']
       },
       {
         id: 'research-pipeline',
@@ -178,13 +182,16 @@ export const TIMELINES: Timeline[] = [
         title: 'A Python research pipeline',
         date: 'Age 12 onward',
         imageSlot: 7,
+        image: '/timeline/7.webp',
+        imageAlt: 'SHAP summary plot showing how much each feature pushed the model’s predictions up or down',
         intro: 'The system that pulls price history, cleans it, builds features and tests thousands of strategies automatically.',
         metrics: [{ value: '50+', label: 'indicators calculated' }],
         details: [
           'Downloads and cleans historical data.',
           'Calculates indicators and engineered features.',
           'Runs rolling-window training and testing.',
-          'Scales up to evaluate thousands of strategy setups.'
+          'Scales up to evaluate thousands of strategy setups.',
+          'Uses SHAP values to show how each feature pushed a prediction up or down (pictured).'
         ]
       },
       {
@@ -192,6 +199,8 @@ export const TIMELINES: Timeline[] = [
         short: 'Vajra (ML)',
         title: 'Vajra, a LightGBM model',
         imageSlot: 8,
+        image: '/timeline/8.webp',
+        imageAlt: 'Bar chart of the features the model relied on most, averaged across rolling windows: ADX, on-balance volume and accumulation/distribution lead',
         intro: 'A gradient-boosted model of about 350 decision trees that vote together on each prediction.',
         metrics: [
           { value: '~350', label: 'decision trees' },
@@ -206,7 +215,10 @@ export const TIMELINES: Timeline[] = [
         id: 'vajra-obsidian',
         short: 'Mapping Vajra',
         title: 'Mapping Vajra in Obsidian',
+        date: 'Age 15',
         imageSlot: 18,
+        image: '/timeline/18.webp',
+        imageAlt: 'Obsidian 3D graph view of the Vajra model: thousands of nodes branching out from a dense center',
         intro: 'I turned Vajra’s trees into a linked map in Obsidian, so I could see how the model actually branches instead of treating it as a black box.',
         metrics: [{ value: '1,000s', label: 'of decision nodes mapped' }],
         details: [

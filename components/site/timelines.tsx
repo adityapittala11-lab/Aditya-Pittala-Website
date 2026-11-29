@@ -306,7 +306,10 @@ function MilestoneDetail({ milestone }: { milestone: Milestone }) {
               exit={{ opacity: 0, transition: reduce ? { duration: 0 } : { duration: 0.4, delay: 0.3 } }}
               transition={reduce ? { duration: 0 } : { duration: 0.85, ease: EASE }}
             >
-              <img src={milestone.image} alt={milestone.imageAlt ?? ''} loading='lazy' decoding='async' />
+              <a href={milestone.image} target='_blank' rel='noopener noreferrer' className='tl-visual-link'>
+                <img src={milestone.image} alt={milestone.imageAlt ?? ''} loading='lazy' decoding='async' />
+                <span className='sr-only'> (open full size in a new tab)</span>
+              </a>
             </m.div>
           </AnimatePresence>
         </div>
