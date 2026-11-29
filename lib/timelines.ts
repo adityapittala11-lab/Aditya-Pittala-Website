@@ -66,6 +66,8 @@ export const TIMELINES: Timeline[] = [
         title: 'Where it started',
         date: 'Age 9',
         imageSlot: 1,
+        image: '/timeline/1.webp',
+        imageAlt: 'Aditya as a kid at his desk, giving a thumbs-up in front of two monitors full of stock charts',
         intro: 'I began reading about markets on my own, kept a research log and ran a $1,000 paper-trading account.',
         metrics: [
           { value: '~30', label: 'stock research entries' },
