@@ -1,133 +1,161 @@
 'use client'
 
 /**
- * Five stacked, interactive timelines. Each milestone is a tab: clicking it (or using the arrow keys) shows its
- * story in the detail panel beneath. Motion uses the same library and ease as the hero (motion/react,
- * [0.16, 1, 0.3, 1]); the line fills as you scroll and reduced motion turns every transition off.
- *
- * Desktop: a horizontal track with the panel below it and a pointer under the selected milestone.
- * Phones: a vertical track; the panel opens directly under the selected milestone (CSS `order`).
+ * Five timelines as a compact accordion: closed, all five fit on one screen; clicking a row opens its track and
+ * the selected milestone. Motion reuses the hero's vocabulary: letters rising out of a mask, lines written in
+ * from the top, a rule drawn left to right, and the same [0.16, 1, 0.3, 1] ease.
  */
 
-import { useId, useRef, useState } from 'react'
+import { Fragment, useEffect, useId, useRef, useState } from 'react'
 import type { CSSProperties, KeyboardEvent } from 'react'
-import {
-  AnimatePresence,
-  domAnimation,
-  LazyMotion,
-  m,
-  useInView,
-  useMotionValueEvent,
-  useReducedMotion,
-  useScroll,
-  useSpring
-} from 'motion/react'
+import { AnimatePresence, domAnimation, LazyMotion, m, useInView, useReducedMotion } from 'motion/react'
 import { ArrowUpRightIcon } from 'lucide-react'
 import type { Milestone, Timeline } from '@/lib/timelines'
 import './timelines.css'
 
 const EASE = [0.16, 1, 0.3, 1] as const
+const LETTER_STAGGER = 0.028
 
 const STATUS_LABEL = { planned: 'Planned', 'in-progress': 'In progress' } as const
 
-// Lines of text are written in from the top, like the hero's introduction
 const WRITTEN = {
   hidden: { opacity: 0, transform: 'translateY(0.45em)', clipPath: 'inset(0% 0% 100% 0%)' },
   shown: { opacity: 1, transform: 'translateY(0em)', clipPath: 'inset(-20% -5% -35% -5%)' }
 }
 
-const pad = (value: number) => String(value).padStart(2, '0')
+const useT = () => {
+  const reduce = useReducedMotion() ?? false
+
+  return {
+    reduce,
+    t: (delay: number, duration = 0.9) => (reduce ? { duration: 0 } : { delay, duration, ease: EASE })
+  }
+}
+
+/** The hero name's reveal: every letter rises out of its own mask, one after another */
+function Letters({ text, play, delay = 0 }: { text: string; play: boolean; delay?: number }) {
+  const { t } = useT()
+  let order = 0
+
+  return (
+    <>
+      <span className='sr-only'>{text}</span>
+      <span aria-hidden>
+        {text.split(' ').map((word, w) => (
+          <Fragment key={`${word}-${w}`}>
+          {w > 0 && ' '}
+          <span className='tl-word'>
+            {[...word].map((letter, i) => {
+              const at = order++
+
+              return (
+                <span key={i} className='tl-letter-mask'>
+                  <m.span
+                    className='inline-block'
+                    initial={{ transform: 'translateY(105%)' }}
+                    animate={play ? { transform: 'translateY(0%)' } : undefined}
+                    transition={t(delay + at * LETTER_STAGGER, 1.05)}
+                  >
+                    {letter}
+                  </m.span>
+                </span>
+              )
+            })}
+          </span>
+          </Fragment>
+        ))}
+      </span>
+    </>
+  )
+}
+
+const yearsOf = (timeline: Timeline) => {
+  const years = timeline.milestones.map(item => item.date.match(/\d{4}/)?.[0]).filter(Boolean) as string[]
+
+  if (!years.length) return ''
+  const first = years[0]
+  const last = years[years.length - 1]
+
+  return first === last ? first : `${first}–${last}`
+}
 
 export default function Timelines({ timelines }: { timelines: Timeline[] }) {
-  const reduce = useReducedMotion() ?? false
+  const { t } = useT()
   const headRef = useRef< HTMLDivElement >(null)
-  const headIn = useInView(headRef, { once: true, amount: 0.4 })
-  const t = (delay: number, duration = 0.9) => (reduce ? { duration: 0 } : { delay, duration, ease: EASE })
+  const listRef = useRef< HTMLOListElement >(null)
+  const headIn = useInView(headRef, { once: true, amount: 0.5 })
+  const listIn = useInView(listRef, { once: true, amount: 0.2 })
+  const [open, setOpen] = useState< string | null >(null)
 
   return (
     <LazyMotion features={domAnimation}>
       <section id='timeline' data-slot='elias' className='tl-section' aria-labelledby='timeline-title'>
-        <div ref={headRef} className='tl-wrap tl-section-head'>
-          <m.h2
-            id='timeline-title'
-            className='tl-section-title'
-            initial={WRITTEN.hidden}
-            animate={headIn ? WRITTEN.shown : undefined}
-            transition={t(0)}
-          >
-            The full story
-          </m.h2>
+        <div ref={headRef} className='tl-wrap tl-head'>
+          <h2 id='timeline-title' className='tl-heading'>
+            <Letters text='The full story' play={headIn} />
+          </h2>
           <m.p
-            className='tl-section-intro'
-            initial={{ opacity: 0, transform: 'translateY(12px)' }}
+            className='tl-heading-note'
+            initial={{ opacity: 0, transform: 'translateY(10px)' }}
             animate={headIn ? { opacity: 1, transform: 'translateY(0px)' } : undefined}
-            transition={t(0.15)}
+            transition={t(0.45)}
           >
-            Five timelines, one person. Click any point to see what happened.
+            Five parts of what I do. Open one to walk through it.
           </m.p>
-          <nav aria-label='Timelines' className='tl-index'>
-            <ol>
-              {timelines.map((timeline, index) => (
-                <m.li
-                  key={timeline.id}
-                  initial={{ opacity: 0, transform: 'translateY(10px)' }}
-                  animate={headIn ? { opacity: 1, transform: 'translateY(0px)' } : undefined}
-                  transition={t(0.25 + index * 0.07, 0.7)}
-                >
-                  <a href={`#tl-${timeline.id}`}>
-                    <span className='tl-index-num'>{pad(index + 1)}</span>
-                    <span>{timeline.title}</span>
-                  </a>
-                </m.li>
-              ))}
-            </ol>
-          </nav>
         </div>
 
-        {timelines.map((timeline, index) => (
-          <TimelineBlock key={timeline.id} timeline={timeline} index={index} last={index === timelines.length - 1} />
-        ))}
+        <ol ref={listRef} className='tl-wrap tl-list'>
+          {timelines.map((timeline, index) => (
+            <TimelineRow
+              key={timeline.id}
+              timeline={timeline}
+              index={index}
+              play={listIn}
+              open={open === timeline.id}
+              onToggle={() => setOpen(current => (current === timeline.id ? null : timeline.id))}
+            />
+          ))}
+        </ol>
       </section>
     </LazyMotion>
   )
 }
 
-function TimelineBlock({ timeline, index, last }: { timeline: Timeline; index: number; last: boolean }) {
+function TimelineRow({
+  timeline,
+  index,
+  play,
+  open,
+  onToggle
+}: {
+  timeline: Timeline
+  index: number
+  play: boolean
+  open: boolean
+  onToggle: () => void
+}) {
   const { milestones } = timeline
   const n = milestones.length
-  const reduce = useReducedMotion() ?? false
+  const { reduce, t } = useT()
   const uid = useId().replace(/:/g, '')
-
   const [selected, setSelected] = useState(0)
-  const [reached, setReached] = useState(reduce ? n : 0)
-
-  const blockRef = useRef< HTMLDivElement >(null)
-  const trackRef = useRef< HTMLDivElement >(null)
-  const connectorRef = useRef< HTMLDivElement >(null)
+  const rowRef = useRef< HTMLLIElement >(null)
   const tabRefs = useRef< (HTMLButtonElement | null)[] >([])
 
-  const inView = useInView(blockRef, { once: true, amount: 0.15 })
+  // Bring the opened row to the top so the whole timeline sits on screen
+  useEffect(() => {
+    if (!open || !rowRef.current) return
+    const id = window.setTimeout(() => {
+      rowRef.current?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' })
+    }, reduce ? 0 : 380)
 
-  // The line fills as the track scrolls through the screen; points light up as the fill reaches them
-  const { scrollYProgress } = useScroll({ target: trackRef, offset: ['start 85%', 'end 55%'] })
-  const fill = useSpring(scrollYProgress, { stiffness: 120, damping: 30, mass: 0.4 })
-
-  useMotionValueEvent(fill, 'change', value => {
-    const next = Math.min(n, Math.floor(value * n + 0.5))
-
-    if (next > reached) setReached(next)
-  })
-
-  // The connector to the next timeline draws itself as it scrolls past
-  const { scrollYProgress: connectorProgress } = useScroll({ target: connectorRef, offset: ['start 90%', 'end 60%'] })
-
-  const t = (delay: number, duration = 0.9) => (reduce ? { duration: 0 } : { delay, duration, ease: EASE })
+    return () => window.clearTimeout(id)
+  }, [open, reduce])
 
   const select = (next: number, focus = false) => {
     const clamped = (next + n) % n
 
     setSelected(clamped)
-
     if (focus) tabRefs.current[clamped]?.focus()
   }
 
@@ -147,140 +175,149 @@ function TimelineBlock({ timeline, index, last }: { timeline: Timeline; index: n
     }
   }
 
-  const milestone = milestones[selected]
+  const bodyId = `tl-body-${uid}`
   const panelId = `tl-panel-${uid}`
+  const base = 0.1 + index * 0.08
 
   return (
-    <article
-      ref={blockRef}
-      id={`tl-${timeline.id}`}
-      className='tl-block'
-      aria-labelledby={`tl-title-${uid}`}
-      style={{ '--n': n, '--sel': selected } as CSSProperties}
-    >
-      <header className='tl-wrap tl-head'>
-        <m.span
-          aria-hidden
-          className='tl-num'
-          initial={{ opacity: 0, transform: 'translateY(30%)' }}
-          animate={inView ? { opacity: 1, transform: 'translateY(0%)' } : undefined}
-          transition={t(0, 1.05)}
-        >
-          {pad(index + 1)}
-        </m.span>
-        <div>
-          <m.h3
-            id={`tl-title-${uid}`}
-            className='tl-title'
+    <li ref={rowRef} id={`tl-${timeline.id}`} className={`tl-row${open ? ' is-open' : ''}`}>
+      {/* Each row's top rule is drawn left to right, like the hero's */}
+      <m.span
+        aria-hidden
+        className='tl-rule'
+        initial={{ transform: 'scaleX(0)' }}
+        animate={play ? { transform: 'scaleX(1)' } : undefined}
+        transition={t(base, 1.1)}
+      />
+
+      <h3 className='tl-row-heading'>
+        <button type='button' className='tl-toggle' aria-expanded={open} aria-controls={bodyId} onClick={onToggle}>
+          <m.span
+            className='tl-row-num'
             initial={WRITTEN.hidden}
-            animate={inView ? WRITTEN.shown : undefined}
-            transition={t(0.1)}
+            animate={play ? WRITTEN.shown : undefined}
+            transition={t(base + 0.05)}
           >
-            {timeline.title}
-          </m.h3>
-          <m.p
-            className='tl-intro'
-            initial={{ opacity: 0, transform: 'translateY(12px)' }}
-            animate={inView ? { opacity: 1, transform: 'translateY(0px)' } : undefined}
-            transition={t(0.3)}
+            {String(index + 1).padStart(2, '0')}
+          </m.span>
+          <span className='tl-row-title'>
+            <Letters text={timeline.title} play={play} delay={base + 0.1} />
+          </span>
+          <m.span
+            className='tl-row-meta'
+            initial={{ opacity: 0, transform: 'translateY(10px)' }}
+            animate={play ? { opacity: 1, transform: 'translateY(0px)' } : undefined}
+            transition={t(base + 0.4)}
           >
-            {timeline.intro}
-          </m.p>
-        </div>
-      </header>
+            <span className='tl-row-dots' aria-hidden>
+              {milestones.map(item => (
+                <span key={item.id} />
+              ))}
+            </span>
+            <span>{yearsOf(timeline) || `${n} moments`}</span>
+          </m.span>
+          <span aria-hidden className='tl-plus' />
+        </button>
+      </h3>
 
-      <div ref={trackRef} className='tl-wrap tl-grid'>
-        {/* The track's line: a quiet base and the burgundy fill drawn by scroll */}
-        <span aria-hidden className='tl-line'>
-          <m.span className='tl-fill tl-fill-x' style={{ scaleX: reduce ? 1 : fill }} />
-          <m.span className='tl-fill tl-fill-y' style={{ scaleY: reduce ? 1 : fill }} />
-        </span>
-
-        <div role='tablist' aria-label={`${timeline.title} milestones`} aria-orientation='horizontal' className='tl-tabs'>
-          {milestones.map((item, position) => {
-            const active = position === selected
-
-            return (
-              <m.button
-                key={item.id}
-                ref={element => {
-                  tabRefs.current[position] = element
-                }}
-                type='button'
-                role='tab'
-                id={`tl-tab-${uid}-${position}`}
-                aria-selected={active}
-                aria-controls={panelId}
-                tabIndex={active ? 0 : -1}
-                className={`tl-tab${active ? ' is-active' : ''}${position < reached ? ' is-reached' : ''}`}
-                style={{ order: position * 2 }}
-                onClick={() => select(position)}
-                onKeyDown={handleKey}
-                initial={{ opacity: 0, transform: 'translateY(14px)' }}
-                animate={inView ? { opacity: 1, transform: 'translateY(0px)' } : undefined}
-                transition={t(0.35 + position * 0.08, 0.8)}
+      <AnimatePresence initial={false}>
+        {open && (
+          <m.div
+            key='body'
+            id={bodyId}
+            className='tl-body'
+            initial={{ height: 0 }}
+            animate={{ height: 'auto' }}
+            exit={{ height: 0 }}
+            transition={reduce ? { duration: 0 } : { duration: 0.7, ease: EASE }}
+          >
+            <div className='tl-body-inner' style={{ '--n': n, '--sel': selected } as CSSProperties}>
+              <m.p
+                className='tl-row-intro'
+                initial={{ opacity: 0, transform: 'translateY(10px)' }}
+                animate={{ opacity: 1, transform: 'translateY(0px)' }}
+                transition={t(0.15)}
               >
-                <span aria-hidden className='tl-dot'>
-                  <span className='tl-dot-core' />
-                </span>
-                <span className='tl-tab-text'>
-                  <span className='tl-tab-date'>{item.date}</span>
-                  <span className='tl-tab-title'>{item.short}</span>
-                </span>
-              </m.button>
-            )
-          })}
-        </div>
+                {timeline.intro}
+              </m.p>
 
-        <m.div
-          id={panelId}
-          role='tabpanel'
-          aria-labelledby={`tl-tab-${uid}-${selected}`}
-          tabIndex={0}
-          className='tl-panel'
-          style={{ order: selected * 2 + 1 }}
-          initial={{ opacity: 0, transform: 'translateY(24px)' }}
-          animate={inView ? { opacity: 1, transform: 'translateY(0px)' } : undefined}
-          transition={t(0.55, 1)}
-        >
-          <span aria-hidden className='tl-pointer' />
-          <MilestoneDetail milestone={milestone} reduce={reduce} />
-        </m.div>
-      </div>
+              <div className='tl-scroll'>
+              <div className='tl-track'>
+                <m.span
+                  aria-hidden
+                  className='tl-track-line'
+                  initial={{ transform: 'scaleX(0)' }}
+                  animate={{ transform: 'scaleX(1)' }}
+                  transition={t(0.2, 1.1)}
+                />
+                <m.span aria-hidden className='tl-track-fill' animate={{ transform: `scaleX(${n > 1 ? selected / (n - 1) : 1})` }} transition={t(0, 0.8)} />
 
-      {!last && (
-        <div ref={connectorRef} aria-hidden className='tl-wrap tl-connector'>
-          <m.span className='tl-connector-line' style={{ scaleY: reduce ? 1 : connectorProgress }} />
-        </div>
-      )}
-    </article>
+                <div role='tablist' aria-label={`${timeline.title} milestones`} className='tl-tabs'>
+                  {milestones.map((item, position) => {
+                    const active = position === selected
+
+                    return (
+                      <m.button
+                        key={item.id}
+                        ref={element => {
+                          tabRefs.current[position] = element
+                        }}
+                        type='button'
+                        role='tab'
+                        id={`tl-tab-${uid}-${position}`}
+                        aria-selected={active}
+                        aria-controls={panelId}
+                        tabIndex={active ? 0 : -1}
+                        className={`tl-tab${active ? ' is-active' : ''}${position < selected ? ' is-past' : ''}`}
+                        onClick={() => select(position)}
+                        onKeyDown={handleKey}
+                        initial={{ opacity: 0, transform: 'translateY(10px)' }}
+                        animate={{ opacity: 1, transform: 'translateY(0px)' }}
+                        transition={t(0.3 + position * 0.06, 0.8)}
+                      >
+                        <span aria-hidden className='tl-dot' />
+                        <span className='tl-tab-date'>{item.date}</span>
+                        <span className='tl-tab-title'>{item.short}</span>
+                      </m.button>
+                    )
+                  })}
+                </div>
+              </div>
+              </div>
+
+              <div id={panelId} role='tabpanel' aria-labelledby={`tl-tab-${uid}-${selected}`} tabIndex={0} className='tl-panel'>
+                <MilestoneDetail milestone={milestones[selected]} />
+              </div>
+            </div>
+          </m.div>
+        )}
+      </AnimatePresence>
+    </li>
   )
 }
 
-function MilestoneDetail({ milestone, reduce }: { milestone: Milestone; reduce: boolean }) {
-  const t = (delay: number, duration = 0.7) => (reduce ? { duration: 0 } : { delay, duration, ease: EASE })
-  const rise = { opacity: 0, transform: 'translateY(14px)' }
+function MilestoneDetail({ milestone }: { milestone: Milestone }) {
+  const { reduce, t } = useT()
+  const rise = { opacity: 0, transform: 'translateY(10px)' }
   const settled = { opacity: 1, transform: 'translateY(0px)' }
 
   return (
     <div className='tl-detail'>
-      {/* The visual swaps by wiping the new one in from the left over the old one */}
       <div className='tl-visual'>
         <AnimatePresence initial={false}>
           <m.div
             key={milestone.id}
             className='tl-visual-layer'
-            initial={{ clipPath: 'inset(0% 100% 0% 0%)', scale: 1.04 }}
-            animate={{ clipPath: 'inset(0% 0% 0% 0%)', scale: 1 }}
-            exit={{ opacity: 0, transition: reduce ? { duration: 0 } : { duration: 0.5, delay: 0.25 } }}
-            transition={reduce ? { duration: 0 } : { duration: 0.8, ease: EASE }}
+            initial={{ clipPath: 'inset(100% 0% 0% 0%)' }}
+            animate={{ clipPath: 'inset(0% 0% 0% 0%)' }}
+            exit={{ opacity: 0, transition: reduce ? { duration: 0 } : { duration: 0.4, delay: 0.3 } }}
+            transition={reduce ? { duration: 0 } : { duration: 0.85, ease: EASE }}
           >
             {milestone.image ? (
               <img src={milestone.image} alt={milestone.imageAlt ?? ''} loading='lazy' decoding='async' />
             ) : (
               <div className='tl-placeholder' role='img' aria-label={`Photo coming soon for ${milestone.title}`}>
-                <span className='tl-placeholder-label'>Image {milestone.imageSlot}</span>
-                <span className='tl-placeholder-note'>{milestone.title}</span>
+                <span>Image {milestone.imageSlot}</span>
               </div>
             )}
           </m.div>
@@ -291,56 +328,54 @@ function MilestoneDetail({ milestone, reduce }: { milestone: Milestone; reduce: 
         <m.div
           key={milestone.id}
           className='tl-copy'
-          exit={{ opacity: 0, transform: 'translateY(-8px)', transition: reduce ? { duration: 0 } : { duration: 0.2 } }}
+          exit={{ opacity: 0, transition: reduce ? { duration: 0 } : { duration: 0.18 } }}
         >
-          <m.p className='tl-meta' initial={rise} animate={settled} transition={t(0.05)}>
-            <span>{milestone.date}</span>
+          <m.p className='tl-meta' initial={WRITTEN.hidden} animate={WRITTEN.shown} transition={t(0)}>
+            {milestone.date}
             {milestone.status && milestone.status !== 'done' && (
               <span className='tl-status'>{STATUS_LABEL[milestone.status]}</span>
             )}
           </m.p>
-          <m.h4 className='tl-detail-title' initial={WRITTEN.hidden} animate={WRITTEN.shown} transition={t(0.1, 0.9)}>
-            {milestone.title}
-          </m.h4>
-          <m.p className='tl-lead' initial={rise} animate={settled} transition={t(0.2)}>
+          <h4 className='tl-detail-title'>
+            <Letters text={milestone.title} play delay={0.05} />
+          </h4>
+          <m.hr
+            className='tl-detail-rule'
+            initial={{ transform: 'scaleX(0)' }}
+            animate={{ transform: 'scaleX(1)' }}
+            transition={t(0.35, 0.9)}
+          />
+          <m.p className='tl-lead' initial={rise} animate={settled} transition={t(0.4)}>
             {milestone.intro}
           </m.p>
 
-          {milestone.metrics && (
-            <dl className='tl-metrics'>
-              {milestone.metrics.map((metric, position) => (
-                <m.div
-                  key={metric.label}
-                  className='tl-metric'
-                  initial={{ opacity: 0, transform: 'translateY(18px) scale(0.98)' }}
-                  animate={{ opacity: 1, transform: 'translateY(0px) scale(1)' }}
-                  transition={t(0.3 + position * 0.08)}
-                >
-                  <dt>{metric.label}</dt>
-                  <dd>{metric.value}</dd>
-                  {metric.note && <dd className='tl-metric-note'>{metric.note}</dd>}
-                </m.div>
-              ))}
-            </dl>
-          )}
-
-          <m.div className='tl-body' initial={rise} animate={settled} transition={t(0.4)}>
+          <m.div className='tl-text' initial={rise} animate={settled} transition={t(0.5)}>
             {milestone.body.map(paragraph => (
               <p key={paragraph.slice(0, 32)}>{paragraph}</p>
             ))}
+            {milestone.context?.map(line => (
+              <p key={line} className='tl-context'>
+                {line}
+              </p>
+            ))}
           </m.div>
 
-          {milestone.context && (
-            <m.ul className='tl-context' initial={rise} animate={settled} transition={t(0.5)}>
-              {milestone.context.map(line => (
-                <li key={line}>{line}</li>
-              ))}
-            </m.ul>
-          )}
-
-          {milestone.links && (
-            <m.div className='tl-links' initial={rise} animate={settled} transition={t(0.55)}>
-              {milestone.links.map(link => (
+          {(milestone.metrics || milestone.links) && (
+            <m.div className='tl-foot' initial={rise} animate={settled} transition={t(0.6)}>
+              {milestone.metrics && (
+                <dl className='tl-metrics'>
+                  {milestone.metrics.map(metric => (
+                    <div key={metric.label} className='tl-metric'>
+                      <dt>
+                        {metric.label}
+                        {metric.note && <span className='tl-metric-note'> ({metric.note.toLowerCase()})</span>}
+                      </dt>
+                      <dd>{metric.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
+              {milestone.links?.map(link => (
                 <a key={link.href} href={link.href} target='_blank' rel='noopener noreferrer' className='ea-cta ea-cta-diagonal'>
                   <span className='ea-cta-label'>{link.label}</span>
                   <span aria-hidden className='ea-cta-mark'>
