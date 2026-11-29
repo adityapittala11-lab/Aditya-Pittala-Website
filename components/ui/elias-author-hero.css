@@ -118,7 +118,7 @@
 .ea-nav {
   container-type: inline-size;
   display: grid;
-  grid-template-columns: repeat(4, auto);
+  grid-template-columns: repeat(var(--ea-nav-count, 4), auto);
   justify-content: space-between;
   align-items: center;
   row-gap: 6px;

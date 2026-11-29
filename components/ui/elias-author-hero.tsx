@@ -875,7 +875,7 @@ const HeroNavbar = () => {
 
   return (
     <header className='ea-wrap'>
-      <nav aria-label='Main' className='ea-nav'>
+      <nav aria-label='Main' className='ea-nav' style={{ ['--ea-nav-count' as string]: left.length + right.length }}>
         <a
           href={BRAND.href}
           className='ea-nav-logo font-ea-display text-ea-accent overflow-y-clip leading-none font-black tracking-[-0.045em] uppercase'

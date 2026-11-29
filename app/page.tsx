@@ -1,6 +1,8 @@
 import Elias from '@/components/ui/elias-author-hero'
 import FrostedFolderLookbook from '@/components/ui/frosted-folder-lookbook'
 import ThemeToggle from '@/components/theme-toggle'
+import Timelines from '@/components/site/timelines'
+import { TIMELINES } from '@/lib/timelines'
 import { ARTICLE_URL, BOOKS, LETTER, PROJECTS, RIDGE_TANK_URL } from '@/lib/site-content'
 
 export default function Home() {
@@ -15,7 +17,8 @@ export default function Home() {
           navLinks={{
             left: [
               { label: 'Home', href: '#top', active: true },
-              { label: 'Work', href: '#work' }
+              { label: 'Work', href: '#work' },
+              { label: 'Story', href: '#timeline' }
             ],
             right: [
               { label: 'Press', href: ARTICLE_URL },
@@ -79,6 +82,8 @@ export default function Home() {
             ))}
           </ol>
         </section>
+
+        <Timelines timelines={TIMELINES} />
       </main>
       <footer className='site-footer'>
         <span>adityapittala.com</span>
