@@ -192,15 +192,26 @@ export const TIMELINES: Timeline[] = [
         short: 'Vajra (ML)',
         title: 'Vajra, a LightGBM model',
         imageSlot: 8,
-        intro: 'A gradient-boosted model of about 350 decision trees. I mapped its structure to see what it actually learned.',
+        intro: 'A gradient-boosted model of about 350 decision trees that vote together on each prediction.',
         metrics: [
           { value: '~350', label: 'decision trees' },
-          { value: '1,000s', label: 'of decision nodes' }
+          { value: 'Dozens', label: 'of candidate features tested' }
         ],
         details: [
           'Tested dozens of candidate features to find which ones help.',
-          'Visualized every tree’s branches in Obsidian.',
           'Ran experiments on how reliable its predictions are.'
+        ]
+      },
+      {
+        id: 'vajra-obsidian',
+        short: 'Mapping Vajra',
+        title: 'Mapping Vajra in Obsidian',
+        imageSlot: 18,
+        intro: 'I turned Vajra’s trees into a linked map in Obsidian, so I could see how the model actually branches instead of treating it as a black box.',
+        metrics: [{ value: '1,000s', label: 'of decision nodes mapped' }],
+        details: [
+          'Obsidian’s graph view shows the whole model structure at once.',
+          'I used it to study how the model’s size and structure relate to how well it predicts.'
         ]
       },
       {
