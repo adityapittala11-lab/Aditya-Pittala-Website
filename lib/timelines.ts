@@ -57,8 +57,8 @@ export const TIMELINES: Timeline[] = [
   {
     id: 'finance',
     title: 'Quant Research & Finance',
-    intro: 'I started studying markets at nine. Now I build models that try to predict them, and I test them on data they have never seen.',
-    highlight: '~65% accuracy on unseen data',
+    intro: 'I started studying markets at nine. Now I build trading models and make them prove themselves against a simple baseline on data they have never seen.',
+    highlight: '~10,000 strategy setups tested',
     milestones: [
       {
         id: 'start',
@@ -81,20 +81,23 @@ export const TIMELINES: Timeline[] = [
       {
         id: 'prediction-model',
         short: 'First prediction model',
-        title: 'My first market prediction model',
+        title: 'My first model, and what it taught me',
         date: 'Ages 12–13',
         imageSlot: 2,
-        intro: 'A machine-learning model in Python that reads 50+ technical indicators and predicts which way the market moves next.',
+        image: '/timeline/2.webp',
+        imageAlt: 'Python code for a rolling-window test: train on the past three years, skip four days, test on the next month, then compare against a baseline',
+        intro: 'A LightGBM model that used 50+ indicators to predict SPY. My first version reported about 65%. When I rebuilt it properly at 15, the honest answer was no real edge.',
         metrics: [
-          { value: '~65%', label: 'directional accuracy on unseen data' },
-          { value: '50+', label: 'technical indicators as inputs' }
+          { value: '54.1%', label: 'accuracy on unseen months' },
+          { value: '54.4%', label: 'baseline: always guess “no”' },
+          { value: '133', label: 'rolling test windows, 2013–24' }
         ],
         details: [
-          'Trained on historical prices with engineered features.',
-          'Tested with rolling windows: train on one stretch of history, then score on the next stretch the model has never seen. The 65% comes from those unseen windows.',
-          'I also tracked where it failed, so I knew when not to trust it.'
+          'Each window trains on the past three years, skips four days, then tests on the next month the model has never seen.',
+          'The rebuild fixed three mistakes in my original code: a leak between training and test days, future data filled backward into the past, and no baseline to compare against.',
+          'Lesson: a high number means nothing until you compare it with the dumb answer. Every model I build now has to beat a baseline first.'
         ],
-        notes: ['Measured on historical data the model never trained on, not on live trades.']
+        notes: ['Simulated backtest on historical data, not live trading.']
       },
       {
         id: 'strategy-search',

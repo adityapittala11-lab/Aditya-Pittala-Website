@@ -32,9 +32,9 @@ export default function Home() {
           name={{ first: 'Aditya', last: 'Pittala' }}
           intro={{
             roles: ['Quant research', 'Code & AI', 'Founder'],
-            headline: ['I build models', 'that predict markets,', 'and a startup club', 'at my school.'],
+            headline: ['I build and test', 'trading models,', 'and a startup club', 'at my school.'],
             description:
-              'Studying markets since I was nine. My first prediction model hit about 65% accuracy on data it had never seen. I also founded Ridge Tank.'
+              'Studying markets since I was nine. I build trading models in Python and test them on data they have never seen. I also founded Ridge Tank.'
           }}
           portrait={{
             src: '/aditya-portrait.webp',
