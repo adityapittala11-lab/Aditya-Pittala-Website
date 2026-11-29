@@ -294,27 +294,23 @@ function MilestoneDetail({ milestone }: { milestone: Milestone }) {
   useEffect(() => setMore(false), [milestone.id])
 
   return (
-    <div className={`tl-detail${milestone.image ? '' : ' is-slot'}`}>
-      <div className='tl-visual'>
-        <AnimatePresence initial={false}>
-          <m.div
-            key={milestone.id}
-            className='tl-visual-layer'
-            initial={{ clipPath: 'inset(100% 0% 0% 0%)' }}
-            animate={{ clipPath: 'inset(0% 0% 0% 0%)' }}
-            exit={{ opacity: 0, transition: reduce ? { duration: 0 } : { duration: 0.4, delay: 0.3 } }}
-            transition={reduce ? { duration: 0 } : { duration: 0.85, ease: EASE }}
-          >
-            {milestone.image ? (
+    <div className={`tl-detail${milestone.image ? '' : ' is-text'}`}>
+      {milestone.image && (
+        <div className='tl-visual'>
+          <AnimatePresence initial={false}>
+            <m.div
+              key={milestone.id}
+              className='tl-visual-layer'
+              initial={{ clipPath: 'inset(100% 0% 0% 0%)' }}
+              animate={{ clipPath: 'inset(0% 0% 0% 0%)' }}
+              exit={{ opacity: 0, transition: reduce ? { duration: 0 } : { duration: 0.4, delay: 0.3 } }}
+              transition={reduce ? { duration: 0 } : { duration: 0.85, ease: EASE }}
+            >
               <img src={milestone.image} alt={milestone.imageAlt ?? ''} loading='lazy' decoding='async' />
-            ) : (
-              <div className='tl-placeholder' role='img' aria-label={`Photo coming soon: image ${milestone.imageSlot}`}>
-                <span>Image {milestone.imageSlot}</span>
-              </div>
-            )}
-          </m.div>
-        </AnimatePresence>
-      </div>
+            </m.div>
+          </AnimatePresence>
+        </div>
+      )}
 
       <AnimatePresence mode='wait' initial={false}>
         <m.div

@@ -28,13 +28,13 @@ export default function Home() {
           }}
           navCta={{ label: 'See my work', href: '#work' }}
           navExtra={<ThemeToggle />}
-          navStatus={{ label: 'Now', detail: 'Leading Ridge Tank' }}
+          navStatus={{ label: 'Now', detail: 'Building VixVin' }}
           name={{ first: 'Aditya', last: 'Pittala' }}
           intro={{
-            roles: ['Student founder', 'Builder', 'Learner'],
-            headline: ['I build projects', 'where business,', 'technology and', 'new ideas meet.'],
+            roles: ['Quant research', 'Code & AI', 'Founder'],
+            headline: ['I build models', 'that predict markets,', 'and a startup club', 'at my school.'],
             description:
-              'Founder and president of Ridge Tank, a Shark Tank-style startup club at Mountain Ridge High School.'
+              'Studying markets since I was nine. My first prediction model hit about 65% accuracy on data it had never seen. I also founded Ridge Tank.'
           }}
           portrait={{
             src: '/aditya-portrait.webp',

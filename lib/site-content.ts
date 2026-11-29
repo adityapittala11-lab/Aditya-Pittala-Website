@@ -8,7 +8,18 @@ export const RIDGE_TANK_URL = 'https://ridge-tank-website.vercel.app'
 
 export const BOOKS: EliasBook[] = [
   {
-    label: 'Now building',
+    label: 'Building now',
+    title: 'VixVin',
+    coverLines: ['Vix', 'Vin'],
+    topics: ['AI', 'Trading'],
+    art: 'path',
+    colors: { cover: '#4a1426', type: '#fbf8f2', spine: '#2d0c18' },
+    chapter: 'Chapter one',
+    chapterTitle: 'Signal',
+    text: 'An AI-driven trading strategy with hard risk limits on every position. In development.'
+  },
+  {
+    label: 'Founder',
     title: 'Ridge Tank',
     coverLines: ['Ridge', 'Tank'],
     topics: ['Founder', 'FBLA'],
@@ -28,17 +39,6 @@ export const BOOKS: EliasBook[] = [
     chapter: 'Chapter one',
     chapterTitle: 'Supercool',
     text: 'A slushy product concept for DECA, built on research into supercooling and nucleation.'
-  },
-  {
-    label: 'Competitions',
-    title: 'FBLA',
-    coverLines: ['FBLA'],
-    topics: ['Nationals', 'Leadership'],
-    art: 'path',
-    colors: { cover: '#4a1426', type: '#fbf8f2', spine: '#2d0c18' },
-    chapter: 'Chapter one',
-    chapterTitle: 'Nationals',
-    text: 'Qualified for FBLA Nationals as a freshman. Named FBLA Member of the Month in November 2026.'
   }
 ]
 
@@ -142,8 +142,8 @@ export const RIDGE_TANK_FILE: ProjectFile = {
 export const FOCUS_STATS = [
   { value: '40+', label: 'students at the first meeting' },
   { value: '60+', label: 'at the second meeting' },
-  { value: '$1,500', label: 'raised from local sponsors' },
-  { value: '~1,600', label: 'businesses contacted' }
+  { value: '$1,500', label: 'raised' },
+  { value: '4', label: 'local sponsors signed' }
 ]
 
 export const PRESS = {
