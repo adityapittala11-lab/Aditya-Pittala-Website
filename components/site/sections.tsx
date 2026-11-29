@@ -58,7 +58,7 @@ export function CurrentFocus({
               animate={play ? { opacity: 1, transform: 'translateY(0px)' } : undefined}
               transition={t(0)}
             >
-              Current focus since October 2026
+              Current focus, started at 15
             </m.p>
             <h2 id='focus-title' className='sx-title'>
               <Letters text={file.title} play={play} delay={0.05} />

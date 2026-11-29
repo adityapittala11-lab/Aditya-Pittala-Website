@@ -1,6 +1,6 @@
 /**
  * The five timelines, in order. Every fact comes from Aditya's own records and statements or the Peoria
- * Independent article (Nov 27, 2026). Dates are only as precise as the source; a milestone with no
+ * Independent article (Nov 27, 2026). Dates are shown as Aditya's age (born April 2011); a milestone with no
  * known date leaves `date` out rather than guessing.
  *
  * Three levels per milestone:
@@ -64,7 +64,7 @@ export const TIMELINES: Timeline[] = [
         id: 'start',
         short: 'Where it started',
         title: 'Where it started',
-        date: 'Ages 9–10',
+        date: 'Age 9',
         imageSlot: 1,
         intro: 'I began reading about markets on my own, kept a research log and ran a $1,000 paper-trading account.',
         metrics: [
@@ -98,7 +98,7 @@ export const TIMELINES: Timeline[] = [
         id: 'strategy-search',
         short: 'Strategy search',
         title: 'Searching 10,000 strategies',
-        date: '2025–26',
+        date: 'Ages 14–15',
         imageSlot: 3,
         intro: 'I tested about 10,000 strategy setups across 13 stocks and ETFs to find which rules actually hold up.',
         metrics: [
@@ -116,7 +116,7 @@ export const TIMELINES: Timeline[] = [
         id: 'etf-data',
         short: 'Five-minute data',
         title: 'Five-minute data on SPY, QQQ and IWM',
-        date: '2026',
+        date: 'Ages 14–15',
         imageSlot: 4,
         intro: 'I built a clean dataset of five-minute prices for three major index funds and used it to test trading rules honestly.',
         metrics: [
@@ -133,7 +133,7 @@ export const TIMELINES: Timeline[] = [
         id: 'vixvin',
         short: 'VixVin strategy',
         title: 'VixVin: an AI-driven trading strategy',
-        date: '2026',
+        date: 'Ages 14–15',
         status: 'in-progress',
         imageSlot: 5,
         intro: 'A strategy that uses tuned hyperparameters and AI to decide on trades, with hard risk limits on every position.',
@@ -163,7 +163,7 @@ export const TIMELINES: Timeline[] = [
         id: 'first-programs',
         short: 'First programs',
         title: 'From Scratch to Python',
-        date: 'Early on',
+        date: 'Under 12',
         imageSlot: 6,
         intro: 'I learned to code in Scratch, taught it to beginners, then switched to Python to build things that actually run.'
       },
@@ -171,7 +171,7 @@ export const TIMELINES: Timeline[] = [
         id: 'research-pipeline',
         short: 'Research pipeline',
         title: 'A Python research pipeline',
-        date: 'Ages 12–13 onward',
+        date: 'Age 12 onward',
         imageSlot: 7,
         intro: 'The system that pulls price history, cleans it, builds features and tests thousands of strategies automatically.',
         metrics: [{ value: '50+', label: 'indicators calculated' }],
@@ -202,7 +202,7 @@ export const TIMELINES: Timeline[] = [
         id: 'vixvin-architecture',
         short: 'VixVin architecture',
         title: 'VixVin’s architecture',
-        date: '2026',
+        date: 'Ages 14–15',
         status: 'in-progress',
         imageSlot: 9,
         intro: 'An AI pipeline that turns trade ideas into structured orders, then watches every position and enforces its risk rules.',
@@ -221,7 +221,7 @@ export const TIMELINES: Timeline[] = [
         id: 'email-bot',
         short: 'Cold-email bot',
         title: 'A cold-email outreach bot',
-        date: 'Oct 2026 – now',
+        date: 'Age 15',
         imageSlot: 10,
         intro: 'I automated Ridge Tank’s sponsor and speaker outreach, so it reaches far more businesses than I could email by hand.',
         metrics: [
@@ -238,7 +238,7 @@ export const TIMELINES: Timeline[] = [
         id: 'pine-script',
         short: 'TradingView indicator',
         title: 'An indicator that doesn’t lie about its past',
-        date: '2026',
+        date: 'Age 15',
         imageSlot: 11,
         intro: 'I rewrote a TradingView indicator in Pine Script v6 so its signals stay the same on every chart timeframe.',
         details: [
@@ -252,11 +252,11 @@ export const TIMELINES: Timeline[] = [
         id: 'websites',
         short: 'Websites',
         title: 'Ridge Tank’s website and this one',
-        date: 'Oct – Nov 2026',
+        date: 'Age 15',
         imageSlot: 12,
         intro: 'I built and deployed Ridge Tank’s site with its 20-level startup Academy, and this site in Next.js.',
         details: [
-          'Ridge Tank site: program, meetings, sponsors and the Academy. Relaunched November 11, 2026.',
+          'Ridge Tank site: program, meetings, sponsors and the Academy. Redesigned and relaunched this fall.',
           'adityapittala.com: Next.js and TypeScript on Vercel, with dark mode and these timelines.'
         ],
         links: [{ label: 'Ridge Tank website', href: RIDGE_TANK_SITE }]
@@ -275,7 +275,7 @@ export const TIMELINES: Timeline[] = [
         id: 'snap-freeze',
         short: 'Snap Freeze',
         title: 'Snap Freeze',
-        date: '2025–26',
+        date: 'Ages 14–15',
         image: '/work/snap-freeze-lineup.webp',
         imageAlt: 'Six Snap Freeze tropical drink prototypes in a row beside a wooden crate',
         intro: 'A drink that turns to slush when you open it. I researched the science, surveyed customers and pitched it at DECA.',
@@ -294,7 +294,7 @@ export const TIMELINES: Timeline[] = [
         id: 'competitions',
         short: 'DECA & FBLA',
         title: 'DECA States and FBLA Nationals',
-        date: '2025–26',
+        date: 'Ages 14–15',
         image: '/work/fbla-stage.webp',
         imageAlt: 'Aditya on stage at an FBLA conference receiving recognition',
         intro: 'As a freshman I advanced to DECA States, placed at FBLA States and qualified for FBLA Nationals.',
@@ -307,7 +307,7 @@ export const TIMELINES: Timeline[] = [
         id: 'ridge-tank',
         short: 'Ridge Tank',
         title: 'Starting Ridge Tank',
-        date: 'Oct 2026',
+        date: 'Age 15',
         image: '/work/ridge-tank-meeting.webp',
         imageAlt: 'Students at a Ridge Tank meeting in the school media center',
         intro: 'A Shark Tank-style program where teams of students build startups and pitch them to student judges.',
@@ -327,7 +327,7 @@ export const TIMELINES: Timeline[] = [
         id: 'sponsors',
         short: 'Sponsors',
         title: 'Funding it with local sponsors',
-        date: 'Oct 2026 – now',
+        date: 'Age 15',
         image: '/work/ridge-tank-hoodie-sponsors.webp',
         imageAlt: 'Ridge Tank poster thanking its hoodie sponsors',
         intro: 'I raised Ridge Tank’s money myself, from local businesses.',
@@ -341,7 +341,7 @@ export const TIMELINES: Timeline[] = [
         id: 'press',
         short: 'In the news',
         title: 'In the Peoria Independent',
-        date: 'Nov 27, 2026',
+        date: 'Age 15',
         image: '/work/press-peoria-independent.webp',
         imageAlt: 'Ridge Tank adviser Paul Hintz and Ridge Tank President Aditya Pittala, as pictured in the Peoria Independent',
         intro: 'A news story on how fast Ridge Tank grew, its sponsors and the students running it.',
@@ -351,7 +351,7 @@ export const TIMELINES: Timeline[] = [
         id: 'next',
         short: 'What’s next',
         title: 'Demo Day and the spring finale',
-        date: '2027',
+        date: 'Ages 15–16',
         status: 'planned',
         imageSlot: 13,
         intro: 'Teams pitch at Demo Day in February, then at a full-day finale in the spring. The goal is $8,000 raised and about 300 people at the finale.'
@@ -370,7 +370,7 @@ export const TIMELINES: Timeline[] = [
         id: 'tri-m',
         short: 'Jr. Tri-M',
         title: 'Jr. Tri-M Music Honor Society',
-        date: 'Before high school',
+        date: 'Ages 11–14',
         imageSlot: 14,
         intro: 'Member of the junior music honor society as a violinist.'
       },
@@ -378,7 +378,7 @@ export const TIMELINES: Timeline[] = [
         id: 'myac',
         short: 'Glendale MYAC',
         title: 'Glendale Mayor’s Youth Advisory Commission',
-        date: 'Aug 2026',
+        date: 'Age 15',
         image: '/work/myac-lact-flag.webp',
         imageAlt: 'Aditya carrying the American flag into the League of Arizona Cities and Towns conference',
         intro: 'I represented the commission at the League of Arizona Cities and Towns conference and helped carry the flag in the opening procession.'
@@ -387,7 +387,7 @@ export const TIMELINES: Timeline[] = [
         id: 'ridge-tank-lead',
         short: 'Leading Ridge Tank',
         title: 'Leading Ridge Tank',
-        date: 'Oct 2026 – now',
+        date: 'Age 15',
         imageSlot: 15,
         intro: 'I recruit the speakers, sign the sponsors and run the meetings. Any student can walk in.',
         details: ['Built the officer team, the student judges (“Sharks”) and the Academy that teams work through.']
@@ -396,7 +396,7 @@ export const TIMELINES: Timeline[] = [
         id: 'fbla',
         short: 'FBLA',
         title: 'FBLA Member of the Month',
-        date: 'Nov 2026',
+        date: 'Age 15',
         image: '/work/ridge-tank-thank-you-fbla.webp',
         imageAlt: 'Ridge Tank poster thanking the Mountain Ridge FBLA chapter for giving Ridge Tank a home',
         intro: 'My FBLA chapter named me Member of the Month. Ridge Tank runs inside the chapter.'
@@ -415,7 +415,7 @@ export const TIMELINES: Timeline[] = [
         id: 'early-school',
         short: 'Before high school',
         title: 'Before high school',
-        date: 'Elementary to middle school',
+        date: 'Ages 10–14',
         imageSlot: 16,
         intro: 'Awards in science and biology, then BASIS Peoria before I moved to Mountain Ridge.',
         details: [
@@ -428,7 +428,7 @@ export const TIMELINES: Timeline[] = [
         id: 'freshman',
         short: 'Freshman year',
         title: 'Freshman year',
-        date: '2025–26',
+        date: 'Ages 14–15',
         image: '/work/fbla-nationals.webp',
         imageAlt: 'The main stage at the FBLA National Leadership Conference',
         intro: 'I took college-level Economics, covering micro and macro in a single year.',
@@ -439,7 +439,7 @@ export const TIMELINES: Timeline[] = [
         id: 'sophomore',
         short: 'Sophomore year',
         title: 'Sophomore year',
-        date: '2026–27',
+        date: 'Ages 15–16',
         status: 'in-progress',
         imageSlot: 17,
         intro: 'Gifted and advanced classes, including AP Computer Science Principles.',
