@@ -3,7 +3,8 @@ import FrostedFolderLookbook from '@/components/ui/frosted-folder-lookbook'
 import ThemeToggle from '@/components/theme-toggle'
 import Timelines from '@/components/site/timelines'
 import { TIMELINES } from '@/lib/timelines'
-import { ARTICLE_URL, BOOKS, LETTER, PROJECTS, RIDGE_TANK_URL } from '@/lib/site-content'
+import { CurrentFocus, Contact, Press } from '@/components/site/sections'
+import { ARTICLE_URL, BOOKS, FOCUS_STATS, LETTER, PRESS, PROJECTS, RIDGE_TANK_FILE, RIDGE_TANK_URL } from '@/lib/site-content'
 
 export default function Home() {
   return (
@@ -17,11 +18,12 @@ export default function Home() {
           navLinks={{
             left: [
               { label: 'Home', href: '#top', active: true },
+              { label: 'Now', href: '#now' },
               { label: 'Work', href: '#work' },
               { label: 'Story', href: '#timeline' }
             ],
             right: [
-              { label: 'Press', href: ARTICLE_URL },
+              { label: 'Press', href: '#press' },
               { label: 'Ridge Tank', href: RIDGE_TANK_URL }
             ]
           }}
@@ -52,10 +54,12 @@ export default function Home() {
           splash={{ nameSizes: { first: 218, last: 196 } }}
         />
 
+        <CurrentFocus file={RIDGE_TANK_FILE} stats={FOCUS_STATS} link={{ label: 'Visit Ridge Tank', href: RIDGE_TANK_URL }} />
+
         <section id='work' className='work' aria-labelledby='work-title'>
           <div className='work-head'>
             <h2 id='work-title'>Selected work</h2>
-            <p>My journey so far, one project at a time. Open each file to see inside.</p>
+            <p>Open a file to see inside.</p>
           </div>
           <ol className='journey'>
             {PROJECTS.map(project => (
@@ -76,7 +80,7 @@ export default function Home() {
                   wordmark='AP'
                   sheets={project.sheets}
                   background='var(--work-bg)'
-                  height='clamp(600px, 80svh, 760px)'
+                  height='clamp(460px, 62svh, 580px)'
                 />
               </li>
             ))}
@@ -84,6 +88,14 @@ export default function Home() {
         </section>
 
         <Timelines timelines={TIMELINES} />
+        <Press press={PRESS} />
+        <Contact
+          links={[
+            { label: 'Ridge Tank website', href: RIDGE_TANK_URL },
+            { label: 'Read the news story', href: ARTICLE_URL },
+            { label: 'Back to top', href: '#top' }
+          ]}
+        />
       </main>
       <footer className='site-footer'>
         <span>adityapittala.com</span>

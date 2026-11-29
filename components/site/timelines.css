@@ -142,26 +142,14 @@
   font-variant-numeric: tabular-nums;
 }
 
-.tl-row-dots {
-  display: flex;
-  gap: 6px;
+.tl-row-highlight {
+  color: var(--color-ea-ink);
+  font-weight: 600;
 }
 
-.tl-row-dots span {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: currentColor;
-  opacity: 0.45;
-  transition: opacity 0.3s, transform 0.5s var(--tl-ease);
-}
-
-.tl-toggle:hover .tl-row-dots span {
-  opacity: 1;
-}
-
-.tl-toggle:hover .tl-row-dots span:nth-child(odd) {
-  transform: translateY(-3px);
+.tl-row-count {
+  min-width: 7.5em;
+  text-align: right;
 }
 
 /* Plus that turns into a minus */
@@ -333,6 +321,14 @@
   align-items: start;
 }
 
+.tl-detail.is-slot {
+  grid-template-columns: 132px minmax(0, 1fr);
+}
+
+.tl-detail.is-slot .tl-visual {
+  aspect-ratio: 1;
+}
+
 .tl-visual {
   position: relative;
   aspect-ratio: 4 / 3;
@@ -401,66 +397,130 @@
 }
 
 .tl-lead {
-  max-width: 64ch;
-  margin-bottom: 10px;
+  max-width: 62ch;
   font-size: 17px;
   font-weight: 500;
   line-height: 1.45;
-}
-
-.tl-text {
-  max-width: 64ch;
-  color: color-mix(in srgb, var(--color-ea-ink) 82%, transparent);
-  font-size: 15px;
-  line-height: 1.55;
-}
-
-.tl-text p + p {
-  margin-top: 8px;
-}
-
-.tl-context {
-  color: var(--color-ea-muted);
-  font-style: italic;
-}
-
-@media (min-width: 1200px) {
-  .tl-text {
-    max-width: none;
-    columns: 2;
-    column-gap: 36px;
-  }
-
-  .tl-text p {
-    break-inside: avoid;
-  }
 }
 
 .tl-foot {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 14px 28px;
-  margin-top: 16px;
+  gap: 12px 24px;
+  margin-top: 18px;
+}
+
+.tl-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 0 2px;
+  color: var(--color-ea-ink);
+  font-size: 15px;
+  font-weight: 600;
+  border-bottom: 1.5px solid var(--color-ea-ink);
+  cursor: pointer;
+  transition: color 0.3s, border-color 0.3s;
+}
+
+.tl-more:hover {
+  color: var(--color-ea-accent);
+  border-color: var(--color-ea-accent);
+}
+
+.tl-more:focus-visible {
+  outline: 2px solid var(--color-ea-accent);
+  outline-offset: 3px;
+}
+
+.tl-more-mark {
+  position: relative;
+  width: 10px;
+  height: 10px;
+}
+
+.tl-more-mark::before,
+.tl-more-mark::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 1.5px;
+  margin-top: -0.75px;
+  background: currentColor;
+  transition: transform 0.5s var(--tl-ease);
+}
+
+.tl-more-mark::after {
+  transform: rotate(90deg);
+}
+
+.tl-more[aria-expanded='true'] .tl-more-mark::after {
+  transform: rotate(0deg);
+}
+
+.tl-more-body {
+  overflow: hidden;
+}
+
+.tl-details {
+  max-width: 70ch;
+  padding-top: 16px;
+  color: color-mix(in srgb, var(--color-ea-ink) 84%, transparent);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.tl-details li {
+  position: relative;
+  padding-left: 18px;
+}
+
+.tl-details li + li {
+  margin-top: 6px;
+}
+
+.tl-details li::before {
+  content: '';
+  position: absolute;
+  top: 0.62em;
+  left: 0;
+  width: 8px;
+  height: 1.5px;
+  background: var(--color-ea-accent);
+}
+
+.tl-note {
+  max-width: 70ch;
+  margin-top: 10px;
+  color: var(--color-ea-muted);
+  font-size: 14px;
+  font-style: italic;
+  line-height: 1.45;
 }
 
 .tl-metrics {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px 28px;
+  gap: 12px 32px;
+  margin-top: 16px;
 }
 
 .tl-metric {
   display: flex;
-  align-items: baseline;
-  gap: 8px;
+  flex-direction: column;
+  gap: 4px;
+  max-width: 17ch;
 }
 
 .tl-metric dd {
   order: -1;
   color: var(--color-ea-accent);
   font-family: var(--font-ea-display);
-  font-size: 26px;
+  font-size: clamp(24px, 2.2vw, 30px);
   font-weight: 900;
   line-height: 1;
 }
@@ -471,6 +531,10 @@
   line-height: 1.3;
 }
 
+.tl-metric-note {
+  font-style: italic;
+}
+
 /* Phones and small tablets */
 @media (max-width: 760px) {
   .tl-toggle {
@@ -479,6 +543,13 @@
   }
 
   .tl-row-meta {
+    grid-column: 2;
+    grid-row: 2;
+    margin-top: -4px;
+    font-size: 14px;
+  }
+
+  .tl-row-count {
     display: none;
   }
 
@@ -506,16 +577,22 @@
     scroll-snap-align: center;
   }
 
-  .tl-detail {
+  .tl-detail,
+  .tl-detail.is-slot {
     grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .tl-detail.is-slot .tl-visual {
+    aspect-ratio: auto;
+    height: 52px;
   }
 
   .tl-visual {
     aspect-ratio: 2 / 1;
   }
 
-  .tl-row-intro,
-  .tl-text {
+  .tl-row-intro {
     font-size: 15px;
   }
 

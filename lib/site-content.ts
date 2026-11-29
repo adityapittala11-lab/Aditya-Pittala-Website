@@ -81,7 +81,7 @@ export const PROJECTS: ProjectFile[] = [
     subtitle: 'DECA innovation plan',
     line: 'Product concept · 2025–26',
     footer: 'Concept and research',
-    intro: 'A slushy drink concept for DECA, built on research into supercooling and nucleation. It took me to DECA States.',
+    intro: 'A drink that turns to slush the moment you open it. Researched, prototyped and pitched at DECA States.',
     sheets: [
       { image: '/work/snap-freeze-lineup.webp', alt: 'Six Snap Freeze tropical drink prototypes in a row beside a wooden Snap Freeze crate', code: 'Sheet 01', title: 'Prototype lineup', detail: 'Six tropical flavors' },
       { image: '/work/snap-freeze-cans.webp', alt: 'Two pink dragon fruit Snap Freeze can designs', code: 'Sheet 02', title: 'Can design', detail: 'Packaging concepts' },
@@ -97,7 +97,7 @@ export const PROJECTS: ProjectFile[] = [
     subtitle: 'Future Business Leaders of America',
     line: 'Mountain Ridge chapter',
     footer: 'Competitor and member',
-    intro: 'Competing in FBLA taught me how business works. I qualified for Nationals as a freshman, and the chapter later became Ridge Tank’s home.',
+    intro: 'Nationals as a freshman, Member of the Month as a sophomore, and the chapter that became Ridge Tank’s home.',
     sheets: [
       { image: '/work/fbla-stage.webp', alt: 'Aditya on stage at an FBLA conference receiving recognition', code: 'Sheet 01', title: 'On stage', detail: 'FBLA conference' },
       { image: '/work/fbla-nationals.webp', alt: 'The main stage at the FBLA National Leadership Conference', code: 'Sheet 02', title: 'Nationals', detail: 'Qualified as a freshman' },
@@ -113,13 +113,16 @@ export const PROJECTS: ProjectFile[] = [
     subtitle: 'Glendale youth commission',
     line: 'League of Arizona Cities and Towns',
     footer: 'Community and civics',
-    intro: 'With Glendale MYAC I went to the League of Arizona Cities and Towns conference and helped carry the flag in the opening procession.',
+    intro: 'Carrying the flag for Glendale’s youth commission at the League of Arizona Cities and Towns.',
     sheets: [
       { image: '/work/myac-lact-flag.webp', alt: 'Aditya carrying the American flag into the League of Arizona Cities and Towns conference', code: 'Sheet 01', title: 'Opening procession', detail: 'League of Arizona Cities and Towns' },
       { image: '/work/myac-lact-group.webp', alt: 'Glendale MYAC members together at the conference', code: 'Sheet 02', title: 'Glendale MYAC', detail: 'August 2026' }
     ]
-  },
-  {
+  }
+]
+
+// Current focus: Ridge Tank's own folder, shown beside the key numbers
+export const RIDGE_TANK_FILE: ProjectFile = {
     id: 'ridge-tank',
     step: '04',
     period: 'October 2026 to now',
@@ -131,8 +134,25 @@ export const PROJECTS: ProjectFile[] = [
     sheets: [
       { image: '/work/ridge-tank-meeting.webp', alt: 'Students at a Ridge Tank meeting in the school media center', code: 'Sheet 01', title: 'Meetings', detail: '60+ students in November' },
       { image: '/work/ridge-tank-hoodie-sponsors.webp', alt: 'Ridge Tank poster thanking its hoodie sponsors', code: 'Sheet 02', title: 'Sponsors', detail: '$1,500 raised so far' },
-      { image: '/work/cousins-maine-lobster.webp', alt: 'Cousins Maine Lobster co-founders with Barbara Corcoran from Shark Tank', code: 'Sheet 03', title: 'Speaker: Sabin Lomac', detail: 'Co-founder, Cousins Maine Lobster' },
-      { image: '/work/press-peoria-independent.webp', alt: 'Ridge Tank adviser Paul Hintz and Ridge Tank President Aditya Pittala, as pictured in the Peoria Independent', code: 'Sheet 04', title: 'In the news', detail: 'Peoria Independent, Nov 2026', link: { href: ARTICLE_URL, label: 'Read the article' } }
+      { image: '/work/cousins-maine-lobster.webp', alt: 'Cousins Maine Lobster co-founders with Barbara Corcoran from Shark Tank', code: 'Sheet 03', title: 'Speaker: Sabin Lomac', detail: 'Co-founder, Cousins Maine Lobster' }
     ]
   }
+
+// Numbers from Ridge Tank's records as of late November 2026
+export const FOCUS_STATS = [
+  { value: '40+', label: 'students at the first meeting' },
+  { value: '60+', label: 'at the second meeting' },
+  { value: '$1,500', label: 'raised from local sponsors' },
+  { value: '~1,600', label: 'businesses contacted' }
 ]
+
+export const PRESS = {
+  outlet: 'Peoria Independent',
+  title: '‘Shark Tank’-style program taking off at Mountain Ridge High',
+  author: 'Philip Haldiman',
+  date: 'November 27, 2026',
+  summary: 'On Ridge Tank’s growth, its student leaders, business partners and fundraising.',
+  image: '/work/press-peoria-independent.webp',
+  imageAlt: 'Ridge Tank adviser Paul Hintz and Ridge Tank President Aditya Pittala, as pictured in the Peoria Independent',
+  href: ARTICLE_URL
+}

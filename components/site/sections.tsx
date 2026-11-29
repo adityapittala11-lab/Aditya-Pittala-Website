@@ -1,0 +1,198 @@
+'use client'
+
+/**
+ * Homepage sections around the hero and timelines: current focus, press and contact.
+ * Same motion vocabulary as the hero: masked letters, written lines and rules drawn left to right.
+ */
+
+import { useRef } from 'react'
+import { domAnimation, LazyMotion, m, useInView } from 'motion/react'
+import { ArrowUpRightIcon } from 'lucide-react'
+import FrostedFolderLookbook from '@/components/ui/frosted-folder-lookbook'
+import { Letters, useT } from '@/components/site/timelines'
+import type { ProjectFile } from '@/lib/site-content'
+import './sections.css'
+
+type Link = { label: string; href: string }
+
+function OutLink({ link }: { link: Link }) {
+  const external = link.href.startsWith('http')
+
+  return (
+    <a
+      href={link.href}
+      className='ea-cta ea-cta-diagonal'
+      {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+    >
+      <span className='ea-cta-label'>{link.label}</span>
+      <span aria-hidden className='ea-cta-mark'>
+        <ArrowUpRightIcon className='ea-cta-arrow ea-cta-arrow-out' strokeWidth={2} />
+        <ArrowUpRightIcon className='ea-cta-arrow ea-cta-arrow-in' strokeWidth={2} />
+      </span>
+      {external && <span className='sr-only'> (opens in a new tab)</span>}
+    </a>
+  )
+}
+
+export function CurrentFocus({
+  file,
+  stats,
+  link
+}: {
+  file: ProjectFile
+  stats: { value: string; label: string }[]
+  link: Link
+}) {
+  const ref = useRef< HTMLElement >(null)
+  const play = useInView(ref, { once: true, amount: 0.3 })
+  const { t } = useT()
+
+  return (
+    <LazyMotion features={domAnimation}>
+      <section ref={ref} id='now' data-slot='elias' className='sx-section sx-focus' aria-labelledby='focus-title'>
+        <div className='sx-wrap sx-focus-grid'>
+          <div className='sx-focus-copy'>
+            <m.p
+              className='sx-kicker'
+              initial={{ opacity: 0, transform: 'translateY(10px)' }}
+              animate={play ? { opacity: 1, transform: 'translateY(0px)' } : undefined}
+              transition={t(0)}
+            >
+              Current focus since October 2026
+            </m.p>
+            <h2 id='focus-title' className='sx-title'>
+              <Letters text={file.title} play={play} delay={0.05} />
+            </h2>
+            <m.hr
+              className='sx-rule'
+              initial={{ transform: 'scaleX(0)' }}
+              animate={play ? { transform: 'scaleX(1)' } : undefined}
+              transition={t(0.4, 1)}
+            />
+            <m.p
+              className='sx-lead'
+              initial={{ opacity: 0, transform: 'translateY(10px)' }}
+              animate={play ? { opacity: 1, transform: 'translateY(0px)' } : undefined}
+              transition={t(0.5)}
+            >
+              A Shark Tank-style startup incubator I founded at Mountain Ridge High School. Teams of 2–3 students build
+              real startup ideas and pitch them to student Sharks.
+            </m.p>
+            <dl className='sx-stats'>
+              {stats.map((stat, index) => (
+                <m.div
+                  key={stat.label}
+                  initial={{ opacity: 0, transform: 'translateY(12px)' }}
+                  animate={play ? { opacity: 1, transform: 'translateY(0px)' } : undefined}
+                  transition={t(0.6 + index * 0.07)}
+                >
+                  <dt>{stat.label}</dt>
+                  <dd>{stat.value}</dd>
+                </m.div>
+              ))}
+            </dl>
+            <m.div
+              initial={{ opacity: 0 }}
+              animate={play ? { opacity: 1 } : undefined}
+              transition={t(0.9)}
+            >
+              <OutLink link={link} />
+            </m.div>
+          </div>
+
+          <div className='sx-focus-folder'>
+            <FrostedFolderLookbook
+              title={file.title}
+              subtitle={file.subtitle}
+              line={file.line}
+              footer={file.footer}
+              wordmark='AP'
+              sheets={file.sheets}
+              background='var(--work-bg)'
+              height='clamp(440px, 58svh, 560px)'
+            />
+          </div>
+        </div>
+      </section>
+    </LazyMotion>
+  )
+}
+
+export function Press({
+  press
+}: {
+  press: { outlet: string; title: string; author: string; date: string; summary: string; image: string; imageAlt: string; href: string }
+}) {
+  const ref = useRef< HTMLElement >(null)
+  const play = useInView(ref, { once: true, amount: 0.3 })
+  const { t } = useT()
+
+  return (
+    <LazyMotion features={domAnimation}>
+      <section ref={ref} id='press' data-slot='elias' className='sx-section sx-press' aria-labelledby='press-title'>
+        <div className='sx-wrap'>
+          <h2 id='press-title' className='sx-title sx-title-sm'>
+            <Letters text='Press' play={play} />
+          </h2>
+          <m.a
+            href={press.href}
+            target='_blank'
+            rel='noopener noreferrer'
+            className='sx-press-card'
+            initial={{ opacity: 0, transform: 'translateY(16px)' }}
+            animate={play ? { opacity: 1, transform: 'translateY(0px)' } : undefined}
+            transition={t(0.2, 1)}
+          >
+            <span className='sx-press-image'>
+              <img src={press.image} alt={press.imageAlt} loading='lazy' decoding='async' />
+            </span>
+            <span className='sx-press-copy'>
+              <span className='sx-press-meta'>
+                {press.outlet}, {press.date}
+              </span>
+              <span className='sx-press-title'>{press.title}</span>
+              <span className='sx-press-summary'>
+                {press.summary} By {press.author}.
+              </span>
+              <span className='sx-press-read'>
+                Read the article
+                <ArrowUpRightIcon aria-hidden strokeWidth={2} />
+              </span>
+            </span>
+            <span className='sr-only'> (opens in a new tab)</span>
+          </m.a>
+        </div>
+      </section>
+    </LazyMotion>
+  )
+}
+
+export function Contact({ links }: { links: Link[] }) {
+  const ref = useRef< HTMLElement >(null)
+  const play = useInView(ref, { once: true, amount: 0.4 })
+  const { t } = useT()
+
+  return (
+    <LazyMotion features={domAnimation}>
+      <section ref={ref} id='contact' data-slot='elias' className='sx-section sx-contact' aria-labelledby='contact-title'>
+        <div className='sx-wrap sx-contact-row'>
+          <h2 id='contact-title' className='sx-title sx-title-sm'>
+            <Letters text='Contact' play={play} />
+          </h2>
+          <m.ul
+            className='sx-contact-links'
+            initial={{ opacity: 0, transform: 'translateY(10px)' }}
+            animate={play ? { opacity: 1, transform: 'translateY(0px)' } : undefined}
+            transition={t(0.35)}
+          >
+            {links.map(link => (
+              <li key={link.href}>
+                <OutLink link={link} />
+              </li>
+            ))}
+          </m.ul>
+        </div>
+      </section>
+    </LazyMotion>
+  )
+}

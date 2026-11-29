@@ -18,12 +18,12 @@ const LETTER_STAGGER = 0.028
 
 const STATUS_LABEL = { planned: 'Planned', 'in-progress': 'In progress' } as const
 
-const WRITTEN = {
+export const WRITTEN = {
   hidden: { opacity: 0, transform: 'translateY(0.45em)', clipPath: 'inset(0% 0% 100% 0%)' },
   shown: { opacity: 1, transform: 'translateY(0em)', clipPath: 'inset(-20% -5% -35% -5%)' }
 }
 
-const useT = () => {
+export const useT = () => {
   const reduce = useReducedMotion() ?? false
 
   return {
@@ -33,7 +33,7 @@ const useT = () => {
 }
 
 /** The hero name's reveal: every letter rises out of its own mask, one after another */
-function Letters({ text, play, delay = 0 }: { text: string; play: boolean; delay?: number }) {
+export function Letters({ text, play, delay = 0 }: { text: string; play: boolean; delay?: number }) {
   const { t } = useT()
   let order = 0
 
@@ -67,16 +67,6 @@ function Letters({ text, play, delay = 0 }: { text: string; play: boolean; delay
       </span>
     </>
   )
-}
-
-const yearsOf = (timeline: Timeline) => {
-  const years = timeline.milestones.map(item => item.date.match(/\d{4}/)?.[0]).filter(Boolean) as string[]
-
-  if (!years.length) return ''
-  const first = years[0]
-  const last = years[years.length - 1]
-
-  return first === last ? first : `${first}–${last}`
 }
 
 export default function Timelines({ timelines }: { timelines: Timeline[] }) {
@@ -209,12 +199,8 @@ function TimelineRow({
             animate={play ? { opacity: 1, transform: 'translateY(0px)' } : undefined}
             transition={t(base + 0.4)}
           >
-            <span className='tl-row-dots' aria-hidden>
-              {milestones.map(item => (
-                <span key={item.id} />
-              ))}
-            </span>
-            <span>{yearsOf(timeline) || `${n} moments`}</span>
+            <span className='tl-row-highlight'>{timeline.highlight}</span>
+            <span className='tl-row-count'>{n} milestones</span>
           </m.span>
           <span aria-hidden className='tl-plus' />
         </button>
@@ -298,11 +284,17 @@ function TimelineRow({
 
 function MilestoneDetail({ milestone }: { milestone: Milestone }) {
   const { reduce, t } = useT()
+  const [more, setMore] = useState(false)
+  const moreId = useId().replace(/:/g, '')
   const rise = { opacity: 0, transform: 'translateY(10px)' }
   const settled = { opacity: 1, transform: 'translateY(0px)' }
+  const hasMore = Boolean(milestone.details?.length || milestone.notes?.length)
+
+  // Every milestone opens at level 2; details stay folded until asked for
+  useEffect(() => setMore(false), [milestone.id])
 
   return (
-    <div className='tl-detail'>
+    <div className={`tl-detail${milestone.image ? '' : ' is-slot'}`}>
       <div className='tl-visual'>
         <AnimatePresence initial={false}>
           <m.div
@@ -316,7 +308,7 @@ function MilestoneDetail({ milestone }: { milestone: Milestone }) {
             {milestone.image ? (
               <img src={milestone.image} alt={milestone.imageAlt ?? ''} loading='lazy' decoding='async' />
             ) : (
-              <div className='tl-placeholder' role='img' aria-label={`Photo coming soon for ${milestone.title}`}>
+              <div className='tl-placeholder' role='img' aria-label={`Photo coming soon: image ${milestone.imageSlot}`}>
                 <span>Image {milestone.imageSlot}</span>
               </div>
             )}
@@ -330,12 +322,14 @@ function MilestoneDetail({ milestone }: { milestone: Milestone }) {
           className='tl-copy'
           exit={{ opacity: 0, transition: reduce ? { duration: 0 } : { duration: 0.18 } }}
         >
-          <m.p className='tl-meta' initial={WRITTEN.hidden} animate={WRITTEN.shown} transition={t(0)}>
-            {milestone.date}
-            {milestone.status && milestone.status !== 'done' && (
-              <span className='tl-status'>{STATUS_LABEL[milestone.status]}</span>
-            )}
-          </m.p>
+          {(milestone.date || (milestone.status && milestone.status !== 'done')) && (
+            <m.p className='tl-meta' initial={WRITTEN.hidden} animate={WRITTEN.shown} transition={t(0)}>
+              {milestone.date}
+              {milestone.status && milestone.status !== 'done' && (
+                <span className='tl-status'>{STATUS_LABEL[milestone.status]}</span>
+              )}
+            </m.p>
+          )}
           <h4 className='tl-detail-title'>
             <Letters text={milestone.title} play delay={0.05} />
           </h4>
@@ -343,37 +337,45 @@ function MilestoneDetail({ milestone }: { milestone: Milestone }) {
             className='tl-detail-rule'
             initial={{ transform: 'scaleX(0)' }}
             animate={{ transform: 'scaleX(1)' }}
-            transition={t(0.35, 0.9)}
+            transition={t(0.3, 0.9)}
           />
-          <m.p className='tl-lead' initial={rise} animate={settled} transition={t(0.4)}>
+          <m.p className='tl-lead' initial={rise} animate={settled} transition={t(0.35)}>
             {milestone.intro}
           </m.p>
 
-          <m.div className='tl-text' initial={rise} animate={settled} transition={t(0.5)}>
-            {milestone.body.map(paragraph => (
-              <p key={paragraph.slice(0, 32)}>{paragraph}</p>
-            ))}
-            {milestone.context?.map(line => (
-              <p key={line} className='tl-context'>
-                {line}
-              </p>
-            ))}
-          </m.div>
+          {milestone.metrics && (
+            <dl className='tl-metrics'>
+              {milestone.metrics.map((metric, position) => (
+                <m.div
+                  key={metric.label}
+                  className='tl-metric'
+                  initial={rise}
+                  animate={settled}
+                  transition={t(0.45 + position * 0.07)}
+                >
+                  <dt>
+                    {metric.label}
+                    {metric.note && <span className='tl-metric-note'> ({metric.note})</span>}
+                  </dt>
+                  <dd>{metric.value}</dd>
+                </m.div>
+              ))}
+            </dl>
+          )}
 
-          {(milestone.metrics || milestone.links) && (
+          {(hasMore || milestone.links) && (
             <m.div className='tl-foot' initial={rise} animate={settled} transition={t(0.6)}>
-              {milestone.metrics && (
-                <dl className='tl-metrics'>
-                  {milestone.metrics.map(metric => (
-                    <div key={metric.label} className='tl-metric'>
-                      <dt>
-                        {metric.label}
-                        {metric.note && <span className='tl-metric-note'> ({metric.note.toLowerCase()})</span>}
-                      </dt>
-                      <dd>{metric.value}</dd>
-                    </div>
-                  ))}
-                </dl>
+              {hasMore && (
+                <button
+                  type='button'
+                  className='tl-more'
+                  aria-expanded={more}
+                  aria-controls={moreId}
+                  onClick={() => setMore(value => !value)}
+                >
+                  {more ? 'Hide details' : 'Details'}
+                  <span aria-hidden className='tl-more-mark' />
+                </button>
               )}
               {milestone.links?.map(link => (
                 <a key={link.href} href={link.href} target='_blank' rel='noopener noreferrer' className='ea-cta ea-cta-diagonal'>
@@ -387,6 +389,33 @@ function MilestoneDetail({ milestone }: { milestone: Milestone }) {
               ))}
             </m.div>
           )}
+
+          <AnimatePresence initial={false}>
+            {more && (
+              <m.div
+                id={moreId}
+                key='more'
+                className='tl-more-body'
+                initial={{ height: 0, opacity: 0 }}
+                animate={{ height: 'auto', opacity: 1 }}
+                exit={{ height: 0, opacity: 0 }}
+                transition={reduce ? { duration: 0 } : { duration: 0.55, ease: EASE }}
+              >
+                {milestone.details && (
+                  <ul className='tl-details'>
+                    {milestone.details.map(line => (
+                      <li key={line}>{line}</li>
+                    ))}
+                  </ul>
+                )}
+                {milestone.notes?.map(line => (
+                  <p key={line} className='tl-note'>
+                    {line}
+                  </p>
+                ))}
+              </m.div>
+            )}
+          </AnimatePresence>
         </m.div>
       </AnimatePresence>
     </div>

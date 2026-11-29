@@ -101,7 +101,7 @@ body {
 .work {
   background: var(--work-bg);
   color: var(--work-ink);
-  padding-top: clamp(64px, 9vw, 128px);
+  padding-block: clamp(48px, 7vw, 96px);
   scroll-margin-top: 0;
 }
 
@@ -145,7 +145,7 @@ body {
   align-items: end;
   gap: 8px 20px;
   width: min(100% - 32px, 1360px);
-  margin: clamp(32px, 5vw, 64px) auto 0;
+  margin: clamp(20px, 3vw, 40px) auto 0;
   padding-top: 24px;
   border-top: 1px solid color-mix(in srgb, var(--work-ink) 18%, transparent);
 }
