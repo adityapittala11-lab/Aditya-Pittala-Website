@@ -17,10 +17,9 @@ export default function Home() {
           brand={{ name: 'Aditya', href: '#top' }}
           navLinks={{
             left: [
-              { label: 'Home', href: '#top', active: true },
+              { label: 'Story', href: '#timeline' },
               { label: 'Now', href: '#now' },
-              { label: 'Work', href: '#work' },
-              { label: 'Story', href: '#timeline' }
+              { label: 'Work', href: '#work' }
             ],
             right: [
               { label: 'Press', href: '#press' },
@@ -40,8 +39,8 @@ export default function Home() {
           portrait={{
             src: '/aditya-portrait.webp',
             alt: 'Aditya Pittala standing with arms crossed, smiling, in a burgundy hoodie and jeans',
-            width: 301,
-            height: 1000
+            width: 602,
+            height: 2000
           }}
           books={BOOKS}
           bookCard={{ href: '#work', open: 'Open', close: 'Close and show the next project', folio: '1' }}
@@ -53,6 +52,8 @@ export default function Home() {
           motion={{ cursor: { readLabel: 'Open' } }}
           splash={{ nameSizes: { first: 218, last: 196 } }}
         />
+
+        <Timelines timelines={TIMELINES} />
 
         <CurrentFocus file={RIDGE_TANK_FILE} stats={FOCUS_STATS} link={{ label: 'Visit Ridge Tank', href: RIDGE_TANK_URL }} />
 
@@ -87,7 +88,6 @@ export default function Home() {
           </ol>
         </section>
 
-        <Timelines timelines={TIMELINES} />
         <Press press={PRESS} />
         <Contact
           links={[
