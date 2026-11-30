@@ -106,7 +106,7 @@ export const PROJECTS: ProjectFile[] = [
     intro: 'My own trading AI, tweaked from Microsoft’s LightGBM: about 350 decision trees, running locally on one computer. It found a small edge, not enough to compound, and taught me where edges die.',
     sheets: [
       { image: '/timeline/18.webp', alt: 'Obsidian 3D graph of the Vajra model', code: 'Sheet 01', title: 'The map', detail: 'Obsidian graph view' },
-      { code: 'Sheet 02', title: 'Features', detail: 'Which inputs actually help', panel: { big: 'Dozens', small: 'of candidate features tested', tone: 'paper' } },
+      { code: 'Sheet 02', title: 'Features', detail: 'Which inputs actually help', panel: { big: 'Inputs', small: 'dozens of candidate features tested', tone: 'paper' } },
       { code: 'Sheet 03', title: 'Result', detail: 'Real, but not enough yet', panel: { big: 'Small edge', small: 'not enough to compound in today’s market', tone: 'ink' } }
     ]
   },

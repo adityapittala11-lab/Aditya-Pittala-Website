@@ -2,6 +2,7 @@ import Elias from '@/components/ui/elias-author-hero'
 import FrostedFolderLookbook from '@/components/ui/frosted-folder-lookbook'
 import ThemeToggle from '@/components/theme-toggle'
 import Timelines from '@/components/site/timelines'
+import WorkGrid from '@/components/site/work-grid'
 import { TIMELINES } from '@/lib/timelines'
 import { Beyond, CurrentFocus, Contact, FloatingContact, Press } from '@/components/site/sections'
 import { ACTIVITIES, QUOTES, ARTICLE_URL, BOOKS, EMAIL, FOCUS_STATS, PRESS, PROJECTS, RIDGE_TANK_EMAIL, RIDGE_TANK_FILE, RIDGE_TANK_URL } from '@/lib/site-content'
@@ -18,8 +19,8 @@ export default function Home() {
           navLinks={{
             left: [
               { label: 'Story', href: '#timeline' },
-              { label: 'Work', href: '#work' },
-              { label: 'Ridge Tank', href: '#now' }
+              { label: 'Ridge Tank', href: '#now' },
+              { label: 'Work', href: '#work' }
             ],
             right: [
               { label: 'Press', href: '#press' }
@@ -63,38 +64,16 @@ export default function Home() {
         <Timelines timelines={TIMELINES} />
 
 
+        <CurrentFocus file={RIDGE_TANK_FILE} stats={FOCUS_STATS} link={{ label: 'Visit Ridge Tank', href: RIDGE_TANK_URL }} quotes={QUOTES} />
+
         <section id='work' className='work' aria-labelledby='work-title'>
           <div className='work-head'>
             <h2 id='work-title'>Selected work</h2>
-            <p>My strongest work. Open a file to see inside.</p>
+            <p>My strongest work. Click a file to open it.</p>
           </div>
-          <ol className='journey'>
-            {PROJECTS.map(project => (
-              <li key={project.id} id={project.id} className='journey-step'>
-                <div className='journey-head'>
-                  <span className='journey-num'>{project.step}</span>
-                  <div>
-                    <p className='journey-period'>{project.period}</p>
-                    <h3>{project.title}</h3>
-                  </div>
-                  <p className='journey-intro'>{project.intro}</p>
-                </div>
-                <FrostedFolderLookbook
-                  title={project.title}
-                  subtitle={project.subtitle}
-                  line={project.line}
-                  footer={project.footer}
-                  wordmark='AP'
-                  sheets={project.sheets}
-                  background='var(--work-bg)'
-                  height='clamp(340px, 50svh, 470px)'
-                />
-              </li>
-            ))}
-          </ol>
+          <WorkGrid projects={PROJECTS} />
         </section>
 
-        <CurrentFocus file={RIDGE_TANK_FILE} stats={FOCUS_STATS} link={{ label: 'Visit Ridge Tank', href: RIDGE_TANK_URL }} quotes={QUOTES} />
 
         <Press press={PRESS} />
         <Beyond groups={ACTIVITIES} />

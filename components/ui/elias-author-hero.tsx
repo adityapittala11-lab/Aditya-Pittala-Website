@@ -319,9 +319,9 @@ const AuthorInkFilters = (props: SVGProps< SVGSVGElement >) => {
           values='0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0 0 0 1 0'
         />
         <feComponentTransfer>
-          <feFuncR type='table' tableValues='0.090 0.090 0.200 0.392 0.392 0.430 0.560 0.780 0.957' />
-          <feFuncG type='table' tableValues='0.078 0.078 0.090 0.122 0.122 0.150 0.300 0.600 0.941' />
-          <feFuncB type='table' tableValues='0.086 0.086 0.130 0.216 0.216 0.240 0.360 0.620 0.910' />
+          <feFuncR type='table' tableValues='0.090 0.250 0.392 0.520 0.660 0.780 0.870 0.930 0.957' />
+          <feFuncG type='table' tableValues='0.078 0.100 0.122 0.250 0.440 0.620 0.770 0.880 0.941' />
+          <feFuncB type='table' tableValues='0.086 0.150 0.216 0.320 0.490 0.640 0.770 0.860 0.910' />
         </feComponentTransfer>
       </filter>
 
@@ -332,9 +332,9 @@ const AuthorInkFilters = (props: SVGProps< SVGSVGElement >) => {
           values='0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0 0 0 1 0'
         />
         <feComponentTransfer>
-          <feFuncR type='table' tableValues='0.090 0.090 0.300 0.690 0.690 0.720 0.800 0.900 0.957' />
-          <feFuncG type='table' tableValues='0.078 0.078 0.180 0.478 0.478 0.510 0.620 0.820 0.941' />
-          <feFuncB type='table' tableValues='0.086 0.086 0.230 0.549 0.549 0.580 0.680 0.840 0.910' />
+          <feFuncR type='table' tableValues='0.060 0.090 0.200 0.500 0.690 0.800 0.900 0.960 0.985' />
+          <feFuncG type='table' tableValues='0.050 0.078 0.120 0.330 0.478 0.620 0.780 0.900 0.970' />
+          <feFuncB type='table' tableValues='0.060 0.086 0.150 0.400 0.549 0.680 0.820 0.910 0.950' />
         </feComponentTransfer>
       </filter>
 
