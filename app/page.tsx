@@ -30,10 +30,10 @@ export default function Home() {
           navStatus={{ label: 'Now', detail: 'Building VixVin' }}
           name={{ first: 'Aditya', last: 'Pittala' }}
           intro={{
-            roles: ['Founder', 'Quant researcher', 'Age 15'],
-            headline: ['Markets at 9.', 'My own trading', 'AI at 15.', 'A 60-student', 'incubator I built.'],
+            roles: ['Founder', 'Quant researcher'],
+            headline: ['Trading AI.', 'A startup', 'incubator.', 'Both by 15.'],
             description:
-              'Raised $1,500 from 7 local businesses in two months, and competed at FBLA Nationals.'
+              'I build my own trading AI, and I founded the startup incubator my school didn’t have.'
           }}
           portrait={{
             src: '/aditya-portrait.webp',

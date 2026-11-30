@@ -47,6 +47,8 @@ export interface Timeline {
   intro: string
   /** One standout fact shown on the closed row */
   highlight: string
+  /** How it started, in Aditya's voice; shown when the row opens */
+  story?: string[]
   milestones: Milestone[]
 }
 
@@ -61,6 +63,10 @@ export const TIMELINES: Timeline[] = [
     title: 'Quant Research & Finance',
     intro: 'I started studying markets at nine. Now I build trading models and make them prove themselves against a simple baseline on data they have never seen.',
     highlight: '2 of ~10,000 setups passed my anti-overfitting rules',
+    story: [
+      'When I was little and low on energy, my dad would put on recordings of professional investors talking about stocks. At first I was bored out of my mind.',
+      'Then something clicked. The boredom turned into curiosity, and the curiosity turned into a deep passion: a handwritten stock journal at 10, my first model at 12, and my own trading AI at 15.'
+    ],
     milestones: [
       {
         id: 'start',
@@ -184,6 +190,10 @@ export const TIMELINES: Timeline[] = [
     title: 'Coding, AI & Technology',
     intro: 'The code behind my research, my trading system and Ridge Tank.',
     highlight: '~1,600 businesses reached by my email bot',
+    story: [
+      'I fell in love with coding through Scratch, building games, animations and stories just to see if I could.',
+      'Then I saw what AI could really do: it lets one person build what used to take a whole team. Since then I use it to build everything, from my trading research to the tools that run Ridge Tank.'
+    ],
     milestones: [
       {
         id: 'first-programs',
@@ -306,6 +316,10 @@ export const TIMELINES: Timeline[] = [
     title: 'Business & Entrepreneurship',
     intro: 'A product concept for DECA, then a startup program I started at my school.',
     highlight: '$1,500 raised for Ridge Tank',
+    story: [
+      'When I got to Mountain Ridge, I took what coding and AI had taught me and started learning digital marketing. I even changed what I watched, swapping mindless entertainment for content that quietly taught me something.',
+      'I learned how to market, how to talk to people and how to sell an idea. Then I found a real problem at my school: students with ideas and nowhere to take them. So I built Ridge Tank.'
+    ],
     milestones: [
       {
         id: 'snap-freeze',
@@ -399,6 +413,10 @@ export const TIMELINES: Timeline[] = [
     title: 'Leadership & Community',
     intro: 'Groups I’ve led or served in.',
     highlight: 'FBLA Member of the Month',
+    story: [
+      'Somewhere along the way I realized all of these passions had one thing in common: community.',
+      'Markets, code and business mean the most when they open doors for other people. Leading, giving back and helping other students start is the part I care about most.'
+    ],
     milestones: [
       {
         id: 'music',

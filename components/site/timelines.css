@@ -632,3 +632,25 @@
   outline: 2px solid var(--color-ea-accent);
   outline-offset: 2px;
 }
+
+.tl-story {
+  max-width: 68ch;
+  margin-bottom: 24px;
+  padding-left: 16px;
+  border-left: 2px solid var(--color-ea-accent);
+}
+
+.tl-story p {
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+.tl-story p + p {
+  margin-top: 8px;
+}
+
+@media (max-width: 760px) {
+  .tl-story p {
+    font-size: 15.5px;
+  }
+}

@@ -607,17 +607,18 @@ const InkCursor = () => {
   const { dot, ring, disc, readLabel } = MOTION.cursor
 
   useEffect(() => {
-    const hero = rootRef.current?.parentElement
+    // The cursor follows the pointer across the whole page, not just the hero
+    const root = document.documentElement
 
-    if (!hero) return
+    root.classList.add('ea-cursor-on')
 
-    // Positioned within the hero, which is the cursor's containing block
     const handleMove = (event: PointerEvent) => {
-      const rect = hero.getBoundingClientRect()
+      if (event.pointerType !== 'mouse') return
+
       const next = modeFor(event.target)
 
-      x.set(event.clientX - rect.left)
-      y.set(event.clientY - rect.top)
+      x.set(event.clientX)
+      y.set(event.clientY)
       visible.set(1)
 
       if (next !== modeRef.current) {
@@ -628,17 +629,20 @@ const InkCursor = () => {
 
     const handleLeave = () => visible.set(0)
 
-    hero.addEventListener('pointermove', handleMove, { passive: true })
-    hero.addEventListener('pointerleave', handleLeave)
+    window.addEventListener('pointermove', handleMove, { passive: true })
+    document.addEventListener('pointerleave', handleLeave)
+    window.addEventListener('blur', handleLeave)
 
     return () => {
-      hero.removeEventListener('pointermove', handleMove)
-      hero.removeEventListener('pointerleave', handleLeave)
+      root.classList.remove('ea-cursor-on')
+      window.removeEventListener('pointermove', handleMove)
+      document.removeEventListener('pointerleave', handleLeave)
+      window.removeEventListener('blur', handleLeave)
     }
   }, [x, y, visible])
 
   return (
-    <div ref={rootRef} aria-hidden className='pointer-events-none absolute inset-0 z-[60] overflow-hidden'>
+    <div ref={rootRef} aria-hidden className='pointer-events-none fixed inset-0 z-[9999] overflow-hidden'>
       {/* The ring and the disc share the trailing position; only one is ever open */}
       <m.div className='absolute top-0 left-0' style={{ x: trailX, y: trailY, opacity: visible }}>
         <m.div

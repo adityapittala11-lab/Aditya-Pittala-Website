@@ -232,14 +232,27 @@ function TimelineRow({
             transition={reduce ? { duration: 0 } : { duration: 0.7, ease: EASE }}
           >
             <div className='tl-body-inner' style={{ '--n': n, '--sel': selected } as CSSProperties}>
-              <m.p
-                className='tl-row-intro'
-                initial={{ opacity: 0, transform: 'translateY(10px)' }}
-                animate={{ opacity: 1, transform: 'translateY(0px)' }}
-                transition={t(0.15)}
-              >
-                {timeline.intro}
-              </m.p>
+              {timeline.story ? (
+                <m.div
+                  className='tl-story'
+                  initial={{ opacity: 0, transform: 'translateY(10px)' }}
+                  animate={{ opacity: 1, transform: 'translateY(0px)' }}
+                  transition={t(0.15)}
+                >
+                  {timeline.story.map(line => (
+                    <p key={line.slice(0, 24)}>{line}</p>
+                  ))}
+                </m.div>
+              ) : (
+                <m.p
+                  className='tl-row-intro'
+                  initial={{ opacity: 0, transform: 'translateY(10px)' }}
+                  animate={{ opacity: 1, transform: 'translateY(0px)' }}
+                  transition={t(0.15)}
+                >
+                  {timeline.intro}
+                </m.p>
+              )}
 
               <div className='tl-scroll'>
               <div className='tl-track'>
