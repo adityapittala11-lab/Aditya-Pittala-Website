@@ -82,10 +82,10 @@ export const TIMELINES: Timeline[] = [
         id: 'prediction-model',
         short: 'First prediction model',
         title: 'My first model, and what it taught me',
-        date: 'Ages 12–13',
+        date: 'Ages 12–13, rebuilt at 15',
         imageSlot: 2,
         image: '/timeline/2.webp',
-        imageAlt: 'Python code for a rolling-window test: train on the past three years, skip four days, test on the next month, then compare against a baseline',
+        imageAlt: 'Simplified Python code for a rolling-window test: train on the past three years, skip four days, test on the next month, then compare against a baseline',
         intro: 'A LightGBM model that used 50+ indicators to predict SPY. My first version reported about 65%. When I rebuilt it properly at 15, the honest answer was no real edge.',
         metrics: [
           { value: '54.1%', label: 'accuracy on unseen months' },
@@ -95,7 +95,8 @@ export const TIMELINES: Timeline[] = [
         details: [
           'Each window trains on the past three years, skips four days, then tests on the next month the model has never seen.',
           'The rebuild fixed three mistakes in my original code: a leak between training and test days, future data filled backward into the past, and no baseline to compare against.',
-          'Lesson: a high number means nothing until you compare it with the dumb answer. Every model I build now has to beat a baseline first.'
+          'Lesson: a high number means nothing until you compare it with the dumb answer. Every model I build now has to beat a baseline first.',
+          'The code pictured is a simplified version of the real loop.'
         ],
         notes: ['Simulated backtest on historical data, not live trading.']
       },
@@ -105,12 +106,14 @@ export const TIMELINES: Timeline[] = [
         title: 'Searching 10,000 strategies',
         date: 'Ages 14–15',
         imageSlot: 3,
-        intro: 'I tested about 10,000 strategy setups across 13 stocks and ETFs to find which rules actually hold up.',
+        intro: 'Across several optimization projects I tested about 10,000 strategy setups, then checked the ones that survived on out-of-sample data and paper trading before trusting any edge.',
         metrics: [
           { value: '~10,000', label: 'strategy setups tested' },
           { value: '13', label: 'tickers' }
         ],
         details: [
+          'Not one giant search: several separate projects, each with its own held-out data.',
+          'Setups that looked good had to hold up on data they were never tuned on, then in paper trading. That is how I guard against overfitting.',
           'Combinations of indicators, entry rules and exit rules.',
           'Genetic algorithms to tune settings: the best setups “breed” and the weak ones drop out each round.',
           'Compared each strategy across different market periods so one lucky stretch couldn’t fool me.',
@@ -142,17 +145,13 @@ export const TIMELINES: Timeline[] = [
         status: 'in-progress',
         imageSlot: 5,
         intro: 'A strategy that uses tuned hyperparameters and AI to decide on trades, with hard risk limits on every position.',
-        metrics: [
-          { value: '10,000', label: 'Monte Carlo simulations in one stress test' },
-          { value: '3', label: 'ways to scale out of a position' }
-        ],
         details: [
           'Every position has a stop-loss floor and an optional profit target. It never relies on gut feeling.',
           'Positions are scaled out in stages, so one bad move can’t wipe out a trade.',
           'Execution research: pricing contracts, filtering out wide bid-ask spreads, capping risk and choosing when in the day to trade.',
           'Monte Carlo simulations replay thousands of possible outcomes to see how bad the worst cases get.'
         ],
-        notes: ['Still in development and tested on paper first.']
+        notes: ['Early stage: no trading results yet. Tested on paper first.']
       }
     ]
   },
@@ -234,15 +233,12 @@ export const TIMELINES: Timeline[] = [
         status: 'in-progress',
         imageSlot: 9,
         intro: 'An AI pipeline that turns trade ideas into structured orders, then watches every position and enforces its risk rules.',
-        metrics: [
-          { value: '~0.8s', label: 'per decision on the fast model' },
-          { value: '3', label: 'AI models: fast, strong and a backup' }
-        ],
         details: [
           'A model ladder: a fast AI model handles everything first and a stronger one steps in only when needed, with a backup if either fails.',
           'Market-data and broker integrations.',
           'A risk engine that scales positions and applies stop-losses automatically.',
-          'A dashboard to test connections and change settings without touching code.'
+          'A dashboard to test connections and change settings without touching code.',
+          'Along the way I also wrote TradingView indicators in Pine Script to watch signals on charts.'
         ]
       },
       {
@@ -260,20 +256,6 @@ export const TIMELINES: Timeline[] = [
           'Personalized emails to Arizona businesses and founders.',
           'A tracker logs every contact: 1,464 records so far.',
           'About 70 individuals contacted on top of businesses.'
-        ]
-      },
-      {
-        id: 'pine-script',
-        short: 'TradingView indicator',
-        title: 'An indicator that doesn’t lie about its past',
-        date: 'Age 15',
-        imageSlot: 11,
-        intro: 'I rewrote a TradingView indicator in Pine Script v6 so its signals stay the same on every chart timeframe.',
-        details: [
-          'Timeframe lock: signals are calculated on one timeframe, such as 15 minutes, and shown everywhere.',
-          'Used request.security() with lookahead off, so no future data leaks in.',
-          'Stopped “repainting,” where an indicator quietly rewrites old signals and looks more accurate than it was.',
-          'Removed duplicate labels.'
         ]
       },
       {
@@ -339,10 +321,6 @@ export const TIMELINES: Timeline[] = [
         image: '/work/ridge-tank-meeting.webp',
         imageAlt: 'Students at a Ridge Tank meeting in the school media center',
         intro: 'A Shark Tank-style program where teams of students build startups and pitch them to student judges.',
-        metrics: [
-          { value: '40+', label: 'at the first meeting' },
-          { value: '60+', label: 'at the second' }
-        ],
         details: [
           'I’m the founder and president, and I run marketing and tech.',
           'Teams of 2–3 move through Spark (finding a problem), Build & Launch, the Tank and a Finale.',
@@ -359,21 +337,7 @@ export const TIMELINES: Timeline[] = [
         image: '/work/ridge-tank-hoodie-sponsors.webp',
         imageAlt: 'Ridge Tank poster thanking its hoodie sponsors',
         intro: 'I raised Ridge Tank’s money myself, from local businesses.',
-        metrics: [
-          { value: '$1,500', label: 'raised' },
-          { value: '4', label: 'local sponsors' }
-        ],
         details: ['Sylvan Learning, Lund Mortgage Team, Ramsey Auto Center and Breakthrough Smash Room.']
-      },
-      {
-        id: 'press',
-        short: 'In the news',
-        title: 'In the Peoria Independent',
-        date: 'Age 15',
-        image: '/work/press-peoria-independent.webp',
-        imageAlt: 'Ridge Tank adviser Paul Hintz and Ridge Tank President Aditya Pittala, as pictured in the Peoria Independent',
-        intro: 'A news story on how fast Ridge Tank grew, its sponsors and the students running it.',
-        links: [{ label: 'Read the article', href: ARTICLE }]
       },
       {
         id: 'next',
@@ -392,7 +356,7 @@ export const TIMELINES: Timeline[] = [
     id: 'leadership',
     title: 'Leadership & Community',
     intro: 'Groups I’ve led or served in.',
-    highlight: '60+ students in the club I started',
+    highlight: 'FBLA Member of the Month',
     milestones: [
       {
         id: 'tri-m',
@@ -410,15 +374,6 @@ export const TIMELINES: Timeline[] = [
         image: '/work/myac-lact-flag.webp',
         imageAlt: 'Aditya carrying the American flag into the League of Arizona Cities and Towns conference',
         intro: 'I represented the commission at the League of Arizona Cities and Towns conference and helped carry the flag in the opening procession.'
-      },
-      {
-        id: 'ridge-tank-lead',
-        short: 'Leading Ridge Tank',
-        title: 'Leading Ridge Tank',
-        date: 'Age 15',
-        imageSlot: 15,
-        intro: 'I recruit the speakers, sign the sponsors and run the meetings. Any student can walk in.',
-        details: ['Built the officer team, the student judges (“Sharks”) and the Academy that teams work through.']
       },
       {
         id: 'fbla',

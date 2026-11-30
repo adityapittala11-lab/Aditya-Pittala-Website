@@ -5,8 +5,34 @@ import type { FolderSheet } from '@/components/ui/frosted-folder-lookbook'
 export const ARTICLE_URL =
   'https://www.yourvalley.net/peoria-independent/stories/shark-tank-style-program-taking-off-at-mountain-ridge-high,744618'
 export const RIDGE_TANK_URL = 'https://ridge-tank-website.vercel.app'
+export const EMAIL = 'adityapittala.11@gmail.com'
+export const RIDGE_TANK_EMAIL = 'ridgetank.club@gmail.com'
 
 export const BOOKS: EliasBook[] = [
+  {
+    label: 'First model',
+    title: 'First Model',
+    coverLines: ['First', 'Model'],
+    topics: ['Python', 'LightGBM'],
+    art: 'days',
+    colors: { cover: '#f4f0e8', type: '#171416', spine: '#641f37' },
+    chapter: 'Lesson one',
+    chapterTitle: 'Baseline',
+    text: '54.1% against a 54.4% baseline. No edge, and the most useful thing I have learned.',
+    href: '#first-model'
+  },
+  {
+    label: 'ML model',
+    title: 'Vajra',
+    coverLines: ['Vajra'],
+    topics: ['LightGBM', 'Obsidian'],
+    art: 'lamp',
+    colors: { cover: '#e9e1d7', type: '#171416', spine: '#9a6a78' },
+    chapter: 'Chapter one',
+    chapterTitle: 'Branches',
+    text: 'About 350 decision trees, mapped in Obsidian so I could see how it decides.',
+    href: '#vajra'
+  },
   {
     label: 'Building now',
     title: 'VixVin',
@@ -16,29 +42,8 @@ export const BOOKS: EliasBook[] = [
     colors: { cover: '#4a1426', type: '#fbf8f2', spine: '#2d0c18' },
     chapter: 'Chapter one',
     chapterTitle: 'Signal',
-    text: 'An AI-driven trading strategy with hard risk limits on every position. In development.'
-  },
-  {
-    label: 'Founder',
-    title: 'Ridge Tank',
-    coverLines: ['Ridge', 'Tank'],
-    topics: ['Founder', 'FBLA'],
-    art: 'sunrise',
-    colors: { cover: '#f4f0e8', type: '#171416', spine: '#641f37' },
-    chapter: 'Chapter one',
-    chapterTitle: 'Spark',
-    text: 'Students pitch real business ideas to student Sharks. More than 60 came to our second meeting.'
-  },
-  {
-    label: 'DECA project',
-    title: 'Snap Freeze',
-    coverLines: ['Snap', 'Freeze'],
-    topics: ['DECA', 'Product'],
-    art: 'lamp',
-    colors: { cover: '#e9e1d7', type: '#171416', spine: '#9a6a78' },
-    chapter: 'Chapter one',
-    chapterTitle: 'Supercool',
-    text: 'A slushy product concept for DECA, built on research into supercooling and nucleation.'
+    text: 'An AI-driven trading strategy with hard risk limits on every position. Early stage.',
+    href: '#vixvin'
   }
 ]
 
@@ -50,11 +55,12 @@ export const LETTER: EliasLetter = {
   postmark: 'Tomorrow',
   seal: 'AP',
   sealing: 'Sealed for',
+  sealedFor: 'Age 18',
   messages: [
+    'Build a model that beats its baseline on data it has never seen.',
+    'Test VixVin on paper before trusting it with anything real.',
     'Host the first Ridge Tank Demo Day this February.',
-    'Raise up to $8,000 for student founders this year.',
-    'Bring 300 students and families to the spring finale.',
-    'Help students launch real businesses before we graduate.'
+    'Turn this research into a career in quant finance.'
   ],
   counter: 'Goal'
 }
@@ -74,49 +80,49 @@ export type ProjectFile = {
 // The journey, in order. Photos come from Aditya's Google Photos; posters are his own Ridge Tank designs
 export const PROJECTS: ProjectFile[] = [
   {
-    id: 'snap-freeze',
+    id: 'first-model',
     step: '01',
-    period: 'Ages 14–15',
-    title: 'Snap Freeze',
-    subtitle: 'DECA innovation plan',
-    line: 'Product concept · Age 14–15',
-    footer: 'Concept and research',
-    intro: 'A drink that turns to slush the moment you open it. Researched, prototyped and pitched at DECA States.',
+    period: 'Ages 12–13, rebuilt at 15',
+    title: 'First Model',
+    subtitle: 'LightGBM on SPY',
+    line: 'Rolling-window test · 133 months',
+    footer: 'Honest result',
+    intro: 'My first prediction model, rebuilt properly. It did not beat the baseline, and that taught me more than a win would have.',
     sheets: [
-      { image: '/work/snap-freeze-lineup.webp', alt: 'Six Snap Freeze tropical drink prototypes in a row beside a wooden Snap Freeze crate', code: 'Sheet 01', title: 'Prototype lineup', detail: 'Six tropical flavors' },
-      { image: '/work/snap-freeze-cans.webp', alt: 'Two pink dragon fruit Snap Freeze can designs', code: 'Sheet 02', title: 'Can design', detail: 'Packaging concepts' },
-      { image: '/work/snap-freeze-logo.webp', alt: 'Snap Freeze Tropical logo with palm leaves and icicle lettering', code: 'Sheet 03', title: 'Brand', detail: 'Snap Freeze Tropical' },
-      { image: '/work/deca-superlative.webp', alt: 'Ridge DECA 2025–26 superlative certificate for Aditya Pittala, Hardest Working Freshman', code: 'Sheet 04', title: 'Hardest Working Freshman', detail: 'Ridge DECA superlative, age 15' }
+      { code: 'Sheet 01', title: 'The result', detail: 'No real edge', panel: { big: '54.1%', small: 'accuracy vs a 54.4% “always guess no” baseline', tone: 'burgundy' } },
+      { code: 'Sheet 02', title: 'The test', detail: 'Train 3 years, skip 4 days, test 1 month', panel: { big: '133', small: 'unseen test months, 2013 to 2024', tone: 'ink' } },
+      { image: '/timeline/7.webp', alt: 'SHAP summary plot of how each feature pushed predictions', code: 'Sheet 03', title: 'Explaining it', detail: 'SHAP values per feature' },
+      { image: '/timeline/1.webp', alt: 'Aditya as a kid at his desk in front of two monitors of stock charts', code: 'Sheet 04', title: 'Where it started', detail: 'Age 9' }
     ]
   },
   {
-    id: 'fbla',
+    id: 'vajra',
     step: '02',
-    period: 'Age 14 to now',
-    title: 'FBLA',
-    subtitle: 'Future Business Leaders of America',
-    line: 'Mountain Ridge chapter',
-    footer: 'Competitor and member',
-    intro: 'Nationals as a freshman, Member of the Month as a sophomore, and the chapter that became Ridge Tank’s home.',
+    period: 'Age 15',
+    title: 'Vajra',
+    subtitle: 'LightGBM research model',
+    line: '~350 decision trees',
+    footer: 'Mapped in Obsidian',
+    intro: 'A model of about 350 decision trees. I mapped its structure in Obsidian to see how it actually branches.',
     sheets: [
-      { image: '/work/fbla-stage.webp', alt: 'Aditya on stage at an FBLA conference receiving recognition', code: 'Sheet 01', title: 'On stage', detail: 'FBLA conference' },
-      { image: '/work/fbla-nationals.webp', alt: 'The main stage at the FBLA National Leadership Conference', code: 'Sheet 02', title: 'Nationals', detail: 'Qualified as a freshman' },
-      { code: 'Sheet 03', title: 'Member of the Month', detail: 'Age 15', panel: { big: '15', small: 'Named FBLA Member of the Month', tone: 'paper' } },
-      { image: '/work/ridge-tank-thank-you-fbla.webp', alt: 'Ridge Tank poster thanking the Mountain Ridge FBLA chapter for giving Ridge Tank a home', code: 'Sheet 04', title: 'Home chapter', detail: 'Where Ridge Tank lives' }
+      { image: '/timeline/18.webp', alt: 'Obsidian 3D graph of the Vajra model', code: 'Sheet 01', title: 'The map', detail: 'Obsidian graph view' },
+      { code: 'Sheet 02', title: 'Features', detail: 'Which inputs actually help', panel: { big: 'Dozens', small: 'of candidate features tested', tone: 'paper' } },
+      { code: 'Sheet 03', title: 'Size', detail: 'Trees voting together', panel: { big: '~350', small: 'decision trees, 1,000s of nodes', tone: 'ink' } }
     ]
   },
   {
-    id: 'myac',
+    id: 'vixvin',
     step: '03',
-    period: 'Age 15',
-    title: 'MYAC',
-    subtitle: 'Glendale youth commission',
-    line: 'League of Arizona Cities and Towns',
-    footer: 'Community and civics',
-    intro: 'Carrying the flag for Glendale’s youth commission at the League of Arizona Cities and Towns.',
+    period: 'Ages 14–15',
+    title: 'VixVin',
+    subtitle: 'AI-driven trading strategy',
+    line: 'Early stage · paper first',
+    footer: 'In development',
+    intro: 'An AI pipeline that turns trade ideas into structured orders and enforces hard risk limits. Early stage, with no results claimed yet.',
     sheets: [
-      { image: '/work/myac-lact-flag.webp', alt: 'Aditya carrying the American flag into the League of Arizona Cities and Towns conference', code: 'Sheet 01', title: 'Opening procession', detail: 'League of Arizona Cities and Towns' },
-      { image: '/work/myac-lact-group.webp', alt: 'Glendale MYAC members together at the conference', code: 'Sheet 02', title: 'Glendale MYAC', detail: 'Age 15' }
+      { code: 'Sheet 01', title: 'Model ladder', detail: 'Fast model first, stronger one when needed', panel: { big: 'AI', small: 'fast model, strong model, and a backup', tone: 'burgundy' } },
+      { code: 'Sheet 02', title: 'Risk engine', detail: 'Rules, not gut feeling', panel: { big: 'Stop', small: 'a stop-loss floor on every position, scaled exits', tone: 'ink' } },
+      { code: 'Sheet 03', title: 'Testing', detail: 'Before anything real', panel: { big: 'Paper', small: 'tested on paper first, no results claimed', tone: 'paper' } }
     ]
   }
 ]

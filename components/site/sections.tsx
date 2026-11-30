@@ -58,7 +58,7 @@ export function CurrentFocus({
               animate={play ? { opacity: 1, transform: 'translateY(0px)' } : undefined}
               transition={t(0)}
             >
-              Current focus, started at 15
+              What I lead at school
             </m.p>
             <h2 id='focus-title' className='sx-title'>
               <Letters text={file.title} play={play} delay={0.05} />
@@ -167,7 +167,7 @@ export function Press({
   )
 }
 
-export function Contact({ links }: { links: Link[] }) {
+export function Contact({ links, emails }: { links: Link[]; emails?: { label: string; address: string }[] }) {
   const ref = useRef< HTMLElement >(null)
   const play = useInView(ref, { once: true, amount: 0.4 })
   const { t } = useT()
@@ -179,6 +179,23 @@ export function Contact({ links }: { links: Link[] }) {
           <h2 id='contact-title' className='sx-title sx-title-sm'>
             <Letters text='Contact' play={play} />
           </h2>
+          {emails && (
+            <m.dl
+              className='sx-contact-emails'
+              initial={{ opacity: 0, transform: 'translateY(10px)' }}
+              animate={play ? { opacity: 1, transform: 'translateY(0px)' } : undefined}
+              transition={t(0.25)}
+            >
+              {emails.map(item => (
+                <div key={item.address}>
+                  <dt>{item.label}</dt>
+                  <dd>
+                    <a href={`mailto:${item.address}`}>{item.address}</a>
+                  </dd>
+                </div>
+              ))}
+            </m.dl>
+          )}
           <m.ul
             className='sx-contact-links'
             initial={{ opacity: 0, transform: 'translateY(10px)' }}

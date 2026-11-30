@@ -58,6 +58,8 @@ export interface EliasBook {
   chapterTitle: string
   /** Opening text shown on the first page when the book is open */
   text: string
+  /** If set, clicking the book scrolls to this anchor instead of opening it */
+  href?: string
 }
 
 export interface EliasLetter {
@@ -77,6 +79,8 @@ export interface EliasLetter {
   messages: string[]
   /** Word before the letter counter, e.g. "Letter" (renders "Letter 01 / 04") */
   counter: string
+  /** Fixed label for when the letter is sealed for, e.g. "Age 18". Default: tomorrow's date */
+  sealedFor?: string
 }
 
 export interface EliasSocialLink {
@@ -1253,9 +1257,9 @@ const TomorrowLetter = () => {
               transition={reduceMotion ? { duration: 0 } : { duration: 0.9, ease: [0.6, 0, 0.35, 1] }}
             >
               <p className='ea-letter-eyebrow'>
-                {LETTER.sealing} · {tomorrowLabel()}
+                {LETTER.sealing} · {LETTER.sealedFor ?? tomorrowLabel()}
               </p>
-              <Envelope date={tomorrowLabel()} />
+              <Envelope date={LETTER.sealedFor ?? tomorrowLabel()} />
             </m.div>
           )}
         </AnimatePresence>
@@ -1387,6 +1391,20 @@ const FeaturedBook = () => {
   const handleClick = () => {
     peek.set(0)
 
+    // Books that point at a project go there instead of opening
+    if (book.href) {
+      const target = document.querySelector(book.href)
+
+      if (target) {
+        target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' })
+        history.replaceState(null, '', book.href)
+      } else {
+        window.location.href = book.href
+      }
+
+      return
+    }
+
     if (!open) {
       setOpen(true)
 
@@ -1466,7 +1484,7 @@ const FeaturedBook = () => {
       <m.button
         type='button'
         aria-expanded={open}
-        aria-label={`${open ? BOOK_CARD.close : BOOK_CARD.open} ${book.title}`}
+        aria-label={book.href ? `Go to ${book.title} in my work` : `${open ? BOOK_CARD.close : BOOK_CARD.open} ${book.title}`}
         className='ea-book-frame block w-full overflow-hidden'
         initial={{ clipPath: 'inset(0% 0% 100% 0%)' }}
         animate={started ? { clipPath: 'inset(0% 0% 0% 0%)' } : undefined}
@@ -1578,7 +1596,7 @@ const FeaturedBook = () => {
           </m.span>
         </m.span>
         <m.a
-          href={BOOK_CARD.href}
+          href={book.href ?? BOOK_CARD.href}
           aria-label={`See ${book.title} in my work`}
           className='ea-book-arrow relative shrink-0 rounded-full after:absolute after:-inset-2'
           initial={{ transform: 'scale(0) rotate(-90deg)' }}

@@ -4,7 +4,7 @@ import ThemeToggle from '@/components/theme-toggle'
 import Timelines from '@/components/site/timelines'
 import { TIMELINES } from '@/lib/timelines'
 import { CurrentFocus, Contact, Press } from '@/components/site/sections'
-import { ARTICLE_URL, BOOKS, FOCUS_STATS, LETTER, PRESS, PROJECTS, RIDGE_TANK_FILE, RIDGE_TANK_URL } from '@/lib/site-content'
+import { ARTICLE_URL, BOOKS, EMAIL, FOCUS_STATS, LETTER, PRESS, PROJECTS, RIDGE_TANK_EMAIL, RIDGE_TANK_FILE, RIDGE_TANK_URL } from '@/lib/site-content'
 
 export default function Home() {
   return (
@@ -18,15 +18,14 @@ export default function Home() {
           navLinks={{
             left: [
               { label: 'Story', href: '#timeline' },
-              { label: 'Now', href: '#now' },
-              { label: 'Work', href: '#work' }
+              { label: 'Work', href: '#work' },
+              { label: 'Ridge Tank', href: '#now' }
             ],
             right: [
-              { label: 'Press', href: '#press' },
-              { label: 'Ridge Tank', href: RIDGE_TANK_URL }
+              { label: 'Press', href: '#press' }
             ]
           }}
-          navCta={{ label: 'See my work', href: '#work' }}
+          navCta={{ label: 'Contact', href: '#contact' }}
           navExtra={<ThemeToggle />}
           navStatus={{ label: 'Now', detail: 'Building VixVin' }}
           name={{ first: 'Aditya', last: 'Pittala' }}
@@ -50,17 +49,16 @@ export default function Home() {
             { label: 'News story', href: ARTICLE_URL }
           ]}
           motion={{ cursor: { readLabel: 'Open' } }}
-          splash={{ nameSizes: { first: 218, last: 196 } }}
+          splash={{ nameSizes: { first: 218, last: 196 }, openAt: 0.6, openDuration: 0.7 }}
         />
 
         <Timelines timelines={TIMELINES} />
 
-        <CurrentFocus file={RIDGE_TANK_FILE} stats={FOCUS_STATS} link={{ label: 'Visit Ridge Tank', href: RIDGE_TANK_URL }} />
 
         <section id='work' className='work' aria-labelledby='work-title'>
           <div className='work-head'>
             <h2 id='work-title'>Selected work</h2>
-            <p>Open a file to see inside.</p>
+            <p>My strongest work. Open a file to see inside.</p>
           </div>
           <ol className='journey'>
             {PROJECTS.map(project => (
@@ -88,12 +86,17 @@ export default function Home() {
           </ol>
         </section>
 
+        <CurrentFocus file={RIDGE_TANK_FILE} stats={FOCUS_STATS} link={{ label: 'Visit Ridge Tank', href: RIDGE_TANK_URL }} />
+
         <Press press={PRESS} />
         <Contact
+          emails={[
+            { label: 'Me', address: EMAIL },
+            { label: 'Ridge Tank', address: RIDGE_TANK_EMAIL }
+          ]}
           links={[
             { label: 'Ridge Tank website', href: RIDGE_TANK_URL },
-            { label: 'Read the news story', href: ARTICLE_URL },
-            { label: 'Back to top', href: '#top' }
+            { label: 'Read the news story', href: ARTICLE_URL }
           ]}
         />
       </main>
