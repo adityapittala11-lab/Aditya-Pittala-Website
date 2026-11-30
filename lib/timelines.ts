@@ -376,9 +376,17 @@ export const TIMELINES: Timeline[] = [
         id: 'music',
         short: 'Music & stage',
         title: 'Carnatic music and live performance',
+        date: 'Age 14',
         imageSlot: 19,
+        image: '/timeline/19.webp',
+        imageAlt: 'Aditya and his Indian dance group on the arena jumbotron at a Phoenix Suns game',
         intro: 'I sing and play violin in the Carnatic (South Indian classical) tradition, and I have performed Indian dance at NBA and NFL events.',
-        details: ['Carnatic vocal and Carnatic violin training.', 'Live performances at NBA and NFL events.']
+        details: [
+          'Carnatic vocal and Carnatic violin training.',
+          'Featured by Gurupadam Institute of Music for Navaratri: a kirtan in raga Arabhi, composed by Muthuswami Dikshitar.',
+          'Performed Indian dance at a Phoenix Suns game, on the arena’s big screen (pictured), and at NFL events.'
+        ],
+        links: [{ label: 'Watch me sing', href: 'https://www.facebook.com/watch/?v=2312187059533569' }]
       },
       {
         id: 'tri-m',
