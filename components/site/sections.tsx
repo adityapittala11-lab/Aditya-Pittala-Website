@@ -5,7 +5,7 @@
  * Same motion vocabulary as the hero: masked letters, written lines and rules drawn left to right.
  */
 
-import { useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { domAnimation, LazyMotion, m, useInView } from 'motion/react'
 import { ArrowUpRightIcon } from 'lucide-react'
 import FrostedFolderLookbook from '@/components/ui/frosted-folder-lookbook'
@@ -190,6 +190,19 @@ export function Press({
   )
 }
 
+/** The address is only put together in the browser, so scrapers reading the HTML never see it */
+function Email({ parts }: { parts: string }) {
+  const [address, setAddress] = useState< string | null >(null)
+
+  useEffect(() => {
+    setAddress(parts.split('|').reverse().join('@'))
+  }, [parts])
+
+  if (!address) return <span>{parts.split('|').reverse().join(' [at] ')}</span>
+
+  return <a href={`mailto:${address}`}>{address}</a>
+}
+
 export function Contact({ links, emails }: { links: Link[]; emails?: { label: string; address: string }[] }) {
   const ref = useRef< HTMLElement >(null)
   const play = useInView(ref, { once: true, amount: 0.4 })
@@ -210,10 +223,10 @@ export function Contact({ links, emails }: { links: Link[]; emails?: { label: st
               transition={t(0.25)}
             >
               {emails.map(item => (
-                <div key={item.address}>
+                <div key={item.label}>
                   <dt>{item.label}</dt>
                   <dd>
-                    <a href={`mailto:${item.address}`}>{item.address}</a>
+                    <Email parts={item.address} />
                   </dd>
                 </div>
               ))}

@@ -30,10 +30,10 @@ export default function Home() {
           navStatus={{ label: 'Now', detail: 'Building VixVin' }}
           name={{ first: 'Aditya', last: 'Pittala' }}
           intro={{
-            roles: ['Quant research', 'Code & AI', 'Founder'],
-            headline: ['I build and test', 'trading models,', 'and a startup club', 'at my school.'],
+            roles: ['Founder', 'Quant researcher', 'Age 15'],
+            headline: ['I founded a', '60-student startup', 'incubator and built', 'my own trading AI.'],
             description:
-              'Studying markets since I was nine. I build trading models in Python and test them on data they have never seen. I also founded Ridge Tank.'
+              'Raised $1,500 from 7 local businesses in two months, got featured in the Peoria Independent, and competed at FBLA Nationals. My AI, Vajra, runs on about 350 decision trees.'
           }}
           portrait={{
             src: '/aditya-portrait.webp',
@@ -47,9 +47,9 @@ export default function Home() {
             heading: 'Best so far',
             items: [
               { value: 'Vajra', label: 'Hedge-fund-style trading AI, mapped in 3D', meta: 'Runs locally on one computer. Small edge, big lessons', note: '', href: '#vajra' },
-              { value: '60+', label: 'Students in the incubator I founded', meta: 'They pitch real ideas, Shark Tank-style. Age 15', note: '', href: '#now' },
+              { value: 'Press', label: 'Featured in the Peoria Independent', meta: 'For founding Ridge Tank. Nov 2026', note: '', href: '#press' },
               { value: 'Nationals', label: 'FBLA Capstone, its highest award level', meta: 'Competed at the national level. Age 15', note: '', href: '#tl-business' },
-              { value: '4.42', label: 'Weighted GPA', meta: 'While doing all of this. Age 15', note: '', href: '#tl-education' },
+              { value: '4.42', label: 'GPA', meta: 'Weighted. Age 15', note: '', href: '#tl-education' },
               { value: 'Stage', label: 'Carnatic singer and violinist', meta: 'Performed at NBA and NFL events. Tennis, skating', note: '', href: '#beyond' }
             ]
           }}
@@ -88,21 +88,21 @@ export default function Home() {
                   wordmark='AP'
                   sheets={project.sheets}
                   background='var(--work-bg)'
-                  height='clamp(460px, 62svh, 580px)'
+                  height='clamp(380px, 50svh, 470px)'
                 />
               </li>
             ))}
           </ol>
         </section>
 
-        <CurrentFocus file={RIDGE_TANK_FILE} stats={FOCUS_STATS} link={{ label: 'Visit Ridge Tank', href: RIDGE_TANK_URL }} quotes={QUOTES.filter(q => !q.name.startsWith('NAU_'))} />
+        <CurrentFocus file={RIDGE_TANK_FILE} stats={FOCUS_STATS} link={{ label: 'Visit Ridge Tank', href: RIDGE_TANK_URL }} quotes={QUOTES} />
 
         <Press press={PRESS} />
         <Beyond groups={ACTIVITIES} />
         <Contact
           emails={[
-            { label: 'Me', address: EMAIL },
-            { label: 'Ridge Tank', address: RIDGE_TANK_EMAIL }
+            { label: 'Me', address: EMAIL.split('@').reverse().join('|') },
+            { label: 'Ridge Tank', address: RIDGE_TANK_EMAIL.split('@').reverse().join('|') }
           ]}
           links={[
             { label: 'Ridge Tank website', href: RIDGE_TANK_URL },

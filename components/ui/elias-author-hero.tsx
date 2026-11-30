@@ -1364,6 +1364,8 @@ const FeaturedBook = () => {
   // States
   const [index, setIndex] = useState(0)
   const [open, setOpen] = useState(false)
+  const [paused, setPaused] = useState(false)
+  const [focused, setFocused] = useState(false)
 
   // Set once the first swap happens: from then on a book arrives by sliding in, without the page-load entrance
   const [cycled, setCycled] = useState(false)
@@ -1497,7 +1499,7 @@ const FeaturedBook = () => {
    * screen or in a hidden tab the wait holds, and shownRef keeps how long the book had been shown
    */
   useEffect(() => {
-    if (!started || hovered || open || reduceMotion || !onScreen) return
+    if (!started || hovered || open || paused || focused || reduceMotion || !onScreen) return
 
     const shown = shownRef.current?.index === index ? shownRef.current.ms : 0
     const begun = performance.now() - shown
@@ -1514,7 +1516,7 @@ const FeaturedBook = () => {
       shownRef.current = { index, ms: performance.now() - begun }
       window.clearTimeout(timer)
     }
-  }, [started, hovered, open, reduceMotion, onScreen, index])
+  }, [started, hovered, open, paused, focused, reduceMotion, onScreen, index])
 
   // A hover or an open book starts the next wait from the beginning
   useEffect(() => {
@@ -1544,7 +1546,13 @@ const FeaturedBook = () => {
   }
 
   return (
-    <figure className='ea-book'>
+    <figure
+      className='ea-book'
+      onFocus={() => setFocused(true)}
+      onBlur={event => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setFocused(false)
+      }}
+    >
       <m.button
         type='button'
         aria-expanded={open}
@@ -1659,6 +1667,21 @@ const FeaturedBook = () => {
             ))}
           </m.span>
         </m.span>
+        {BOOKS.length > 1 && !reduceMotion && (
+          <button
+            type='button'
+            className='ea-book-pause'
+            aria-pressed={paused}
+            aria-label={paused ? 'Play the book slideshow' : 'Pause the book slideshow'}
+            onClick={() => setPaused(value => !value)}
+          >
+            {paused ? (
+              <svg viewBox='0 0 12 12' aria-hidden><path d='M3 2l7 4-7 4z' fill='currentColor' /></svg>
+            ) : (
+              <svg viewBox='0 0 12 12' aria-hidden><path d='M3 2h2v8H3zM7 2h2v8H7z' fill='currentColor' /></svg>
+            )}
+          </button>
+        )}
         <m.a
           href={book.href ?? BOOK_CARD.href}
           aria-label={`See ${book.title} in my work`}

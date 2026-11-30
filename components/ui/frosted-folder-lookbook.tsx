@@ -491,7 +491,7 @@ export function FrostedFolderLookbook({
               <div className="ffl-in">
                 <div className="ffl-photo">
                   {sh.image ? (
-                    <img src={sh.image} alt={sh.alt || sh.title} width={502} height={759} decoding="async" draggable={false} style={{ maxWidth: "none" }} />
+                    <img src={sh.image} alt={sh.alt || sh.title} width={502} height={759} loading="lazy" decoding="async" draggable={false} style={{ maxWidth: "none" }} />
                   ) : sh.panel ? (
                     <div className={"ffl-panel ffl-tone-" + (sh.panel.tone || "burgundy")}>
                       {sh.panel.big ? <span className="ffl-big">{sh.panel.big}</span> : null}
@@ -527,7 +527,7 @@ export function FrostedFolderLookbook({
             <div className="ffl-sheen" aria-hidden="true" />
             <div ref={faceRef} className="ffl-face">
               <div className="ffl-head">
-                <h2 className="ffl-title">{title}</h2>
+                <p className="ffl-title" aria-hidden="true">{title}</p>
                 {subtitle ? <p>{subtitle}</p> : null}
                 {line ? <p>{line}</p> : null}
               </div>

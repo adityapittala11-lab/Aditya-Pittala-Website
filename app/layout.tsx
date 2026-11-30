@@ -6,8 +6,19 @@ import '@fontsource/ibm-plex-mono/400.css'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'Aditya Pittala | Entrepreneurship, Technology and Projects',
-  description: 'Aditya Pittala is a student founder who builds projects in entrepreneurship and technology, including Ridge Tank.',
+  metadataBase: new URL('https://adityapittala.com'),
+  title: 'Aditya Pittala | Trading models and startups',
+  description: 'Aditya Pittala builds and tests trading models in Python and founded Ridge Tank, a Shark Tank-style startup club with 60+ students.',
+  icons: { icon: '/favicon.png', apple: '/apple-touch-icon.png' },
+  openGraph: {
+    title: 'Aditya Pittala',
+    description: 'I build and test trading models, and founded Ridge Tank, a Shark Tank-style startup club.',
+    url: 'https://adityapittala.com',
+    siteName: 'Aditya Pittala',
+    images: [{ url: '/og.png', width: 1200, height: 630, alt: 'Aditya Pittala' }],
+    type: 'website'
+  },
+  twitter: { card: 'summary_large_image', title: 'Aditya Pittala', images: ['/og.png'] },
   robots: { index: false, follow: false }
 }
 

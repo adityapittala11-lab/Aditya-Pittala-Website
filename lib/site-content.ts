@@ -10,16 +10,16 @@ export const RIDGE_TANK_EMAIL = 'ridgetank.club@gmail.com'
 
 export const BOOKS: EliasBook[] = [
   {
-    label: 'First model',
-    title: 'Project Alpha',
-    coverLines: ['Project', 'Alpha'],
-    topics: ['Python', 'LightGBM'],
-    art: 'days',
+    label: 'Founder',
+    title: 'Ridge Tank',
+    coverLines: ['Ridge', 'Tank'],
+    topics: ['Startups', 'FBLA'],
+    art: 'sunrise',
     colors: { cover: '#f4f0e8', type: '#171416', spine: '#641f37' },
-    chapter: 'Lesson one',
-    chapterTitle: 'Baseline',
-    text: '54.1% against a 54.4% baseline. No edge, and the most useful thing I have learned.',
-    href: '#first-model'
+    chapter: 'Chapter one',
+    chapterTitle: 'Spark',
+    text: 'A Shark Tank-style startup club I founded. 60+ students, 7 sponsors.',
+    href: '#now'
   },
   {
     label: 'ML model',
@@ -189,7 +189,7 @@ export const QUOTES: { text: string; name: string; role: string; source?: string
   },
   {
     text: 'Joining a club or being part of something like Ridge Tank can boost students’ chances at earning private scholarships. It also helps build essential skills such as public speaking and critical thinking.',
-    name: 'NAU_NAME',
-    role: 'NAU_ROLE'
+    name: 'Jennifer Osuna Rosas',
+    role: 'Student Recruitment Coordinator, Northern Arizona University'
   }
 ]

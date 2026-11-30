@@ -168,6 +168,22 @@
   }
 }
 
+@media (min-width: 560px) and (max-width: 1023px) {
+  .ea-nav-cta .ea-cta {
+    gap: 8px;
+    padding: 4px 4px 4px 14px;
+  }
+
+  .ea-nav-cta .ea-cta-label {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    font-size: 12px;
+  }
+}
+
 /* The note at the navbar's left edge: shown from 1024px, where it balances the contact button */
 .ea-nav-status {
   display: none;
@@ -1569,4 +1585,32 @@
   .ea-ach-note {
     font-size: max(12px, calc(12.5 * var(--ea-u)));
   }
+}
+
+.ea-book-pause {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid color-mix(in srgb, var(--color-ea-ink) 25%, transparent);
+  border-radius: 50%;
+  color: var(--color-ea-ink);
+  cursor: pointer;
+  transition: border-color 0.3s, color 0.3s;
+}
+
+.ea-book-pause svg {
+  width: 10px;
+  height: 10px;
+}
+
+.ea-book-pause:hover {
+  border-color: var(--color-ea-accent);
+  color: var(--color-ea-accent);
+}
+
+.ea-book-pause:focus-visible {
+  outline: 2px solid var(--color-ea-accent);
+  outline-offset: 2px;
 }
