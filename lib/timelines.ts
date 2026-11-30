@@ -65,7 +65,7 @@ export const TIMELINES: Timeline[] = [
     highlight: '2 of ~10,000 setups passed my anti-overfitting rules',
     story: [
       'When I was little and low on energy, my dad would put on recordings of professional investors talking about stocks. At first I was bored out of my mind.',
-      'Then something clicked. The boredom turned into curiosity, and the curiosity turned into a deep passion: a handwritten stock journal at 10, my first model at 12, and my own trading AI at 15.'
+      'Then something clicked. The boredom turned into curiosity, and the curiosity turned into a deep passion: a handwritten stock journal at 10, my first trading AI at 13, and Vajra at 15.'
     ],
     milestones: [
       {
@@ -233,7 +233,7 @@ export const TIMELINES: Timeline[] = [
         imageSlot: 8,
         image: '/timeline/8.webp',
         imageAlt: 'Bar chart of the features the model relied on most, averaged across rolling windows: ADX, on-balance volume and accumulation/distribution lead',
-        intro: 'A LightGBM trading AI built the way hedge-fund models are: about 350 decision trees voting on every prediction, running locally on a single computer. It found a small edge, but not enough to compound consistently in today’s market.',
+        intro: 'A LightGBM trading AI built the way hedge-fund models are: about 350 decision trees that each correct the mistakes of the ones before them, running locally on a single computer. It found a small edge, but not enough to compound consistently in today’s market.',
         metrics: [
           { value: '~350', label: 'decision trees' },
           { value: '1', label: 'computer it runs on, locally' },

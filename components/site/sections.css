@@ -325,3 +325,69 @@
   color: var(--color-ea-ink);
   font-weight: 600;
 }
+
+/* Floating contact button, phones and small tablets */
+.sx-float-contact {
+  position: fixed;
+  z-index: 70;
+  right: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  display: none;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: #641f37;
+  color: #fbf8f2;
+  font-family: var(--font-ea-sans, sans-serif);
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 10px 24px -10px rgb(23 20 22 / 0.5);
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition: opacity 0.35s, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sx-float-contact svg {
+  width: 16px;
+  height: 16px;
+}
+
+.sx-float-contact.is-shown {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+@media (max-width: 1023px) {
+  .sx-float-contact {
+    display: inline-flex;
+  }
+}
+
+/* Shorter page on phones */
+@media (max-width: 640px) {
+  .sx-beyond-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 16px;
+  }
+
+  .sx-beyond-group li {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .sx-section {
+    padding-block: 40px;
+  }
+
+  .sx-quotes ul {
+    gap: 18px;
+  }
+
+  .sx-quotes blockquote {
+    font-size: 15.5px;
+  }
+}

@@ -80,8 +80,23 @@ export type ProjectFile = {
 // The journey, in order. Photos come from Aditya's Google Photos; posters are his own Ridge Tank designs
 export const PROJECTS: ProjectFile[] = [
   {
-    id: 'first-model',
+    id: 'vajra',
     step: '01',
+    period: 'Age 15',
+    title: 'Vajra',
+    subtitle: 'LightGBM research model',
+    line: '~350 decision trees',
+    footer: 'Mapped in Obsidian',
+    intro: 'A hedge-fund-style trading AI of about 350 decision trees, running locally on one computer. It found a small edge, not enough to compound, and taught me where edges die.',
+    sheets: [
+      { image: '/timeline/18.webp', alt: 'Obsidian 3D graph of the Vajra model', code: 'Sheet 01', title: 'The map', detail: 'Obsidian graph view' },
+      { code: 'Sheet 02', title: 'Features', detail: 'Which inputs actually help', panel: { big: 'Dozens', small: 'of candidate features tested', tone: 'paper' } },
+      { code: 'Sheet 03', title: 'Result', detail: 'Real, but not enough yet', panel: { big: 'Small edge', small: 'not enough to compound in today’s market', tone: 'ink' } }
+    ]
+  },
+  {
+    id: 'first-model',
+    step: '02',
     period: 'Ages 12–13, rebuilt at 15',
     title: 'Project Alpha',
     subtitle: 'LightGBM on SPY',
@@ -93,21 +108,6 @@ export const PROJECTS: ProjectFile[] = [
       { code: 'Sheet 02', title: 'The test', detail: 'Train 3 years, skip 4 days, test 1 month', panel: { big: '133', small: 'unseen test months, 2013 to 2024', tone: 'ink' } },
       { image: '/timeline/7.webp', alt: 'SHAP summary plot of how each feature pushed predictions', code: 'Sheet 03', title: 'Explaining it', detail: 'SHAP values per feature' },
       { image: '/timeline/1.webp', alt: 'Aditya as a kid at his desk in front of two monitors of stock charts', code: 'Sheet 04', title: 'Where it started', detail: 'Age 9' }
-    ]
-  },
-  {
-    id: 'vajra',
-    step: '02',
-    period: 'Age 15',
-    title: 'Vajra',
-    subtitle: 'LightGBM research model',
-    line: '~350 decision trees',
-    footer: 'Mapped in Obsidian',
-    intro: 'A hedge-fund-style trading AI of about 350 decision trees, running locally on one computer. It found a small edge, not enough to compound, and taught me where edges die.',
-    sheets: [
-      { image: '/timeline/18.webp', alt: 'Obsidian 3D graph of the Vajra model', code: 'Sheet 01', title: 'The map', detail: 'Obsidian graph view' },
-      { code: 'Sheet 02', title: 'Features', detail: 'Which inputs actually help', panel: { big: 'Dozens', small: 'of candidate features tested', tone: 'paper' } },
-      { code: 'Sheet 03', title: 'Result', detail: 'Real, but not enough yet', panel: { big: 'Small edge', small: 'not enough to compound in today’s market', tone: 'ink' } }
     ]
   },
   {

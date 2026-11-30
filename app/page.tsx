@@ -3,7 +3,7 @@ import FrostedFolderLookbook from '@/components/ui/frosted-folder-lookbook'
 import ThemeToggle from '@/components/theme-toggle'
 import Timelines from '@/components/site/timelines'
 import { TIMELINES } from '@/lib/timelines'
-import { Beyond, CurrentFocus, Contact, Press } from '@/components/site/sections'
+import { Beyond, CurrentFocus, Contact, FloatingContact, Press } from '@/components/site/sections'
 import { ACTIVITIES, QUOTES, ARTICLE_URL, BOOKS, EMAIL, FOCUS_STATS, PRESS, PROJECTS, RIDGE_TANK_EMAIL, RIDGE_TANK_FILE, RIDGE_TANK_URL } from '@/lib/site-content'
 
 export default function Home() {
@@ -27,7 +27,6 @@ export default function Home() {
           }}
           navCta={{ label: 'Contact', href: '#contact' }}
           navExtra={<ThemeToggle />}
-          navStatus={{ label: 'Now', detail: 'Building VixVin' }}
           name={{ first: 'Aditya', last: 'Pittala' }}
           intro={{
             roles: ['Founder', 'Quant researcher'],
@@ -88,7 +87,7 @@ export default function Home() {
                   wordmark='AP'
                   sheets={project.sheets}
                   background='var(--work-bg)'
-                  height='clamp(380px, 50svh, 470px)'
+                  height='clamp(340px, 50svh, 470px)'
                 />
               </li>
             ))}
@@ -110,6 +109,7 @@ export default function Home() {
           ]}
         />
       </main>
+      <FloatingContact />
       <footer className='site-footer'>
         <span>adityapittala.com</span>
         <span>© 2026 Aditya Pittala</span>

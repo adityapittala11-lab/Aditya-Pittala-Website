@@ -285,3 +285,29 @@ export function Beyond({ groups }: { groups: { group: string; items: string[] }[
     </LazyMotion>
   )
 }
+
+/** Phones only: a small Contact button that stays on screen once you scroll past the hero */
+export function FloatingContact() {
+  const [show, setShow] = useState(false)
+
+  useEffect(() => {
+    const onScroll = () => {
+      const contact = document.getElementById('contact')
+      const nearContact = contact ? contact.getBoundingClientRect().top < window.innerHeight : false
+
+      setShow(window.scrollY > window.innerHeight * 0.8 && !nearContact)
+    }
+
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  return (
+    <a href='#contact' className={`sx-float-contact${show ? ' is-shown' : ''}`} aria-hidden={!show} tabIndex={show ? 0 : -1}>
+      Contact
+      <ArrowUpRightIcon aria-hidden strokeWidth={2} />
+    </a>
+  )
+}
