@@ -356,7 +356,8 @@ export const TIMELINES: Timeline[] = [
           'Why I started it: a lot of people my age have a passionate idea but no idea where to start, who to start it with, or how to find connections and funding. Ridge Tank is meant to bridge that gap, from idea to a working solution.',
           'I’m the founder and president, and I run marketing and tech.',
           'Teams of 2–3 move through Spark (finding a problem), Build & Launch, the Tank and a Finale.',
-          'Founders speak at meetings: Chaitanya NK of Track3D and Sabin Lomac of Cousins Maine Lobster so far, with more booked.',
+          'Founders speak at meetings: Chaitanya NK of Track3D and Sabin Lomac of Cousins Maine Lobster so far.',
+          'Lined up next: the CEO of Suntec Concrete in December, a trip to Cartel Coffee in January, a Glendale city councilmember judging Demo Day, plus mentoring from the Greater Phoenix Chamber and support from Junior Achievement Arizona.',
           'Ridge Tank Academy is a 20-level online course that takes a team from idea to launch.'
         ],
         links: [{ label: 'Ridge Tank website', href: RIDGE_TANK_SITE }]
