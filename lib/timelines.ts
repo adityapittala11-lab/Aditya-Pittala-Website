@@ -351,7 +351,14 @@ export const TIMELINES: Timeline[] = [
         image: '/work/ridge-tank-hoodie-sponsors.webp',
         imageAlt: 'Ridge Tank poster thanking its hoodie sponsors',
         intro: 'I raised Ridge Tank’s money myself, from local businesses.',
-        details: ['Sylvan Learning, Lund Mortgage Team, Ramsey Auto Center and Breakthrough Smash Room.']
+        metrics: [
+          { value: '7', label: 'local business sponsors' },
+          { value: '2', label: 'businesses donated gift cards as prizes' }
+        ],
+        details: [
+          'Sponsors: Sylvan Learning, Lund Mortgage Team, Ramsey Auto Center, Breakthrough Smash Room, Nest in the Desert, Lihn Law Group and Pro Natural Landscape.',
+          'Gift cards for student prizes from Sparrow and The Social.'
+        ]
       },
       {
         id: 'next',

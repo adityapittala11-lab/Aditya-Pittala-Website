@@ -148,7 +148,7 @@ export const RIDGE_TANK_FILE: ProjectFile = {
 export const FOCUS_STATS = [
   { value: '40+', label: 'students at the first meeting' },
   { value: '$1,500', label: 'raised' },
-  { value: '4', label: 'local sponsors signed' },
+  { value: '7', label: 'local business sponsors' },
   { value: '2', label: 'founders have spoken to members' }
 ]
 
