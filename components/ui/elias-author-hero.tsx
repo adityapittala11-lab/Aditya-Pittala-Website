@@ -1182,21 +1182,24 @@ const AchievementCards = () => {
       transition={reveal(reduceMotion, MOTION.delays.pad, 1.15)}
     >
       <div className='ea-pad-inner'>
-        <div className='ea-ach-sheet'>
-          <p className='ea-letter-eyebrow'>{ACHIEVEMENTS.heading}</p>
-          <ul className='ea-ach-grid'>
+        <div className='ea-ach'>
+          <p className='ea-ach-heading'>{ACHIEVEMENTS.heading}</p>
+          <ul className='ea-ach-list'>
             {ACHIEVEMENTS.items.map((item, index) => (
               <m.li
                 key={item.label}
-                initial={{ opacity: 0, transform: 'translateY(14px)' }}
+                initial={{ opacity: 0, transform: 'translateY(10px)' }}
                 animate={started ? { opacity: 1, transform: 'translateY(0px)' } : undefined}
-                transition={reveal(reduceMotion, MOTION.delays.pad + 0.5 + index * 0.12, 0.9)}
+                transition={reveal(reduceMotion, MOTION.delays.pad + 0.4 + index * 0.1, 0.9)}
               >
-                <a href={item.href} className='ea-ach-card'>
+                <a href={item.href} className='ea-ach-row'>
                   <span className='ea-ach-value font-ea-display'>{item.value}</span>
-                  <span className='ea-ach-label'>{item.label}</span>
-                  <span className='ea-ach-meta'>{item.meta}</span>
-                  <span className='ea-ach-note'>{item.note}</span>
+                  <span className='ea-ach-text'>
+                    <span className='ea-ach-label'>{item.label}</span>
+                    <span className='ea-ach-note'>
+                      {item.meta}. {item.note}
+                    </span>
+                  </span>
                 </a>
               </m.li>
             ))}
