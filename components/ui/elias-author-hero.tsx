@@ -319,9 +319,22 @@ const AuthorInkFilters = (props: SVGProps< SVGSVGElement >) => {
           values='0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0 0 0 1 0'
         />
         <feComponentTransfer>
-          <feFuncR type='table' tableValues='0.090 0.090 0.300 0.690 0.800 0.880 0.920 0.950 0.957' />
-          <feFuncG type='table' tableValues='0.078 0.078 0.070 0.280 0.420 0.600 0.750 0.860 0.941' />
-          <feFuncB type='table' tableValues='0.086 0.086 0.120 0.370 0.500 0.640 0.760 0.840 0.910' />
+          <feFuncR type='table' tableValues='0.090 0.090 0.200 0.392 0.392 0.430 0.560 0.780 0.957' />
+          <feFuncG type='table' tableValues='0.078 0.078 0.090 0.122 0.122 0.150 0.300 0.600 0.941' />
+          <feFuncB type='table' tableValues='0.086 0.086 0.130 0.216 0.216 0.240 0.360 0.620 0.910' />
+        </feComponentTransfer>
+      </filter>
+
+      {/* Dark mode: the same idea in the dark theme's colours, page black through the rose of the name to cream */}
+      <filter id='ea-ink-duotone-dark' colorInterpolationFilters='sRGB'>
+        <feColorMatrix
+          type='matrix'
+          values='0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0 0 0 1 0'
+        />
+        <feComponentTransfer>
+          <feFuncR type='table' tableValues='0.090 0.090 0.300 0.690 0.690 0.720 0.800 0.900 0.957' />
+          <feFuncG type='table' tableValues='0.078 0.078 0.180 0.478 0.478 0.510 0.620 0.820 0.941' />
+          <feFuncB type='table' tableValues='0.086 0.086 0.230 0.549 0.549 0.580 0.680 0.840 0.910' />
         </feComponentTransfer>
       </filter>
 

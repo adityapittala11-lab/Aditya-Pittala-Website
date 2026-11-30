@@ -80,23 +80,8 @@ export type ProjectFile = {
 // The journey, in order. Photos come from Aditya's Google Photos; posters are his own Ridge Tank designs
 export const PROJECTS: ProjectFile[] = [
   {
-    id: 'vajra',
-    step: '01',
-    period: 'Age 15',
-    title: 'Vajra',
-    subtitle: 'LightGBM research model',
-    line: '~350 decision trees',
-    footer: 'Mapped in Obsidian',
-    intro: 'My own trading AI, tweaked from Microsoft’s LightGBM: about 350 decision trees, running locally on one computer. It found a small edge, not enough to compound, and taught me where edges die.',
-    sheets: [
-      { image: '/timeline/18.webp', alt: 'Obsidian 3D graph of the Vajra model', code: 'Sheet 01', title: 'The map', detail: 'Obsidian graph view' },
-      { code: 'Sheet 02', title: 'Features', detail: 'Which inputs actually help', panel: { big: 'Dozens', small: 'of candidate features tested', tone: 'paper' } },
-      { code: 'Sheet 03', title: 'Result', detail: 'Real, but not enough yet', panel: { big: 'Small edge', small: 'not enough to compound in today’s market', tone: 'ink' } }
-    ]
-  },
-  {
     id: 'first-model',
-    step: '02',
+    step: '01',
     period: 'Ages 12–13, rebuilt at 15',
     title: 'Project Alpha',
     subtitle: 'LightGBM on SPY',
@@ -111,10 +96,25 @@ export const PROJECTS: ProjectFile[] = [
     ]
   },
   {
+    id: 'vajra',
+    step: '02',
+    period: 'Age 15',
+    title: 'Vajra',
+    subtitle: 'LightGBM research model',
+    line: '~350 decision trees',
+    footer: 'Mapped in Obsidian',
+    intro: 'My own trading AI, tweaked from Microsoft’s LightGBM: about 350 decision trees, running locally on one computer. It found a small edge, not enough to compound, and taught me where edges die.',
+    sheets: [
+      { image: '/timeline/18.webp', alt: 'Obsidian 3D graph of the Vajra model', code: 'Sheet 01', title: 'The map', detail: 'Obsidian graph view' },
+      { code: 'Sheet 02', title: 'Features', detail: 'Which inputs actually help', panel: { big: 'Dozens', small: 'of candidate features tested', tone: 'paper' } },
+      { code: 'Sheet 03', title: 'Result', detail: 'Real, but not enough yet', panel: { big: 'Small edge', small: 'not enough to compound in today’s market', tone: 'ink' } }
+    ]
+  },
+  {
     id: 'vixvin',
     step: '03',
     period: 'Ages 14–15',
-    title: 'VixVin',
+    title: 'VixVin Bot',
     subtitle: 'AI-driven trading strategy',
     line: 'Early stage · paper first',
     footer: 'In development',
