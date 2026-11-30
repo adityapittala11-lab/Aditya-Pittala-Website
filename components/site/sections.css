@@ -289,3 +289,39 @@
   font-size: 15px;
   line-height: 1.6;
 }
+
+/* Quotes about Ridge Tank */
+.sx-quotes {
+  margin-top: clamp(32px, 5vw, 56px);
+  padding-top: 20px;
+  border-top: 1px solid color-mix(in srgb, var(--color-ea-ink) 16%, transparent);
+}
+
+.sx-quotes-heading {
+  margin-bottom: 18px;
+  color: var(--color-ea-muted);
+  font-size: 15px;
+}
+
+.sx-quotes ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px 40px;
+}
+
+.sx-quotes blockquote {
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.sx-quote-by {
+  margin-top: 10px;
+  color: var(--color-ea-muted);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.sx-quote-by strong {
+  color: var(--color-ea-ink);
+  font-weight: 600;
+}

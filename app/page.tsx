@@ -4,7 +4,7 @@ import ThemeToggle from '@/components/theme-toggle'
 import Timelines from '@/components/site/timelines'
 import { TIMELINES } from '@/lib/timelines'
 import { Beyond, CurrentFocus, Contact, Press } from '@/components/site/sections'
-import { ACTIVITIES, ARTICLE_URL, BOOKS, EMAIL, FOCUS_STATS, PRESS, PROJECTS, RIDGE_TANK_EMAIL, RIDGE_TANK_FILE, RIDGE_TANK_URL } from '@/lib/site-content'
+import { ACTIVITIES, QUOTES, ARTICLE_URL, BOOKS, EMAIL, FOCUS_STATS, PRESS, PROJECTS, RIDGE_TANK_EMAIL, RIDGE_TANK_FILE, RIDGE_TANK_URL } from '@/lib/site-content'
 
 export default function Home() {
   return (
@@ -95,7 +95,7 @@ export default function Home() {
           </ol>
         </section>
 
-        <CurrentFocus file={RIDGE_TANK_FILE} stats={FOCUS_STATS} link={{ label: 'Visit Ridge Tank', href: RIDGE_TANK_URL }} />
+        <CurrentFocus file={RIDGE_TANK_FILE} stats={FOCUS_STATS} link={{ label: 'Visit Ridge Tank', href: RIDGE_TANK_URL }} quotes={QUOTES.filter(q => !q.name.startsWith('NAU_'))} />
 
         <Press press={PRESS} />
         <Beyond groups={ACTIVITIES} />

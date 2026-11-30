@@ -37,11 +37,13 @@ function OutLink({ link }: { link: Link }) {
 export function CurrentFocus({
   file,
   stats,
-  link
+  link,
+  quotes
 }: {
   file: ProjectFile
   stats: { value: string; label: string }[]
   link: Link
+  quotes?: { text: string; name: string; role: string; source?: string }[]
 }) {
   const ref = useRef< HTMLElement >(null)
   const play = useInView(ref, { once: true, amount: 0.3 })
@@ -113,6 +115,27 @@ export function CurrentFocus({
             />
           </div>
         </div>
+        {quotes && quotes.length > 0 && (
+          <div className='sx-wrap sx-quotes'>
+            <p className='sx-quotes-heading'>What people say about Ridge Tank</p>
+            <ul>
+              {quotes.map((quote, index) => (
+                <m.li
+                  key={quote.name}
+                  initial={{ opacity: 0, transform: 'translateY(12px)' }}
+                  animate={play ? { opacity: 1, transform: 'translateY(0px)' } : undefined}
+                  transition={t(0.4 + index * 0.1)}
+                >
+                  <blockquote>“{quote.text}”</blockquote>
+                  <p className='sx-quote-by'>
+                    <strong>{quote.name}</strong>, {quote.role}
+                    {quote.source && <span className='sx-quote-src'> · {quote.source}</span>}
+                  </p>
+                </m.li>
+              ))}
+            </ul>
+          </div>
+        )}
       </section>
     </LazyMotion>
   )

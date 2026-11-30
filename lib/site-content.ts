@@ -172,3 +172,24 @@ export const ACTIVITIES: { group: string; items: string[] }[] = [
   { group: 'Languages', items: ['English', 'Spanish', 'Telugu', 'Hindi (learning)'] },
   { group: 'School', items: ['Gifted and advanced coursework', 'College-level Economics', 'Stock Market Challenge'] }
 ]
+
+// Quotes. The adviser and CTE quotes were published in the Peoria Independent (Nov 27, 2026).
+export const QUOTES: { text: string; name: string; role: string; source?: string }[] = [
+  {
+    text: 'More than that, it gives our students an opportunity to connect with other successful entrepreneurs who can help shape their future long after high school.',
+    name: 'Paul Hintz',
+    role: 'Ridge Tank adviser, Mountain Ridge FBLA',
+    source: 'Peoria Independent'
+  },
+  {
+    text: 'This student organization gives students real opportunity to create businesses, get feedback on market ideas, interact with successful business entrepreneurs, and create business relationships that will last a lifetime.',
+    name: 'Shawna Kessler',
+    role: 'Career and Technical Education, Mountain Ridge High School',
+    source: 'Peoria Independent'
+  },
+  {
+    text: 'Joining a club or being part of something like Ridge Tank can boost students’ chances at earning private scholarships. It also helps build essential skills such as public speaking and critical thinking.',
+    name: 'NAU_NAME',
+    role: 'NAU_ROLE'
+  }
+]

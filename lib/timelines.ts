@@ -248,7 +248,8 @@ export const TIMELINES: Timeline[] = [
         metrics: [{ value: '1,000s', label: 'of decision nodes mapped' }],
         details: [
           'Obsidian’s graph view shows the whole model structure at once.',
-          'I used it to study how the model’s size and structure relate to how well it predicts.'
+          'I used it to study how the model’s size and structure relate to how well it predicts.',
+          'What stood out was how interconnected everything is: thousands of points depending on each other. It showed me the level of optimization a normal quant system can sometimes fail to reach.'
         ]
       },
       {
@@ -321,7 +322,7 @@ export const TIMELINES: Timeline[] = [
         details: [
           'Researched supercooling and nucleation, and 30+ businesses.',
           'Six flavors and packaging ideas (pouches, aluminum, cooling liners for six-packs).',
-          'A live demo in front of the judges: a sodium polyacrylate mix that made the drink colder with a slushy texture.',
+          'A visual demo for the judges (not for drinking): a sodium polyacrylate mix that showed the colder, slushy texture.',
           'A 15-minute pitch in the style of a venture-capital meeting.',
           'A concept with prototypes, not a product on sale.'
         ]
@@ -357,6 +358,7 @@ export const TIMELINES: Timeline[] = [
           'I’m the founder and president, and I run marketing and tech.',
           'Teams of 2–3 move through Spark (finding a problem), Build & Launch, the Tank and a Finale.',
           'Founders speak at meetings: Chaitanya NK of Track3D and Sabin Lomac of Cousins Maine Lobster so far.',
+          'About 111 hours logged on Ridge Tank in its first two months.',
           'Lined up next: the CEO of Suntec Concrete in December, a trip to Cartel Coffee in January, a Glendale city councilmember judging Demo Day, plus mentoring from the Greater Phoenix Chamber and support from Junior Achievement Arizona.',
           'Ridge Tank Academy is a 20-level online course that takes a team from idea to launch.'
         ],
@@ -369,7 +371,7 @@ export const TIMELINES: Timeline[] = [
         date: 'Age 15',
         image: '/work/ridge-tank-hoodie-sponsors.webp',
         imageAlt: 'Ridge Tank poster thanking its hoodie sponsors',
-        intro: 'I raised Ridge Tank’s money myself, from local businesses.',
+        intro: 'I raised Ridge Tank’s money myself, from local businesses. $1,500 is in the account, and we are on track for about $7,000–8,000 by the end of January.',
         metrics: [
           { value: '7', label: 'local business sponsors' },
           { value: '2', label: 'businesses donated gift cards as prizes' }
@@ -461,7 +463,7 @@ export const TIMELINES: Timeline[] = [
         details: [
           'Fifth grade: three recognitions in different areas, plus a science award.',
           'Middle school: a biology award and academic recognition.',
-          'Middle school at BASIS Peoria, an academically demanding school, where I ranked in the top 5% of my class three times.'
+          'Middle school at BASIS Peoria, an academically demanding school, where I ranked in the top 5% of my class three times and the top 15% several more.'
         ]
       },
       {
@@ -483,8 +485,7 @@ export const TIMELINES: Timeline[] = [
         status: 'in-progress',
         imageSlot: 17,
         intro: 'Gifted and advanced classes, including AP Computer Science Principles.',
-        metrics: [{ value: '4.42', label: 'weighted GPA' }],
-        details: ['Top 15% of my class multiple times.']
+        metrics: [{ value: '4.42', label: 'weighted GPA' }]
       }
     ]
   }
