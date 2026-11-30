@@ -62,6 +62,19 @@ export interface EliasBook {
   href?: string
 }
 
+export interface EliasAchievement {
+  /** The big figure or word */
+  value: string
+  /** What it is */
+  label: string
+  /** Small line under it, e.g. "Founder, age 15" */
+  meta: string
+  /** One short line in the owner's voice */
+  note: string
+  /** Where the card goes when clicked */
+  href: string
+}
+
 export interface EliasLetter {
   /** Small heading on the sheet and accessible name of the letter */
   eyebrow: string
@@ -155,6 +168,8 @@ export interface EliasProps {
   bookCard?: { href: string; open: string; close: string; folio: string }
   /** The self-writing letter to tomorrow; omit to hide it */
   letter?: EliasLetter
+  /** Achievement cards shown in the letter's place; when set, they replace the letter */
+  achievements?: { heading: string; items: EliasAchievement[] }
   /** Social links at the bottom. Default: none */
   socialLinks?: EliasSocialLink[]
   /** Overrides for the motion dials (delays, depth, timings). Default: the original design values */
@@ -214,6 +229,7 @@ interface EliasContextValue {
   BOOKS: EliasBook[]
   BOOK_CARD: { href: string; open: string; close: string; folio: string }
   LETTER: EliasLetter
+  ACHIEVEMENTS: { heading: string; items: EliasAchievement[] } | undefined
   SOCIAL_LINKS: EliasSocialLink[]
   MOTION: EliasMotion
   SPLASH: EliasSplash
@@ -1146,6 +1162,51 @@ const Envelope = ({ date }: EnvelopeProps) => {
  * presses once it is finished, and the letter is packed into an envelope, sealed and postmarked for tomorrow;
  * then a fresh sheet arrives with the next promise. Under reduced motion the first letter simply rests, written.
  */
+/**
+ * A quiet 2x2 of best achievements, in the letter's place. The sheet wipes in like the letter did, then each card
+ * rises in turn. Every card is a link to where its story is told on the page.
+ */
+const AchievementCards = () => {
+  const { ACHIEVEMENTS, MOTION } = useElias()
+  const reduceMotion = useReduce()
+  const started = useIntroStarted()
+
+  if (!ACHIEVEMENTS) return null
+
+  return (
+    <m.section
+      aria-label={ACHIEVEMENTS.heading}
+      className='ea-pad'
+      initial={{ clipPath: 'inset(0% 0% 0% 100%)' }}
+      animate={started ? { clipPath: 'inset(-10% -10% 0% -10%)' } : undefined}
+      transition={reveal(reduceMotion, MOTION.delays.pad, 1.15)}
+    >
+      <div className='ea-pad-inner'>
+        <div className='ea-ach-sheet'>
+          <p className='ea-letter-eyebrow'>{ACHIEVEMENTS.heading}</p>
+          <ul className='ea-ach-grid'>
+            {ACHIEVEMENTS.items.map((item, index) => (
+              <m.li
+                key={item.label}
+                initial={{ opacity: 0, transform: 'translateY(14px)' }}
+                animate={started ? { opacity: 1, transform: 'translateY(0px)' } : undefined}
+                transition={reveal(reduceMotion, MOTION.delays.pad + 0.5 + index * 0.12, 0.9)}
+              >
+                <a href={item.href} className='ea-ach-card'>
+                  <span className='ea-ach-value font-ea-display'>{item.value}</span>
+                  <span className='ea-ach-label'>{item.label}</span>
+                  <span className='ea-ach-meta'>{item.meta}</span>
+                  <span className='ea-ach-note'>{item.note}</span>
+                </a>
+              </m.li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </m.section>
+  )
+}
+
 const TomorrowLetter = () => {
   // Context
   const { LETTER, MOTION } = useElias()
@@ -1635,7 +1696,7 @@ const SPOT_SPRING = { stiffness: 380, damping: 36, mass: 0.6 }
  */
 const HeroSection = () => {
   // Context
-  const { BOOKS, IMAGES, LETTER: letter, MOTION, NAME, REDUCED } = useElias()
+  const { ACHIEVEMENTS, BOOKS, IMAGES, LETTER: letter, MOTION, NAME, REDUCED } = useElias()
 
   // States
   const [opened, setOpened] = useState(false)
@@ -1843,7 +1904,11 @@ const HeroSection = () => {
 
             <AuthorIntro />
             <OnScreenContext.Provider value={onScreen}>
-              {letter.messages.length > 0 && <TomorrowLetter />}
+              {ACHIEVEMENTS && ACHIEVEMENTS.items.length > 0 ? (
+                <AchievementCards />
+              ) : (
+                letter.messages.length > 0 && <TomorrowLetter />
+              )}
               {BOOKS.length > 0 && <FeaturedBook />}
             </OnScreenContext.Provider>
             <SocialLinks />
@@ -1873,6 +1938,7 @@ const Elias = ({
   books = [],
   bookCard = { href: '#', open: 'Open', close: 'Close and show the next book', folio: '1' },
   letter,
+  achievements,
   socialLinks = [],
   motion,
   splash,
@@ -1891,6 +1957,7 @@ const Elias = ({
     BOOKS: books,
     BOOK_CARD: bookCard,
     LETTER: letter ?? EMPTY_LETTER,
+    ACHIEVEMENTS: achievements,
     SOCIAL_LINKS: socialLinks,
     MOTION: {
       ...DEFAULT_MOTION,

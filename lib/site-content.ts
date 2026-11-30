@@ -147,9 +147,9 @@ export const RIDGE_TANK_FILE: ProjectFile = {
 // Numbers from Ridge Tank's records as of late November 2026
 export const FOCUS_STATS = [
   { value: '40+', label: 'students at the first meeting' },
-  { value: '60+', label: 'at the second meeting' },
   { value: '$1,500', label: 'raised' },
-  { value: '4', label: 'local sponsors signed' }
+  { value: '4', label: 'local sponsors signed' },
+  { value: '2', label: 'founders have spoken to members' }
 ]
 
 export const PRESS = {

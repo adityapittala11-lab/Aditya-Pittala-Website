@@ -1472,3 +1472,114 @@
     animation: none;
   }
 }
+
+/* Achievement cards, in the letter's place */
+.ea-ach-sheet {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 14px;
+  padding: 22px 20px 20px;
+  border-radius: 4px;
+  background: var(--color-ea-sheet);
+  box-shadow: 0 18px 40px -18px rgb(23 20 18 / 0.45);
+}
+
+.ea-ach-grid {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.ea-ach-grid li {
+  display: flex;
+}
+
+.ea-ach-card {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 3px;
+  padding: 14px 14px 12px;
+  border: 1px solid color-mix(in srgb, var(--color-ea-ink) 12%, transparent);
+  border-radius: 4px;
+  color: var(--color-ea-ink);
+  transition: border-color 0.3s, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ea-ach-card:hover {
+  border-color: var(--color-ea-accent);
+  transform: translateY(-2px);
+}
+
+.ea-ach-card:focus-visible {
+  outline: 2px solid var(--color-ea-accent);
+  outline-offset: 2px;
+}
+
+.ea-ach-value {
+  overflow-wrap: anywhere;
+  color: var(--color-ea-accent);
+  font-size: clamp(22px, 6.4vw, 30px);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.ea-ach-label {
+  margin-top: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.ea-ach-meta {
+  color: var(--color-ea-muted);
+  font-size: 12px;
+}
+
+.ea-ach-note {
+  margin-top: auto;
+  padding-top: 8px;
+  color: var(--color-ea-muted);
+  font-family: var(--font-ea-mono);
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+@media (min-width: 1024px) {
+  .ea-ach-sheet {
+    flex: 0 1 auto;
+    gap: calc(12 * var(--ea-u));
+    padding: calc(18 * var(--ea-u)) calc(20 * var(--ea-u)) calc(18 * var(--ea-u));
+    border-radius: 4px 4px 0 0;
+  }
+
+  .ea-ach-grid {
+    gap: calc(10 * var(--ea-u));
+  }
+
+  .ea-ach-card {
+    padding: calc(12 * var(--ea-u)) calc(14 * var(--ea-u)) calc(10 * var(--ea-u));
+  }
+
+  .ea-ach-value {
+    font-size: calc(28 * var(--ea-u));
+  }
+
+  .ea-ach-label {
+    font-size: max(13px, calc(15 * var(--ea-u)));
+  }
+
+  .ea-ach-meta,
+  .ea-ach-note {
+    font-size: max(11.5px, calc(12.5 * var(--ea-u)));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ea-ach-card {
+    transition: none;
+  }
+}

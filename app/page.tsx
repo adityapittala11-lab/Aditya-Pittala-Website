@@ -4,7 +4,7 @@ import ThemeToggle from '@/components/theme-toggle'
 import Timelines from '@/components/site/timelines'
 import { TIMELINES } from '@/lib/timelines'
 import { CurrentFocus, Contact, Press } from '@/components/site/sections'
-import { ARTICLE_URL, BOOKS, EMAIL, FOCUS_STATS, LETTER, PRESS, PROJECTS, RIDGE_TANK_EMAIL, RIDGE_TANK_FILE, RIDGE_TANK_URL } from '@/lib/site-content'
+import { ARTICLE_URL, BOOKS, EMAIL, FOCUS_STATS, PRESS, PROJECTS, RIDGE_TANK_EMAIL, RIDGE_TANK_FILE, RIDGE_TANK_URL } from '@/lib/site-content'
 
 export default function Home() {
   return (
@@ -43,7 +43,15 @@ export default function Home() {
           }}
           books={BOOKS}
           bookCard={{ href: '#work', open: 'Open', close: 'Close and show the next project', folio: '1' }}
-          letter={LETTER}
+          achievements={{
+            heading: 'Best so far',
+            items: [
+              { value: '60+', label: 'students at Ridge Tank', meta: 'Founder, age 15', note: 'Built from zero this fall.', href: '#now' },
+              { value: 'Nationals', label: 'FBLA qualifier', meta: 'Age 14', note: 'My first year competing.', href: '#tl-business' },
+              { value: '~350', label: 'trees in Vajra', meta: 'Mapped in Obsidian, age 15', note: 'I wanted to see how it thinks.', href: '#vajra' },
+              { value: '4.42', label: 'weighted GPA', meta: 'Age 15', note: 'While doing all of the above.', href: '#tl-education' }
+            ]
+          }}
           socialLinks={[
             { label: 'Ridge Tank website', href: RIDGE_TANK_URL },
             { label: 'News story', href: ARTICLE_URL }

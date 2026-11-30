@@ -77,6 +77,20 @@ export default function Timelines({ timelines }: { timelines: Timeline[] }) {
   const listIn = useInView(listRef, { once: true, amount: 0.2 })
   const [open, setOpen] = useState< string | null >(null)
 
+  // A link to #tl-<id> (from the hero cards or the nav) opens that timeline
+  useEffect(() => {
+    const sync = () => {
+      const match = timelines.find(item => window.location.hash === `#tl-${item.id}`)
+
+      if (match) setOpen(match.id)
+    }
+
+    sync()
+    window.addEventListener('hashchange', sync)
+
+    return () => window.removeEventListener('hashchange', sync)
+  }, [timelines])
+
   return (
     <LazyMotion features={domAnimation}>
       <section id='timeline' data-slot='elias' className='tl-section' aria-labelledby='timeline-title'>
