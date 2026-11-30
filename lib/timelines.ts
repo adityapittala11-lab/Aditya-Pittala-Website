@@ -158,8 +158,11 @@ export const TIMELINES: Timeline[] = [
         date: 'Ages 14–15',
         status: 'in-progress',
         imageSlot: 5,
+        image: '/timeline/5.webp',
+        imageAlt: 'VixVin dashboard in paper mode: equity panel, AI decision view, Vajra integration with a confidence threshold, and a live SPY chart',
         intro: 'A strategy that uses tuned hyperparameters and AI to decide on trades, with hard risk limits on every position.',
         details: [
+          'Vajra plugs straight in: trades below a confidence threshold are blocked, and Vajra can run its own paper positions (dashboard pictured, in paper mode).',
           'Every position has a stop-loss floor and an optional profit target. It never relies on gut feeling.',
           'Positions are scaled out in stages, so one bad move can’t wipe out a trade.',
           'Execution research: pricing contracts, filtering out wide bid-ask spreads, capping risk and choosing when in the day to trade.',
@@ -309,7 +312,8 @@ export const TIMELINES: Timeline[] = [
         ],
         details: [
           'Researched supercooling and nucleation, and 30+ businesses.',
-          'Six flavors, packaging ideas (pouches, aluminum, cooling liners for six-packs) and a live sodium polyacrylate demo.',
+          'Six flavors and packaging ideas (pouches, aluminum, cooling liners for six-packs).',
+          'A live demo in front of the judges: a sodium polyacrylate mix that made the drink colder with a slushy texture.',
           'A 15-minute pitch in the style of a venture-capital meeting.',
           'A concept with prototypes, not a product on sale.'
         ]
@@ -321,7 +325,7 @@ export const TIMELINES: Timeline[] = [
         date: 'Ages 14–15',
         image: '/work/fbla-stage.webp',
         imageAlt: 'Aditya on stage at an FBLA conference receiving recognition',
-        intro: 'As a freshman I advanced to DECA States, placed at FBLA States and went to FBLA Nationals for the Capstone, the highest level of FBLA’s Business Achievement Awards.',
+        intro: 'As a freshman I advanced to DECA States, placed in design at FBLA Arizona States and went to FBLA Nationals for the Capstone, the highest level of FBLA’s Business Achievement Awards.',
         details: [
           'Ridge DECA named me Hardest Working Freshman.',
           'Completed all four FBLA Business Achievement Award levels.'
@@ -336,6 +340,7 @@ export const TIMELINES: Timeline[] = [
         imageAlt: 'Students at a Ridge Tank meeting in the school media center',
         intro: 'A Shark Tank-style program where teams of students build startups and pitch them to student judges.',
         details: [
+          'Why I started it: a lot of people my age have a passionate idea but no idea where to start, who to start it with, or how to find connections and funding. Ridge Tank is meant to bridge that gap, from idea to a working solution.',
           'I’m the founder and president, and I run marketing and tech.',
           'Teams of 2–3 move through Spark (finding a problem), Build & Launch, the Tank and a Finale.',
           'Founders speak at meetings: Chaitanya NK of Track3D and Sabin Lomac of Cousins Maine Lobster so far, with more booked.',
