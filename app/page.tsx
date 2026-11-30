@@ -46,9 +46,9 @@ export default function Home() {
           achievements={{
             heading: 'Best so far',
             items: [
-              { value: 'Vajra', label: 'Hedge-fund-style trading AI, mapped in 3D', meta: 'Hand-made on my own computer. Age 15', note: '', href: '#vajra' },
+              { value: 'Vajra', label: 'Hedge-fund-style trading AI, mapped in 3D', meta: 'Runs locally on one computer. Small edge, big lessons', note: '', href: '#vajra' },
               { value: '60+', label: 'Students in the incubator I founded', meta: 'They pitch real ideas, Shark Tank-style. Age 15', note: '', href: '#now' },
-              { value: 'Nationals', label: 'FBLA Capstone, its highest award level', meta: 'Competed at the national conference. Age 15', note: '', href: '#tl-business' },
+              { value: 'Nationals', label: 'FBLA Capstone, its highest award level', meta: 'Competed at the national level. Age 15', note: '', href: '#tl-business' },
               { value: '4.42', label: 'Weighted GPA', meta: 'While doing all of this. Age 15', note: '', href: '#tl-education' },
               { value: 'Stage', label: 'Carnatic singer and violinist', meta: 'Performed at NBA and NFL events. Tennis, skating', note: '', href: '#beyond' }
             ]

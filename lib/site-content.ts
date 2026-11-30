@@ -11,8 +11,8 @@ export const RIDGE_TANK_EMAIL = 'ridgetank.club@gmail.com'
 export const BOOKS: EliasBook[] = [
   {
     label: 'First model',
-    title: 'First Model',
-    coverLines: ['First', 'Model'],
+    title: 'Project Alpha',
+    coverLines: ['Project', 'Alpha'],
     topics: ['Python', 'LightGBM'],
     art: 'days',
     colors: { cover: '#f4f0e8', type: '#171416', spine: '#641f37' },
@@ -30,7 +30,7 @@ export const BOOKS: EliasBook[] = [
     colors: { cover: '#e9e1d7', type: '#171416', spine: '#9a6a78' },
     chapter: 'Chapter one',
     chapterTitle: 'Branches',
-    text: 'About 350 decision trees, mapped in Obsidian so I could see how it decides.',
+    text: 'A hedge-fund-style trading AI on one computer. A small edge, and a lot learned.',
     href: '#vajra'
   },
   {
@@ -83,7 +83,7 @@ export const PROJECTS: ProjectFile[] = [
     id: 'first-model',
     step: '01',
     period: 'Ages 12–13, rebuilt at 15',
-    title: 'First Model',
+    title: 'Project Alpha',
     subtitle: 'LightGBM on SPY',
     line: 'Rolling-window test · 133 months',
     footer: 'Honest result',
@@ -103,11 +103,11 @@ export const PROJECTS: ProjectFile[] = [
     subtitle: 'LightGBM research model',
     line: '~350 decision trees',
     footer: 'Mapped in Obsidian',
-    intro: 'A model of about 350 decision trees. I mapped its structure in Obsidian to see how it actually branches.',
+    intro: 'A hedge-fund-style trading AI of about 350 decision trees, running locally on one computer. It found a small edge, not enough to compound, and taught me where edges die.',
     sheets: [
       { image: '/timeline/18.webp', alt: 'Obsidian 3D graph of the Vajra model', code: 'Sheet 01', title: 'The map', detail: 'Obsidian graph view' },
       { code: 'Sheet 02', title: 'Features', detail: 'Which inputs actually help', panel: { big: 'Dozens', small: 'of candidate features tested', tone: 'paper' } },
-      { code: 'Sheet 03', title: 'Size', detail: 'Trees voting together', panel: { big: '~350', small: 'decision trees, 1,000s of nodes', tone: 'ink' } }
+      { code: 'Sheet 03', title: 'Result', detail: 'Real, but not enough yet', panel: { big: 'Small edge', small: 'not enough to compound in today’s market', tone: 'ink' } }
     ]
   },
   {
@@ -146,7 +146,7 @@ export const RIDGE_TANK_FILE: ProjectFile = {
 
 // Numbers from Ridge Tank's records as of late November 2026
 export const FOCUS_STATS = [
-  { value: '40+', label: 'students at the first meeting' },
+  { value: '60+', label: 'students in Ridge Tank' },
   { value: '$1,500', label: 'raised' },
   { value: '7', label: 'local business sponsors' },
   { value: '2', label: 'founders have spoken to members' }

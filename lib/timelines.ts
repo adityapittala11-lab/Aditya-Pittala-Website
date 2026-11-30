@@ -60,7 +60,7 @@ export const TIMELINES: Timeline[] = [
     id: 'finance',
     title: 'Quant Research & Finance',
     intro: 'I started studying markets at nine. Now I build trading models and make them prove themselves against a simple baseline on data they have never seen.',
-    highlight: '~10,000 strategy setups tested',
+    highlight: '2 of ~10,000 setups passed my anti-overfitting rules',
     milestones: [
       {
         id: 'start',
@@ -94,13 +94,13 @@ export const TIMELINES: Timeline[] = [
       },
       {
         id: 'prediction-model',
-        short: 'First prediction model',
-        title: 'My first model, and what it taught me',
+        short: 'Project Alpha',
+        title: 'Project Alpha: my first model, and what it taught me',
         date: 'Ages 12–13, rebuilt at 15',
         imageSlot: 2,
         image: '/timeline/2.webp',
         imageAlt: 'Simplified Python code for a rolling-window test: train on the past three years, skip four days, test on the next month, then compare against a baseline',
-        intro: 'A LightGBM model that used 50+ indicators to predict SPY. My first version reported about 65%. When I rebuilt it properly at 15, the honest answer was no real edge.',
+        intro: 'Project Alpha was a LightGBM model that used 50+ indicators to predict SPY. My first version reported about 65%. When I rebuilt it properly at 15, the honest answer was no real edge.',
         metrics: [
           { value: '54.1%', label: 'accuracy on unseen months' },
           { value: '54.4%', label: 'baseline: always guess “no”' },
@@ -120,10 +120,11 @@ export const TIMELINES: Timeline[] = [
         title: 'Searching 10,000 strategies',
         date: 'Ages 14–15',
         imageSlot: 3,
-        intro: 'Across several optimization projects I tested about 10,000 strategy setups, then checked the ones that survived on out-of-sample data and paper trading before trusting any edge.',
+        intro: 'Across several optimization projects I tested about 10,000 strategy setups. A handful survived out-of-sample data, and only 2 met the extra conditions I set to cut the risk of overfitting.',
         metrics: [
           { value: '~10,000', label: 'strategy setups tested' },
-          { value: '13', label: 'tickers' }
+          { value: 'A handful', label: 'survived out-of-sample data' },
+          { value: '2', label: 'passed my anti-overfitting rules' }
         ],
         details: [
           'Not one giant search: several separate projects, each with its own held-out data.',
@@ -131,7 +132,7 @@ export const TIMELINES: Timeline[] = [
           'Combinations of indicators, entry rules and exit rules.',
           'Genetic algorithms to tune settings: the best setups “breed” and the weak ones drop out each round.',
           'Compared each strategy across different market periods so one lucky stretch couldn’t fool me.',
-          'Studied risk, execution and how positions fit together in a portfolio.'
+          'Studied risk, execution and how positions fit together in a portfolio, across 13 tickers.'
         ]
       },
       {
@@ -148,7 +149,10 @@ export const TIMELINES: Timeline[] = [
         details: [
           'Cleaned and validated the data, then built features from it.',
           'Checked for the classic mistakes: using future data by accident, overfitting, slippage and bad execution timing.',
-          'Studied exits, trading costs, position sizing and risk.'
+          'Studied exits, trading costs, position sizing and risk.',
+          'What I learned: real edges are small and fragile. Trading costs, slippage, a few seconds of delay or a change in market regime can erase an edge that looked great in a backtest.',
+          'Most “edges” are noise. The more setups you test, the more fake winners you find, so every result has to survive data it has never seen.',
+          'Finding an edge is hard. Keeping one is harder.'
         ]
       },
       {
@@ -160,9 +164,10 @@ export const TIMELINES: Timeline[] = [
         imageSlot: 5,
         image: '/timeline/5.webp',
         imageAlt: 'VixVin dashboard in paper mode: equity panel, AI decision view, Vajra integration with a confidence threshold, and a live SPY chart',
-        intro: 'A strategy that uses tuned hyperparameters and AI to decide on trades, with hard risk limits on every position.',
+        intro: 'A strategy for same-day options on SPY, QQQ and IWM that uses tuned hyperparameters and AI to decide on trades, with hard risk limits on every position.',
         details: [
-          'Vajra plugs straight in: trades below a confidence threshold are blocked, and Vajra can run its own paper positions (dashboard pictured, in paper mode).',
+          'An advanced strike engine pulls live data from multiple APIs to find the ideal contract and price.',
+          'Vajra plugs straight in: it can block trades below a confidence threshold and run its own paper positions (dashboard pictured, in paper mode). It works, but not yet well enough for real money.',
           'Every position has a stop-loss floor and an optional profit target. It never relies on gut feeling.',
           'Positions are scaled out in stages, so one bad move can’t wipe out a trade.',
           'Execution research: pricing contracts, filtering out wide bid-ask spreads, capping risk and choosing when in the day to trade.',
@@ -212,19 +217,23 @@ export const TIMELINES: Timeline[] = [
       },
       {
         id: 'vajra',
-        short: 'Vajra (ML)',
-        title: 'Vajra, a LightGBM model',
+        short: 'Vajra',
+        title: 'Vajra, my hedge-fund-style trading AI',
+        date: 'Age 15',
         imageSlot: 8,
         image: '/timeline/8.webp',
         imageAlt: 'Bar chart of the features the model relied on most, averaged across rolling windows: ADX, on-balance volume and accumulation/distribution lead',
-        intro: 'A gradient-boosted model of about 350 decision trees that vote together on each prediction.',
+        intro: 'A LightGBM trading AI built the way hedge-fund models are: about 350 decision trees voting on every prediction, running locally on a single computer. It found a small edge, but not enough to compound consistently in today’s market.',
         metrics: [
           { value: '~350', label: 'decision trees' },
-          { value: 'Dozens', label: 'of candidate features tested' }
+          { value: '1', label: 'computer it runs on, locally' },
+          { value: 'Small', label: 'edge found, not enough to compound' }
         ],
         details: [
-          'Tested dozens of candidate features to find which ones help.',
-          'Ran experiments on how reliable its predictions are.'
+          'Named after the vajra, the god Indra’s thunderbolt: it was designed to compute fast, decide fast and stay precise.',
+          'A separate model from Project Alpha, built after it with everything Alpha taught me.',
+          'I study its mistakes, find out why it was wrong and feed that back in.',
+          'It took a lot of work. The edge was real but too small to beat costs and changing market conditions, so I took what it taught me into VixVin and my other research.'
         ]
       },
       {
@@ -267,12 +276,11 @@ export const TIMELINES: Timeline[] = [
         intro: 'I automated Ridge Tank’s sponsor and speaker outreach, so it reaches far more businesses than I could email by hand.',
         metrics: [
           { value: '~1,600', label: 'businesses contacted' },
-          { value: '1,306', label: 'organizations tracked' }
+          { value: '$1,500', label: 'raised in two months' }
         ],
         details: [
-          'Personalized emails to Arizona businesses and founders.',
-          'A tracker logs every contact: 1,464 records so far.',
-          'About 70 individuals contacted on top of businesses.'
+          'Personalized emails to Arizona businesses and founders, run by the system and me together.',
+          'The reply rate was strong enough to turn into 7 sponsors and $1,500 in two months.'
         ]
       },
       {
@@ -321,12 +329,17 @@ export const TIMELINES: Timeline[] = [
       {
         id: 'competitions',
         short: 'DECA & FBLA',
-        title: 'DECA States and the FBLA Capstone at Nationals',
+        title: 'DECA and FBLA: States and Nationals',
         date: 'Ages 14–15',
         image: '/work/fbla-stage.webp',
         imageAlt: 'Aditya on stage at an FBLA conference receiving recognition',
-        intro: 'As a freshman I advanced to DECA States, placed in design at FBLA Arizona States and went to FBLA Nationals for the Capstone, the highest level of FBLA’s Business Achievement Awards.',
+        intro: 'At Arizona States I placed in Graphic Design for FBLA and was a finalist in Financial Planning. In DECA I was a finalist for my Innovation Plan, one spot away from ICDC. Then I competed at FBLA Nationals with my Capstone.',
+        metrics: [
+          { value: 'Nationals', label: 'FBLA Capstone, competitive review' },
+          { value: '1 spot', label: 'from DECA ICDC' }
+        ],
         details: [
+          'The Capstone is the highest level of FBLA’s Business Achievement Awards, judged in a competitive review for the National Leadership Conference.',
           'Ridge DECA named me Hardest Working Freshman.',
           'Completed all four FBLA Business Achievement Award levels.'
         ]
