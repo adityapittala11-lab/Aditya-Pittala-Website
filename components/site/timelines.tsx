@@ -302,7 +302,7 @@ function MilestoneDetail({ milestone }: { milestone: Milestone }) {
   const moreId = useId().replace(/:/g, '')
   const rise = { opacity: 0, transform: 'translateY(10px)' }
   const settled = { opacity: 1, transform: 'translateY(0px)' }
-  const hasMore = Boolean(milestone.details?.length || milestone.notes?.length)
+  const hasMore = Boolean(milestone.details?.length || milestone.notes?.length || milestone.gallery?.length)
 
   // Every milestone opens at level 2; details stay folded until asked for
   useEffect(() => setMore(false), [milestone.id])
@@ -418,6 +418,18 @@ function MilestoneDetail({ milestone }: { milestone: Milestone }) {
                   <ul className='tl-details'>
                     {milestone.details.map(line => (
                       <li key={line}>{line}</li>
+                    ))}
+                  </ul>
+                )}
+                {milestone.gallery && (
+                  <ul className='tl-gallery'>
+                    {milestone.gallery.map(item => (
+                      <li key={item.src}>
+                        <a href={item.src} target='_blank' rel='noopener noreferrer'>
+                          <img src={item.src} alt={item.alt} loading='lazy' decoding='async' />
+                          <span className='sr-only'> (open full size in a new tab)</span>
+                        </a>
+                      </li>
                     ))}
                   </ul>
                 )}

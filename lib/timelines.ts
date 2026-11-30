@@ -37,6 +37,8 @@ export interface Milestone {
   details?: string[]
   notes?: string[]
   links?: { label: string; href: string }[]
+  /** Extra images shown as small thumbnails under the details */
+  gallery?: { src: string; alt: string }[]
 }
 
 export interface Timeline {
@@ -68,14 +70,26 @@ export const TIMELINES: Timeline[] = [
         imageSlot: 1,
         image: '/timeline/1.webp',
         imageAlt: 'Aditya as a kid at his desk, giving a thumbs-up in front of two monitors full of stock charts',
-        intro: 'I began reading about markets on my own, kept a research log and ran a $1,000 paper-trading account.',
+        intro: 'I started reading about markets on my own and kept a handwritten stock journal: price levels, chart patterns and why stocks moved.',
         metrics: [
           { value: '~30', label: 'stock research entries' },
           { value: '$1,000', label: 'paper-trading account', note: 'simulated' }
         ],
         details: [
           'Started at nine, writing down what I noticed about how stocks moved.',
-          'At ten I joined the Stock Market Challenge and stopped asking “what goes up?” and started asking “why did it move?”'
+          'By ten my journal had dated entries (September 2021) on AMC, Tesla, DocuSign, Moderna and more, with support and resistance levels, breakouts and MACD crosses, all drawn by hand.',
+          'I joined the Stock Market Challenge and ran a $1,000 paper-trading account. That’s where I stopped asking “what goes up?” and started asking “why did it move?”'
+        ],
+        gallery: [
+          { src: '/timeline/logs/3.webp', alt: 'Journal page dated 9/6/21: 3 stocks to buy, DocuSign and Tesla with breakout levels and a drawn chart' },
+          { src: '/timeline/logs/5.webp', alt: 'Journal page dated 9/12/21: ATER, ZEV and AMC setups with MACD and cup-and-handle sketches' },
+          { src: '/timeline/logs/1.webp', alt: 'Journal page on AMC stock comparing past and present chart patterns' },
+          { src: '/timeline/logs/2.webp', alt: 'Journal page on short squeeze stocks CRSR and AMC' },
+          { src: '/timeline/logs/4.webp', alt: 'Journal page continuing Tesla levels and a Moderna breakout pattern' },
+          { src: '/timeline/logs/6.webp', alt: 'Journal page on daily movers WKHS, LCID and DraftKings' },
+          { src: '/timeline/logs/7.webp', alt: 'Journal page on Uber, Snap and Palantir' },
+          { src: '/timeline/logs/8.webp', alt: 'Journal page with Tesla predictions and momentum plays' },
+          { src: '/timeline/logs/9.webp', alt: 'Journal page on volatile stocks and momentum picks' }
         ]
       },
       {
