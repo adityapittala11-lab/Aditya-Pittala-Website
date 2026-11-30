@@ -1542,9 +1542,9 @@
 
 @media (min-width: 1024px) {
   .ea-ach {
-    width: min(100%, calc(430 * var(--ea-u)));
+    width: min(100%, calc(440 * var(--ea-u)));
     margin-left: auto;
-    padding-top: calc(40 * var(--ea-u));
+    padding-top: calc(22 * var(--ea-u));
   }
 
   .ea-ach-heading {
@@ -1555,7 +1555,7 @@
   .ea-ach-row {
     grid-template-columns: calc(100 * var(--ea-u)) minmax(0, 1fr);
     gap: calc(12 * var(--ea-u));
-    padding: calc(9 * var(--ea-u)) 0;
+    padding: calc(8 * var(--ea-u)) 0;
   }
 
   .ea-ach-value {

@@ -3,8 +3,8 @@ import FrostedFolderLookbook from '@/components/ui/frosted-folder-lookbook'
 import ThemeToggle from '@/components/theme-toggle'
 import Timelines from '@/components/site/timelines'
 import { TIMELINES } from '@/lib/timelines'
-import { CurrentFocus, Contact, Press } from '@/components/site/sections'
-import { ARTICLE_URL, BOOKS, EMAIL, FOCUS_STATS, PRESS, PROJECTS, RIDGE_TANK_EMAIL, RIDGE_TANK_FILE, RIDGE_TANK_URL } from '@/lib/site-content'
+import { Beyond, CurrentFocus, Contact, Press } from '@/components/site/sections'
+import { ACTIVITIES, ARTICLE_URL, BOOKS, EMAIL, FOCUS_STATS, PRESS, PROJECTS, RIDGE_TANK_EMAIL, RIDGE_TANK_FILE, RIDGE_TANK_URL } from '@/lib/site-content'
 
 export default function Home() {
   return (
@@ -46,10 +46,11 @@ export default function Home() {
           achievements={{
             heading: 'Best so far',
             items: [
-              { value: '60+', label: 'students in the club I founded', meta: 'Ridge Tank, Shark Tank-style', note: 'Age 15.', href: '#now' },
-              { value: 'Nationals', label: 'FBLA national business competition', meta: 'Qualified in my first year', note: 'Age 14.', href: '#tl-business' },
-              { value: '~350', label: 'decision trees in Vajra, my trading AI', meta: 'I mapped how it makes decisions', note: 'Age 15.', href: '#vajra' },
-              { value: '4.42', label: 'weighted GPA', meta: 'While doing all of this', note: 'Age 15.', href: '#tl-education' }
+              { value: 'Vajra', label: 'Hedge-fund-style trading AI, mapped in 3D', meta: 'Hand-made on my own computer. Age 15', note: '', href: '#vajra' },
+              { value: '60+', label: 'Students in the incubator I founded', meta: 'They pitch real ideas, Shark Tank-style. Age 15', note: '', href: '#now' },
+              { value: 'Nationals', label: 'FBLA Capstone, its highest award level', meta: 'Competed at the national conference. Age 15', note: '', href: '#tl-business' },
+              { value: '4.42', label: 'Weighted GPA', meta: 'While doing all of this. Age 15', note: '', href: '#tl-education' },
+              { value: 'Stage', label: 'Carnatic singer and violinist', meta: 'Performed at NBA and NFL events. Tennis, skating', note: '', href: '#beyond' }
             ]
           }}
           socialLinks={[
@@ -97,6 +98,7 @@ export default function Home() {
         <CurrentFocus file={RIDGE_TANK_FILE} stats={FOCUS_STATS} link={{ label: 'Visit Ridge Tank', href: RIDGE_TANK_URL }} />
 
         <Press press={PRESS} />
+        <Beyond groups={ACTIVITIES} />
         <Contact
           emails={[
             { label: 'Me', address: EMAIL },

@@ -213,3 +213,39 @@ export function Contact({ links, emails }: { links: Link[]; emails?: { label: st
     </LazyMotion>
   )
 }
+
+export function Beyond({ groups }: { groups: { group: string; items: string[] }[] }) {
+  const ref = useRef< HTMLElement >(null)
+  const play = useInView(ref, { once: true, amount: 0.25 })
+  const { t } = useT()
+
+  return (
+    <LazyMotion features={domAnimation}>
+      <section ref={ref} id='beyond' data-slot='elias' className='sx-section sx-beyond' aria-labelledby='beyond-title'>
+        <div className='sx-wrap'>
+          <h2 id='beyond-title' className='sx-title sx-title-sm'>
+            <Letters text='Beyond work' play={play} />
+          </h2>
+          <div className='sx-beyond-grid'>
+            {groups.map((group, index) => (
+              <m.div
+                key={group.group}
+                className='sx-beyond-group'
+                initial={{ opacity: 0, transform: 'translateY(10px)' }}
+                animate={play ? { opacity: 1, transform: 'translateY(0px)' } : undefined}
+                transition={t(0.2 + index * 0.06)}
+              >
+                <h3>{group.group}</h3>
+                <ul>
+                  {group.items.map(item => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </m.div>
+            ))}
+          </div>
+        </div>
+      </section>
+    </LazyMotion>
+  )
+}

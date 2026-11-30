@@ -259,3 +259,33 @@
 .sx-contact-emails a:hover {
   color: var(--color-ea-accent);
 }
+
+/* Beyond work */
+.sx-beyond {
+  padding-top: 0;
+}
+
+.sx-beyond .sx-title {
+  margin-bottom: clamp(18px, 2.5vw, 28px);
+}
+
+.sx-beyond-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 24px 32px;
+  padding-top: 20px;
+  border-top: 1px solid color-mix(in srgb, var(--color-ea-ink) 16%, transparent);
+}
+
+.sx-beyond-group h3 {
+  margin-bottom: 8px;
+  color: var(--color-ea-accent);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.sx-beyond-group li {
+  color: color-mix(in srgb, var(--color-ea-ink) 85%, transparent);
+  font-size: 15px;
+  line-height: 1.6;
+}

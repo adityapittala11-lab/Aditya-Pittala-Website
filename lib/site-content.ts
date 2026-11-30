@@ -162,3 +162,13 @@ export const PRESS = {
   imageAlt: 'Ridge Tank adviser Paul Hintz and Ridge Tank President Aditya Pittala, as pictured in the Peoria Independent',
   href: ARTICLE_URL
 }
+
+// Beyond work: real activities, grouped. Kept to things Aditya actually does, not skill keywords
+export const ACTIVITIES: { group: string; items: string[] }[] = [
+  { group: 'Music & stage', items: ['Carnatic vocal', 'Carnatic violin', 'Jr. Tri-M Music Honor Society', 'Performed at NBA and NFL events'] },
+  { group: 'Sports', items: ['Tennis', 'Figure skating'] },
+  { group: 'Clubs & civic', items: ['Ridge Tank (founder)', 'FBLA', 'DECA', 'Glendale MYAC'] },
+  { group: 'Creative', items: ['Photography and photo editing', 'Video production', 'Designed Ridge Tank’s hoodies and posters'] },
+  { group: 'Languages', items: ['English', 'Spanish', 'Telugu', 'Hindi (learning)'] },
+  { group: 'School', items: ['Gifted and advanced coursework', 'College-level Economics', 'Stock Market Challenge'] }
+]

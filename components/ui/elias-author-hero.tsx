@@ -1197,7 +1197,7 @@ const AchievementCards = () => {
                   <span className='ea-ach-text'>
                     <span className='ea-ach-label'>{item.label}</span>
                     <span className='ea-ach-note'>
-                      {item.meta}. {item.note}
+                      {item.note ? `${item.meta}. ${item.note}` : `${item.meta}.`}
                     </span>
                   </span>
                 </a>

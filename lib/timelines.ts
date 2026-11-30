@@ -303,11 +303,11 @@ export const TIMELINES: Timeline[] = [
       {
         id: 'competitions',
         short: 'DECA & FBLA',
-        title: 'DECA States and FBLA Nationals',
+        title: 'DECA States and the FBLA Capstone at Nationals',
         date: 'Ages 14–15',
         image: '/work/fbla-stage.webp',
         imageAlt: 'Aditya on stage at an FBLA conference receiving recognition',
-        intro: 'As a freshman I advanced to DECA States, placed at FBLA States and qualified for FBLA Nationals.',
+        intro: 'As a freshman I advanced to DECA States, placed at FBLA States and went to FBLA Nationals for the Capstone, the highest level of FBLA’s Business Achievement Awards.',
         details: [
           'Ridge DECA named me Hardest Working Freshman.',
           'Completed all four FBLA Business Achievement Award levels.'
@@ -358,6 +358,14 @@ export const TIMELINES: Timeline[] = [
     intro: 'Groups I’ve led or served in.',
     highlight: 'FBLA Member of the Month',
     milestones: [
+      {
+        id: 'music',
+        short: 'Music & stage',
+        title: 'Carnatic music and live performance',
+        imageSlot: 19,
+        intro: 'I sing and play violin in the Carnatic (South Indian classical) tradition, and I have performed Indian dance at NBA and NFL events.',
+        details: ['Carnatic vocal and Carnatic violin training.', 'Live performances at NBA and NFL events.']
+      },
       {
         id: 'tri-m',
         short: 'Jr. Tri-M',
