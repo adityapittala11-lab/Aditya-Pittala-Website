@@ -31,9 +31,9 @@ export default function Home() {
           name={{ first: 'Aditya', last: 'Pittala' }}
           intro={{
             roles: ['Founder', 'Quant researcher', 'Age 15'],
-            headline: ['I founded a', '60-student startup', 'incubator and built', 'my own trading AI.'],
+            headline: ['Markets at 9.', 'My own trading', 'AI at 15.', 'A 60-student', 'incubator I built.'],
             description:
-              'Raised $1,500 from 7 local businesses in two months, got featured in the Peoria Independent, and competed at FBLA Nationals. My AI, Vajra, runs on about 350 decision trees.'
+              'Raised $1,500 from 7 local businesses in two months, and competed at FBLA Nationals.'
           }}
           portrait={{
             src: '/aditya-portrait.webp',
