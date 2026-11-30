@@ -400,11 +400,12 @@ export const TIMELINES: Timeline[] = [
         title: 'Before high school',
         date: 'Ages 10–14',
         imageSlot: 16,
-        intro: 'Awards in science and biology, then BASIS Peoria before I moved to Mountain Ridge.',
+        intro: 'Awards in science and biology, and top 5% of my class three times at BASIS Peoria before I moved to Mountain Ridge.',
+        metrics: [{ value: 'Top 5%', label: 'of my class three times, BASIS Peoria' }],
         details: [
           'Fifth grade: three recognitions in different areas, plus a science award.',
           'Middle school: a biology award and academic recognition.',
-          'BASIS Peoria, an academically demanding school.'
+          'Middle school at BASIS Peoria, an academically demanding school, where I ranked in the top 5% of my class three times.'
         ]
       },
       {
@@ -426,10 +427,7 @@ export const TIMELINES: Timeline[] = [
         status: 'in-progress',
         imageSlot: 17,
         intro: 'Gifted and advanced classes, including AP Computer Science Principles.',
-        metrics: [
-          { value: '4.42', label: 'weighted GPA' },
-          { value: 'Top 5%', label: 'of my class, three times' }
-        ],
+        metrics: [{ value: '4.42', label: 'weighted GPA' }],
         details: ['Top 15% of my class multiple times.']
       }
     ]
