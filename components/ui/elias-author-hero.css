@@ -567,7 +567,7 @@
 }
 
 .ea-intro-headline {
-  font-size: 34px;
+  font-size: 27px;
   font-weight: 700;
   line-height: 1.08;
   letter-spacing: -0.01em;
@@ -1138,7 +1138,7 @@
   }
 
   .ea-intro-headline {
-    font-size: max(24px, 40 * var(--ea-u));
+    font-size: max(20px, 25 * var(--ea-u));
     font-weight: 700;
     line-height: 1.05;
     margin-bottom: calc(26 * var(--ea-u));

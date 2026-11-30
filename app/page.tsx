@@ -31,9 +31,9 @@ export default function Home() {
           name={{ first: 'Aditya', last: 'Pittala' }}
           intro={{
             roles: ['Founder', 'Quant researcher'],
-            headline: ['Trading AI.', 'A startup', 'incubator.', 'Both by 15.'],
+            headline: ['Finance at 9.', 'Trading AI at 13.', 'FBLA Nationals at 15.', 'In the news at 15.'],
             description:
-              'I build my own trading AI, and I founded the startup incubator my school didn’t have.'
+              'For founding Ridge Tank, a student-led Shark Tank that grew to 60+ students in two meetings.'
           }}
           portrait={{
             src: '/aditya-portrait.webp',
