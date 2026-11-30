@@ -46,10 +46,10 @@ export default function Home() {
           achievements={{
             heading: 'Best so far',
             items: [
-              { value: '60+', label: 'students at Ridge Tank', meta: 'Founder, age 15', note: 'Built from zero this fall.', href: '#now' },
-              { value: 'Nationals', label: 'FBLA qualifier', meta: 'Age 14', note: 'My first year competing.', href: '#tl-business' },
-              { value: '~350', label: 'trees in Vajra', meta: 'Mapped in Obsidian, age 15', note: 'I wanted to see how it thinks.', href: '#vajra' },
-              { value: '4.42', label: 'weighted GPA', meta: 'Age 15', note: 'While doing all of the above.', href: '#tl-education' }
+              { value: '60+', label: 'students in the club I founded', meta: 'Ridge Tank, Shark Tank-style', note: 'Age 15.', href: '#now' },
+              { value: 'Nationals', label: 'FBLA national business competition', meta: 'Qualified in my first year', note: 'Age 14.', href: '#tl-business' },
+              { value: '~350', label: 'decision trees in Vajra, my trading AI', meta: 'I mapped how it makes decisions', note: 'Age 15.', href: '#vajra' },
+              { value: '4.42', label: 'weighted GPA', meta: 'While doing all of this', note: 'Age 15.', href: '#tl-education' }
             ]
           }}
           socialLinks={[

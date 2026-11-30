@@ -1542,8 +1542,9 @@
 
 @media (min-width: 1024px) {
   .ea-ach {
-    padding-top: calc(34 * var(--ea-u));
-    padding-right: calc(10 * var(--ea-u));
+    width: min(100%, calc(430 * var(--ea-u)));
+    margin-left: auto;
+    padding-top: calc(40 * var(--ea-u));
   }
 
   .ea-ach-heading {
@@ -1552,20 +1553,20 @@
   }
 
   .ea-ach-row {
-    grid-template-columns: calc(124 * var(--ea-u)) minmax(0, 1fr);
-    gap: calc(16 * var(--ea-u));
-    padding: calc(11 * var(--ea-u)) 0;
+    grid-template-columns: calc(100 * var(--ea-u)) minmax(0, 1fr);
+    gap: calc(12 * var(--ea-u));
+    padding: calc(9 * var(--ea-u)) 0;
   }
 
   .ea-ach-value {
-    font-size: max(17px, calc(21 * var(--ea-u)));
+    font-size: max(15px, calc(17 * var(--ea-u)));
   }
 
   .ea-ach-label {
-    font-size: max(14px, calc(15 * var(--ea-u)));
+    font-size: max(13px, calc(14 * var(--ea-u)));
   }
 
   .ea-ach-note {
-    font-size: max(12.5px, calc(13.5 * var(--ea-u)));
+    font-size: max(12px, calc(12.5 * var(--ea-u)));
   }
 }
