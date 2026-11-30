@@ -30,7 +30,7 @@ export const BOOKS: EliasBook[] = [
     colors: { cover: '#e9e1d7', type: '#171416', spine: '#9a6a78' },
     chapter: 'Chapter one',
     chapterTitle: 'Branches',
-    text: 'A hedge-fund-style trading AI on one computer. A small edge, and a lot learned.',
+    text: 'My own trading AI, tweaked from Microsoft’s LightGBM. A small edge, and a lot learned.',
     href: '#vajra'
   },
   {
@@ -87,7 +87,7 @@ export const PROJECTS: ProjectFile[] = [
     subtitle: 'LightGBM research model',
     line: '~350 decision trees',
     footer: 'Mapped in Obsidian',
-    intro: 'A hedge-fund-style trading AI of about 350 decision trees, running locally on one computer. It found a small edge, not enough to compound, and taught me where edges die.',
+    intro: 'My own trading AI, tweaked from Microsoft’s LightGBM: about 350 decision trees, running locally on one computer. It found a small edge, not enough to compound, and taught me where edges die.',
     sheets: [
       { image: '/timeline/18.webp', alt: 'Obsidian 3D graph of the Vajra model', code: 'Sheet 01', title: 'The map', detail: 'Obsidian graph view' },
       { code: 'Sheet 02', title: 'Features', detail: 'Which inputs actually help', panel: { big: 'Dozens', small: 'of candidate features tested', tone: 'paper' } },

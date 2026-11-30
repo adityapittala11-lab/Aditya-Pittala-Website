@@ -228,12 +228,12 @@ export const TIMELINES: Timeline[] = [
       {
         id: 'vajra',
         short: 'Vajra',
-        title: 'Vajra, my hedge-fund-style trading AI',
+        title: 'Vajra, my own trading AI on Microsoft’s LightGBM',
         date: 'Age 15',
         imageSlot: 8,
         image: '/timeline/8.webp',
         imageAlt: 'Bar chart of the features the model relied on most, averaged across rolling windows: ADX, on-balance volume and accumulation/distribution lead',
-        intro: 'A LightGBM trading AI built the way hedge-fund models are: about 350 decision trees that each correct the mistakes of the ones before them, running locally on a single computer. It found a small edge, but not enough to compound consistently in today’s market.',
+        intro: 'A trading AI I built and tuned on Microsoft’s LightGBM framework: about 350 decision trees that each correct the mistakes of the ones before them, running locally on a single computer. It found a small edge, but not enough to compound consistently in today’s market.',
         metrics: [
           { value: '~350', label: 'decision trees' },
           { value: '1', label: 'computer it runs on, locally' },

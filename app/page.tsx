@@ -29,7 +29,7 @@ export default function Home() {
           navExtra={<ThemeToggle />}
           name={{ first: 'Aditya', last: 'Pittala' }}
           intro={{
-            roles: ['Founder', 'Quant researcher'],
+            roles: ['Founder', 'Aspiring quant', 'FBLA national competitor', 'NBA & NFL performer', 'Carnatic musician'],
             headline: ['Finance at 9.', 'Trading AI at 13.', 'FBLA Nationals at 14.', 'In the news at 15.'],
             description:
               'For founding Ridge Tank, a student-led Shark Tank that grew to 60+ students in two meetings.'
@@ -45,7 +45,7 @@ export default function Home() {
           achievements={{
             heading: 'Best so far',
             items: [
-              { value: 'Vajra', label: 'Hedge-fund-style trading AI, mapped in 3D', meta: 'Runs locally on one computer. Small edge, big lessons', note: '', href: '#vajra' },
+              { value: 'Vajra', label: 'My own trading AI, tweaked from Microsoft’s LightGBM', meta: 'Mapped in 3D. Small edge, big lessons', note: '', href: '#vajra' },
               { value: 'Press', label: 'Featured in the Peoria Independent', meta: 'For founding Ridge Tank. Nov 2026', note: '', href: '#press' },
               { value: 'Nationals', label: 'FBLA Capstone, its highest award level', meta: 'Competed at the national level. Age 14', note: '', href: '#tl-business' },
               { value: '4.42', label: 'GPA', meta: 'Weighted. Age 15', note: '', href: '#tl-education' },
