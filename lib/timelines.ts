@@ -360,6 +360,15 @@ export const TIMELINES: Timeline[] = [
         ]
       },
       {
+        id: 'flex',
+        short: 'FBLA FLEX',
+        title: 'FBLA Arizona FLEX conference',
+        date: 'Age 15',
+        image: '/timeline/flex.webp',
+        imageAlt: 'Aditya taking a selfie with his FBLA chapter friends at the FBLA Arizona FLEX conference',
+        intro: 'Represented Mountain Ridge FBLA at FLEX, FBLA Arizona’s fall leadership conference, with my chapter.'
+      },
+      {
         id: 'ridge-tank',
         short: 'Ridge Tank',
         title: 'Starting Ridge Tank',

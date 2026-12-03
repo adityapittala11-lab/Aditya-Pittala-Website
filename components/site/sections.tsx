@@ -311,3 +311,35 @@ export function FloatingContact() {
     </a>
   )
 }
+
+export function Latest({ item }: { item: { label: string; title: string; text: string; date: string; image: string; imageAlt: string; href: string } }) {
+  const ref = useRef< HTMLElement >(null)
+  const play = useInView(ref, { once: true, amount: 0.4 })
+  const { t } = useT()
+
+  return (
+    <LazyMotion features={domAnimation}>
+      <section ref={ref} data-slot='elias' className='sx-latest' aria-label={item.label}>
+        <m.a
+          href={item.href}
+          className='sx-wrap sx-latest-card'
+          initial={{ opacity: 0, transform: 'translateY(12px)' }}
+          animate={play ? { opacity: 1, transform: 'translateY(0px)' } : undefined}
+          transition={t(0.1)}
+        >
+          <span className='sx-latest-img'>
+            <img src={item.image} alt={item.imageAlt} loading='lazy' decoding='async' />
+          </span>
+          <span className='sx-latest-copy'>
+            <span className='sx-latest-label'>
+              <span className='sx-latest-dot' aria-hidden /> {item.label} · {item.date}
+            </span>
+            <span className='sx-latest-title'>{item.title}</span>
+            <span className='sx-latest-text'>{item.text}</span>
+          </span>
+          <ArrowUpRightIcon aria-hidden strokeWidth={2} className='sx-latest-arrow' />
+        </m.a>
+      </section>
+    </LazyMotion>
+  )
+}

@@ -193,3 +193,14 @@ export const QUOTES: { text: string; name: string; role: string; source?: string
     role: 'Student Recruitment Coordinator, Northern Arizona University'
   }
 ]
+
+// Shown right under the hero. Update this one object whenever something new happens.
+export const LATEST = {
+  label: 'Most recent accomplishment',
+  title: 'FBLA Arizona FLEX conference',
+  text: 'Represented Mountain Ridge FBLA at FBLA Arizona’s fall leadership conference.',
+  date: 'December 2026',
+  image: '/timeline/flex.webp',
+  imageAlt: 'Aditya with his FBLA chapter at the FBLA Arizona FLEX conference',
+  href: '#tl-business'
+}

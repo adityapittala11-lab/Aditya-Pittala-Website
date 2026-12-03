@@ -4,8 +4,8 @@ import ThemeToggle from '@/components/theme-toggle'
 import Timelines from '@/components/site/timelines'
 import WorkGrid from '@/components/site/work-grid'
 import { TIMELINES } from '@/lib/timelines'
-import { Beyond, CurrentFocus, Contact, FloatingContact, Press } from '@/components/site/sections'
-import { ACTIVITIES, QUOTES, ARTICLE_URL, BOOKS, EMAIL, FOCUS_STATS, PRESS, PROJECTS, RIDGE_TANK_EMAIL, RIDGE_TANK_FILE, RIDGE_TANK_URL } from '@/lib/site-content'
+import { Beyond, CurrentFocus, Latest, Contact, FloatingContact, Press } from '@/components/site/sections'
+import { ACTIVITIES, LATEST, QUOTES, ARTICLE_URL, BOOKS, EMAIL, FOCUS_STATS, PRESS, PROJECTS, RIDGE_TANK_EMAIL, RIDGE_TANK_FILE, RIDGE_TANK_URL } from '@/lib/site-content'
 
 export default function Home() {
   return (
@@ -61,6 +61,7 @@ export default function Home() {
           splash={{ nameSizes: { first: 218, last: 196 }, openAt: 0.6, openDuration: 0.7 }}
         />
 
+        <Latest item={LATEST} />
         <Timelines timelines={TIMELINES} />
 
 
