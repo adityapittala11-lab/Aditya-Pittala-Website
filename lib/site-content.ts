@@ -140,21 +140,6 @@ export const PROJECTS: ProjectFile[] = [
       { code: 'Sheet 03', title: 'The catch', detail: 'Survivorship bias and a data bug', panel: { big: 'Size', small: 'looked like a winner, so I checked why, and threw it out', tone: 'paper' } },
       { code: 'Sheet 04', title: 'The screen', detail: 'More setups, same rules', panel: { big: '317', small: 'more setups screened, 0 passed', tone: 'burgundy' } }
     ]
-  },
-  {
-    id: 'signal-audit',
-    step: '05',
-    period: 'Age 15',
-    title: 'Signal audit',
-    subtitle: 'Checking a paid signal group',
-    line: 'Real option prices',
-    footer: 'Exits were the problem',
-    intro: 'Before building VixVin, I checked 383 real trade alerts from a paid signal group against real option prices. Following them exactly lost money.',
-    sheets: [
-      { code: 'Sheet 01', title: 'The alerts', detail: 'Matched to real option prices', panel: { big: '383', small: 'real trade alerts checked', tone: 'ink' } },
-      { code: 'Sheet 02', title: 'As given', detail: 'Following them exactly', panel: { big: 'Lost', small: 'money, with most trades losing', tone: 'burgundy' } },
-      { code: 'Sheet 03', title: 'The finding', detail: 'What went into VixVin', panel: { big: 'Exits', small: 'were the problem, not the entries', tone: 'paper' } }
-    ]
   }
 ]
 

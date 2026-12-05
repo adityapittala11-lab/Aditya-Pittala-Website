@@ -167,13 +167,13 @@ export const TIMELINES: Timeline[] = [
         ],
         intro: 'The culmination of everything I’ve learned: Alpha’s baseline lesson, the published-strategy study and Vajra’s testing, combined into one AI-driven strategy for same-day options on SPY, QQQ and IWM.',
         details: [
-          'It started with an audit. I checked 383 real trade alerts from a paid signal group against real option prices. Following them exactly lost money, and the problem was the exits. That finding shaped how VixVin manages every trade.',
+          'With my tuning experience, everything I learned from earlier projects, and a full multi-API key system, I was able to build VixVin.',
           'An advanced strike engine pulls live data from multiple APIs to pick the contract and price.',
           'Vajra plugs in as a confidence filter (dashboard pictured, in paper mode).',
           'Hard risk limits on every position. It never relies on gut feeling.',
           'What I learned building it: pricing contracts, filtering out wide bid-ask spreads, capping risk and choosing when in the day to trade.',
           'Monte Carlo simulations replay thousands of possible outcomes to see how bad the worst cases get.',
-          'Paper results so far (pictured): VixVin (blue) is up $1,196 across 71 tracked trades, priced at real fills. Purple is a simulated benchmark of what the same setup could make at larger size. Orange is an old sizing test I dropped.',
+          'Paper results so far (pictured): VixVin (blue) is up $1,196 across 71 tracked trades, priced at real fills. Purple is a simulated benchmark. Orange is an old sizing test I dropped.',
           'The specific rules stay private until it proves itself.'
         ],
         gallery: [
