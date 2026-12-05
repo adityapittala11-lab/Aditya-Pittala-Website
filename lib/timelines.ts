@@ -362,11 +362,20 @@ export const TIMELINES: Timeline[] = [
       {
         id: 'flex',
         short: 'FBLA FLEX',
-        title: 'FBLA Arizona FLEX conference',
+        title: 'Won a speaking workshop at FBLA FLEX',
         date: 'Age 15',
-        image: '/timeline/flex.webp',
-        imageAlt: 'Aditya taking a selfie with his FBLA chapter friends at the FBLA Arizona FLEX conference',
-        intro: 'Represented Mountain Ridge FBLA at FLEX, FBLA Arizona’s fall leadership conference, with my chapter.'
+        image: '/timeline/flex-stage.webp',
+        imageAlt: 'Aditya speaking at the podium during a workshop at the FBLA Arizona FLEX conference',
+        intro: 'At FLEX, FBLA Arizona’s leadership conference, I spoke in a workshop in front of 50–60 people, and won.',
+        metrics: [
+          { value: '50–60', label: 'people in the room' },
+          { value: 'Won', label: 'the workshop' }
+        ],
+        gallery: [
+          { src: '/timeline/flex-stage.webp', alt: 'Aditya at the podium at FBLA FLEX' },
+          { src: '/timeline/flex-banner.webp', alt: 'The FBLA Arizona banner at the FLEX conference' },
+          { src: '/timeline/flex.webp', alt: 'Aditya with his FBLA chapter at FLEX' }
+        ]
       },
       {
         id: 'ridge-tank',
