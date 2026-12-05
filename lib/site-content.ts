@@ -30,7 +30,7 @@ export const BOOKS: EliasBook[] = [
     colors: { cover: '#e9e1d7', type: '#171416', spine: '#9a6a78' },
     chapter: 'Chapter one',
     chapterTitle: 'Branches',
-    text: 'My own trading AI, tweaked from Microsoft’s LightGBM. A small edge, and a lot learned.',
+    text: 'A trading model I built on Microsoft’s LightGBM. A small edge, and a lot learned.',
     href: '#vajra'
   },
   {
@@ -87,7 +87,7 @@ export const PROJECTS: ProjectFile[] = [
     subtitle: 'LightGBM research model',
     line: '~350 decision trees',
     footer: 'Mapped in Obsidian',
-    intro: 'My own trading AI, tweaked from Microsoft’s LightGBM: about 350 decision trees, running locally on one computer. It found a small edge, not enough to compound, and taught me where edges die.',
+    intro: 'A trading model I built on Microsoft’s LightGBM: about 350 decision trees, running locally on one computer. It found a small edge, not enough to compound, and taught me where edges die.',
     sheets: [
       { image: '/timeline/18.webp', alt: 'Obsidian 3D graph of the Vajra model', code: 'Sheet 01', title: 'The map', detail: 'Obsidian graph view' },
       { code: 'Sheet 02', title: 'Features', detail: 'Which inputs actually help', panel: { big: 'Inputs', small: 'dozens of candidate features tested', tone: 'paper' } },
@@ -123,6 +123,37 @@ export const PROJECTS: ProjectFile[] = [
       { code: 'Sheet 01', title: 'Model ladder', detail: 'Fast model first, stronger one when needed', panel: { big: 'AI', small: 'fast model, strong model, and a backup', tone: 'burgundy' } },
       { code: 'Sheet 02', title: 'Risk engine', detail: 'Rules, not gut feeling', panel: { big: 'Stop', small: 'a stop-loss floor on every position, scaled exits', tone: 'ink' } },
       { code: 'Sheet 03', title: 'Testing', detail: 'Before anything real', panel: { big: 'Paper', small: 'tested on paper first, no results claimed', tone: 'paper' } }
+    ]
+  },
+  {
+    id: 'published-strategies-file',
+    step: '04',
+    period: 'Age 15',
+    title: 'Testing the papers',
+    subtitle: '19 published strategies',
+    line: 'Real market and SEC data',
+    footer: '0 survived',
+    intro: 'I took 19 famous strategies from finance research and tested them on real data. None held up, and I caught one false positive before it fooled me.',
+    sheets: [
+      { code: 'Sheet 01', title: 'The test', detail: 'Value, momentum, quality and more', panel: { big: '19', small: 'strategies from published papers', tone: 'burgundy' } },
+      { code: 'Sheet 02', title: 'The result', detail: 'Significance tests, locked holdout', panel: { big: '0', small: 'held up in recent data', tone: 'ink' } },
+      { code: 'Sheet 03', title: 'The catch', detail: 'Survivorship bias and a data bug', panel: { big: 'Size', small: 'looked like a winner, so I checked why, and threw it out', tone: 'paper' } },
+      { code: 'Sheet 04', title: 'The screen', detail: 'More setups, same rules', panel: { big: '317', small: 'more setups screened, 0 passed', tone: 'burgundy' } }
+    ]
+  },
+  {
+    id: 'signal-audit',
+    step: '05',
+    period: 'Age 15',
+    title: 'Signal audit',
+    subtitle: 'Checking a paid signal group',
+    line: 'Real option prices',
+    footer: 'Exits were the problem',
+    intro: 'Before building VixVin, I checked 383 real trade alerts from a paid signal group against real option prices. Following them exactly lost money.',
+    sheets: [
+      { code: 'Sheet 01', title: 'The alerts', detail: 'Matched to real option prices', panel: { big: '383', small: 'real trade alerts checked', tone: 'ink' } },
+      { code: 'Sheet 02', title: 'As given', detail: 'Following them exactly', panel: { big: 'Lost', small: 'money, with most trades losing', tone: 'burgundy' } },
+      { code: 'Sheet 03', title: 'The finding', detail: 'What went into VixVin', panel: { big: 'Exits', small: 'were the problem, not the entries', tone: 'paper' } }
     ]
   }
 ]
@@ -165,7 +196,7 @@ export const PRESS = {
 
 // Beyond work: real activities, grouped. Kept to things Aditya actually does, not skill keywords
 export const ACTIVITIES: { group: string; items: string[] }[] = [
-  { group: 'Music & stage', items: ['Carnatic vocal', 'Carnatic violin', 'Jr. Tri-M Music Honor Society', 'Performed at NBA and NFL events'] },
+  { group: 'Music & stage', items: ['Carnatic vocal', 'Carnatic violin', 'Jr. Tri-M Music Honor Society', 'Semi-classical Indian dance at NBA and NFL games'] },
   { group: 'Sports', items: ['Tennis', 'Figure skating'] },
   { group: 'Clubs & civic', items: ['Ridge Tank (founder)', 'FBLA', 'DECA', 'Glendale MYAC'] },
   { group: 'Creative', items: ['Photography and photo editing', 'Video production', 'Designed Ridge Tank’s hoodies and posters'] },

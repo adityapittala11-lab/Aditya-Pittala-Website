@@ -83,19 +83,14 @@ export const TIMELINES: Timeline[] = [
         ],
         details: [
           'Started at nine, writing down what I noticed about how stocks moved.',
-          'By ten my journal had dated entries (September 2021) on AMC, Tesla, DocuSign, Moderna and more, with support and resistance levels, breakouts and MACD crosses, all drawn by hand.',
+          'By ten my journal had dated entries (September 2021) on Tesla, DocuSign, Moderna, Uber, Palantir and more, with support and resistance levels, breakouts and MACD crosses, all drawn by hand.',
           'I joined the Stock Market Challenge and ran a $1,000 paper-trading account. That’s where I stopped asking “what goes up?” and started asking “why did it move?”'
         ],
         gallery: [
           { src: '/timeline/logs/3.webp', alt: 'Journal page dated 9/6/21: 3 stocks to buy, DocuSign and Tesla with breakout levels and a drawn chart' },
-          { src: '/timeline/logs/5.webp', alt: 'Journal page dated 9/12/21: ATER, ZEV and AMC setups with MACD and cup-and-handle sketches' },
-          { src: '/timeline/logs/1.webp', alt: 'Journal page on AMC stock comparing past and present chart patterns' },
-          { src: '/timeline/logs/2.webp', alt: 'Journal page on short squeeze stocks CRSR and AMC' },
           { src: '/timeline/logs/4.webp', alt: 'Journal page continuing Tesla levels and a Moderna breakout pattern' },
-          { src: '/timeline/logs/6.webp', alt: 'Journal page on daily movers WKHS, LCID and DraftKings' },
           { src: '/timeline/logs/7.webp', alt: 'Journal page on Uber, Snap and Palantir' },
-          { src: '/timeline/logs/8.webp', alt: 'Journal page with Tesla predictions and momentum plays' },
-          { src: '/timeline/logs/9.webp', alt: 'Journal page on volatile stocks and momentum picks' }
+          { src: '/timeline/logs/8.webp', alt: 'Journal page with Tesla price predictions' }
         ]
       },
       {
@@ -228,7 +223,7 @@ export const TIMELINES: Timeline[] = [
       {
         id: 'vajra',
         short: 'Vajra',
-        title: 'Vajra, my own trading AI on Microsoft’s LightGBM',
+        title: 'Vajra, a trading model I built on Microsoft’s LightGBM',
         date: 'Age 15',
         imageSlot: 8,
         image: '/timeline/8.webp',
@@ -382,7 +377,7 @@ export const TIMELINES: Timeline[] = [
         date: 'Age 15',
         image: '/timeline/flex-stage.webp',
         imageAlt: 'Aditya speaking at the podium during the impromptu speaking competition at the FBLA Arizona FLEX conference',
-        intro: 'At FLEX, FBLA Arizona’s leadership conference, I won an impromptu speaking and problem-solving competition run by state officer Saketh Velaga. I beat 4 other competitors, speaking on the spot in front of about 50 people.',
+        intro: 'At FLEX, FBLA Arizona’s leadership conference, I won an impromptu speaking and problem-solving competition run by two FBLA state officers, including Saketh Velaga. I beat 4 other competitors, speaking on the spot in front of about 50 people.',
         metrics: [
           { value: '1st', label: 'out of 5 competitors' },
           { value: '~50', label: 'people watching' }
@@ -486,7 +481,7 @@ export const TIMELINES: Timeline[] = [
         imageSlot: 19,
         image: '/timeline/19.webp',
         imageAlt: 'Aditya and his Indian dance group on the arena jumbotron at a Phoenix Suns game',
-        intro: 'I sing and play violin in the Carnatic (South Indian classical) tradition, and I have performed Indian dance at NBA and NFL events.',
+        intro: 'I sing and play violin in the Carnatic (South Indian classical) tradition, and I have performed rooted semi-classical Indian dance at NBA and NFL games.',
         details: [
           'Carnatic vocal and Carnatic violin training.',
           'Featured by Gurupadam Institute of Music for Navaratri: a kirtan in raga Arabhi, composed by Muthuswami Dikshitar.',

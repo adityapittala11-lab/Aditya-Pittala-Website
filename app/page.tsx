@@ -31,7 +31,7 @@ export default function Home() {
           navExtra={<ThemeToggle />}
           name={{ first: 'Aditya', last: 'Pittala' }}
           intro={{
-            roles: ['Founder', 'Aspiring quant', 'FBLA national competitor', 'NBA & NFL performer', 'Carnatic musician'],
+            roles: ['Founder', 'Aspiring quant', 'FBLA national competitor', 'NBA & NFL dancer', 'Carnatic musician'],
             headline: ['Finance at 9.', 'Trading AI at 13.', 'FBLA Nationals at 14.', 'In the news at 15.'],
             description:
               'I founded Ridge Tank, a student-led Shark Tank: 40+ students at the first meeting, 60+ at the second.'
@@ -48,10 +48,10 @@ export default function Home() {
             heading: 'Best so far',
             items: [
               { value: 'VixVin', label: 'My AI-driven trading strategy', meta: 'Built on everything Alpha and Vajra taught me', note: '', href: '#vixvin' },
-              { value: 'Press', label: 'Featured in the Peoria Independent', meta: 'For founding Ridge Tank. Nov 2026', note: '', href: '#press' },
-              { value: 'Nationals', label: 'FBLA Capstone, its highest award level', meta: 'Placed at States, qualified for Nationals. Age 14', note: '', href: '#tl-business' },
+              { value: 'Ridge Tank', label: 'Founded a student-led Shark Tank', meta: '7 sponsors. In the Peoria Independent', note: '', href: '#now' },
+              { value: 'Nationals', label: 'Placed at States, qualified for Nationals', meta: 'FBLA Capstone. Age 14', note: '', href: '#tl-business' },
               { value: '4.42', label: 'GPA', meta: 'Weighted. Age 15', note: '', href: '#tl-education' },
-              { value: 'Stage', label: 'Carnatic singer and violinist', meta: 'Performed at NBA and NFL events. Tennis, skating', note: '', href: '#beyond' }
+              { value: 'Stage', label: 'Carnatic singer and violinist', meta: 'Semi-classical Indian dance at NBA and NFL games', note: '', href: '#beyond' }
             ]
           }}
           socialLinks={[
@@ -86,8 +86,7 @@ export default function Home() {
             { label: 'Ridge Tank', address: RIDGE_TANK_EMAIL.split('@').reverse().join('|') }
           ]}
           links={[
-            { label: 'Ridge Tank website', href: RIDGE_TANK_URL },
-            { label: 'Read the news story', href: ARTICLE_URL }
+            { label: 'Ridge Tank website', href: RIDGE_TANK_URL }
           ]}
         />
       </main>

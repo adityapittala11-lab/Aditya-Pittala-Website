@@ -11,7 +11,7 @@ export const SUMMARY = `# Aditya Pittala
 
 ## Who he is
 
-### Markets, since age 9
+### Passionate since age 9
 - It started when his dad played recordings of professional investors to keep him company. He was bored at first, then curious.
 - By 10 he kept a handwritten stock journal (about 30 research entries) with price levels, chart patterns and why stocks moved.
 - He came back to the model he first built at 12–13 and rebuilt it properly at 15. He has since tested 19 strategies from published finance research on real market and SEC data, and run models over 458,000+ five-minute bars.
@@ -42,7 +42,7 @@ export const SUMMARY = `# Aditya Pittala
 - Outside finance: four languages (English, Spanish, Telugu, and Hindi in progress) and college-level Economics.
 
 ### Outside of work
-- Carnatic vocalist and violinist; has also performed at NBA (Phoenix Suns) and NFL events.
+- Carnatic vocalist and violinist; has also performed rooted semi-classical Indian dance at NBA (Phoenix Suns) and NFL games.
 - Tennis, figure skating, photography, video production, and designing Ridge Tank's hoodies and posters.
 - Glendale Mayor's Youth Advisory Commission, Jr. Tri-M Music Honor Society, FBLA and DECA.
 

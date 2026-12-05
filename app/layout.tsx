@@ -15,7 +15,7 @@ const PERSON_LD = {
   url: SITE_URL,
   image: SITE_URL + '/aditya-portrait.webp',
   jobTitle: 'Student founder and aspiring quant',
-  description: 'Sophomore at Mountain Ridge High School in Glendale, Arizona. Founder of Ridge Tank, a student-led Shark Tank-style startup club. Builds and tests trading models, including Vajra, his own trading AI built on Microsoft LightGBM.',
+  description: 'Sophomore at Mountain Ridge High School in Glendale, Arizona. Founder of Ridge Tank, a student-led Shark Tank-style startup club. Builds and tests trading models, including Vajra, a trading model he built on Microsoft LightGBM.',
   affiliation: { '@type': 'HighSchool', name: 'Mountain Ridge High School', address: 'Glendale, Arizona' },
   founder: { '@type': 'Organization', name: 'Ridge Tank', description: 'Student-led Shark Tank-style startup club at Mountain Ridge High School with 60+ students and 7 local business sponsors.' },
   knowsAbout: ['Quantitative finance', 'Machine learning', 'LightGBM', 'Python', 'Entrepreneurship', 'Carnatic music'],
@@ -61,7 +61,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body>
         <script type='application/ld+json' dangerouslySetInnerHTML={{ __html: JSON.stringify(PERSON_LD) }} />
         <noscript>
-          <style>{`.ea-splash{display:none!important}.ea-hero [style]{transform:none!important;clip-path:none!important;opacity:1!important}`}</style>
+          <style>{`.ea-splash{display:none!important}.ea-hero [style]{transform:none!important;clip-path:none!important;opacity:1!important}[style*='opacity:0']{opacity:1!important;transform:none!important;clip-path:none!important}[style*='translateY(105%)'],[style*='translateY(-105%)']{transform:none!important}`}</style>
         </noscript>
         {children}
       </body>
