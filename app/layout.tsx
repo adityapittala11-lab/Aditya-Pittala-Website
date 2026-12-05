@@ -38,7 +38,8 @@ export const metadata: Metadata = {
     type: 'website'
   },
   twitter: { card: 'summary_large_image', title: 'Aditya Pittala', images: ['/og.png'] },
-  robots: { index: true, follow: true }
+  robots: { index: true, follow: true },
+  verification: { other: { 'msvalidate.01': '297E6C6F1BD0D90254949C1A333E56B1' } }
 }
 
 export const viewport: Viewport = {
