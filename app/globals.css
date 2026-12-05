@@ -216,7 +216,7 @@ body {
 .work-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 28px;
+  gap: 22px;
   width: min(100% - 32px, 1360px);
   margin: clamp(20px, 3vw, 36px) auto 0;
   padding: 0 0 clamp(40px, 5vw, 64px);
@@ -256,6 +256,32 @@ body {
   color: color-mix(in srgb, var(--work-ink) 82%, transparent);
   font-size: 15px;
   line-height: 1.55;
+}
+
+/* All the files on one screen on a wide desktop */
+@media (min-width: 1200px) {
+  .work-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .work-card .journey-num {
+    font-size: 34px;
+  }
+
+  .work-card h3 {
+    font-size: 19px;
+  }
+
+  .work-card-intro {
+    min-height: 6.2em;
+    font-size: 13.5px;
+    line-height: 1.5;
+    display: -webkit-box;
+    -webkit-line-clamp: 5;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
 }
 
 .work-card .ffl-root,

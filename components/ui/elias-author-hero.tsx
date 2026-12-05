@@ -332,9 +332,35 @@ const AuthorInkFilters = (props: SVGProps< SVGSVGElement >) => {
           values='0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0 0 0 1 0'
         />
         <feComponentTransfer>
-          <feFuncR type='table' tableValues='0.060 0.090 0.200 0.500 0.690 0.800 0.900 0.960 0.985' />
-          <feFuncG type='table' tableValues='0.050 0.078 0.120 0.330 0.478 0.620 0.780 0.900 0.970' />
-          <feFuncB type='table' tableValues='0.060 0.086 0.150 0.400 0.549 0.680 0.820 0.910 0.950' />
+          <feFuncR type='table' tableValues='0.060 0.090 0.200 0.460 0.640 0.690 0.740 0.820 0.930' />
+          <feFuncG type='table' tableValues='0.050 0.078 0.120 0.300 0.440 0.478 0.540 0.660 0.840' />
+          <feFuncB type='table' tableValues='0.060 0.086 0.150 0.370 0.510 0.549 0.600 0.720 0.870' />
+        </feComponentTransfer>
+      </filter>
+
+      {/* The jeans in light mode: the ink of PITTALA, a neutral ink-to-cream ramp */}
+      <filter id='ea-ink-legs' colorInterpolationFilters='sRGB'>
+        <feColorMatrix
+          type='matrix'
+          values='0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0 0 0 1 0'
+        />
+        <feComponentTransfer>
+          <feFuncR type='table' tableValues='0.090 0.110 0.170 0.290 0.440 0.600 0.750 0.870 0.957' />
+          <feFuncG type='table' tableValues='0.078 0.098 0.155 0.272 0.420 0.580 0.735 0.858 0.941' />
+          <feFuncB type='table' tableValues='0.086 0.104 0.160 0.272 0.415 0.565 0.715 0.835 0.910' />
+        </feComponentTransfer>
+      </filter>
+
+      {/* The jeans in dark mode: the rose of ADITYA */}
+      <filter id='ea-ink-legs-dark' colorInterpolationFilters='sRGB'>
+        <feColorMatrix
+          type='matrix'
+          values='0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0 0 0 1 0'
+        />
+        <feComponentTransfer>
+          <feFuncR type='table' tableValues='0.140 0.420 0.600 0.690 0.740 0.800 0.860 0.920 0.960' />
+          <feFuncG type='table' tableValues='0.090 0.260 0.400 0.478 0.530 0.600 0.690 0.790 0.890' />
+          <feFuncB type='table' tableValues='0.110 0.310 0.470 0.549 0.600 0.660 0.740 0.830 0.910' />
         </feComponentTransfer>
       </filter>
 
@@ -1945,7 +1971,16 @@ const HeroSection = () => {
                     width={IMAGES.portrait.width}
                     height={IMAGES.portrait.height}
                     decoding='async'
-                    className='ea-portrait ea-ink-portrait'
+                    className='ea-portrait ea-ink-portrait ea-ink-top'
+                    style={{ x: portraitX }}
+                  />
+                  <m.img
+                    src={IMAGES.portrait.src}
+                    alt=''
+                    width={IMAGES.portrait.width}
+                    height={IMAGES.portrait.height}
+                    decoding='async'
+                    className='ea-portrait ea-ink-legs'
                     style={{ x: portraitX }}
                   />
                 </div>

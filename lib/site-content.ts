@@ -86,7 +86,7 @@ export const PROJECTS: ProjectFile[] = [
     title: 'Vajra',
     subtitle: 'LightGBM research model',
     line: '~350 decision trees',
-    footer: 'Mapped in Obsidian',
+    footer: 'Obsidian map',
     intro: 'A trading model I built on Microsoft’s LightGBM: about 350 decision trees, running locally on one computer. It found a small edge, not enough to compound, and taught me where edges die.',
     sheets: [
       { image: '/timeline/18.webp', alt: 'Obsidian 3D graph of the Vajra model', code: 'Sheet 01', title: 'The map', detail: 'Obsidian graph view' },

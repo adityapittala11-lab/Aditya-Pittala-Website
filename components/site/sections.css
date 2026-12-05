@@ -116,7 +116,7 @@
 
 /* Press */
 .sx-press {
-  padding-top: 0;
+  padding-top: clamp(56px, 7vw, 96px);
 }
 
 .sx-press .sx-title {

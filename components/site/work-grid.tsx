@@ -25,7 +25,12 @@ export default function WorkGrid({ projects }: { projects: ProjectFile[] }) {
   // Focus moves into the open file, stays there (Tab cycles), and returns to the folder's button on close
   useEffect(() => {
     if (active) {
-      const id = window.setTimeout(() => dialogRef.current?.querySelector< HTMLElement >('.ffl-hint')?.focus(), 60)
+      // The file arrives closed and opens a beat later, so the opening animation always plays
+      const id = window.setTimeout(() => {
+        const hint = dialogRef.current?.querySelector< HTMLElement >('.ffl-hint')
+        hint?.focus()
+        hint?.click()
+      }, 90)
       return () => window.clearTimeout(id)
     }
     if (returnTo.current) {
@@ -79,7 +84,7 @@ export default function WorkGrid({ projects }: { projects: ProjectFile[] }) {
               wordmark='AP'
               sheets={project.sheets}
               background='var(--work-bg)'
-              height='340px'
+              height='270px'
               onOpenChange={open => {
                 if (open) {
                   returnTo.current = project.id
@@ -113,7 +118,6 @@ export default function WorkGrid({ projects }: { projects: ProjectFile[] }) {
                 sheets={active.sheets}
                 background='transparent'
                 height='min(78svh, 720px)'
-                defaultOpen
                 onOpenChange={open => {
                   if (!open) close()
                 }}

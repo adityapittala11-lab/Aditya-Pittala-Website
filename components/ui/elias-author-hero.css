@@ -9,7 +9,7 @@
   --color-ea-page: #f4f0e8;
   --color-ea-accent: #641f37;
   --color-ea-ink: #171416;
-  --color-ea-muted: #6e655f;
+  --color-ea-muted: #5e5651;
   --color-ea-paper: #e9e1d7;
   --color-ea-sheet: #fbf8f2;
   --color-ea-splash: #4a1426;
@@ -1646,3 +1646,9 @@ html.ea-cursor-on textarea {
 }
 
 :root[data-theme='dark'] .ea-ap-p { fill: #B07A8C; }
+
+/* Spotlight split at the hoodie's hem (49.5% down the cutout): the top keeps the name's rose, the jeans take
+   PITTALA's ink in light mode and ADITYA's rose in dark mode */
+.ea-ink-top { clip-path: inset(0 0 50.5% 0); }
+.ea-ink-legs { clip-path: inset(49.5% 0 0 0); filter: url(#ea-ink-legs); }
+:root[data-theme='dark'] .ea-ink-legs { filter: url(#ea-ink-legs-dark); }

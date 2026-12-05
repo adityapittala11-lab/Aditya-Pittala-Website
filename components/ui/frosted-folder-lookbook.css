@@ -22,7 +22,7 @@
 .ffl-cover:before{content:'';position:absolute;inset:0;border-radius:inherit;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>");opacity:.11;mix-blend-mode:overlay;pointer-events:none}
 .ffl-sheen{position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(100deg,transparent 22%,rgba(255,236,240,var(--ffl-fl)) 50%,transparent 78%),radial-gradient(60% 46% at var(--ffl-lx) var(--ffl-ly),rgba(255,228,234,.22),rgba(255,228,234,.05) 46%,transparent 70%)}
 .ffl-face{position:absolute;inset:0}
-.ffl-head{position:absolute;left:13.5%;top:30.5%;display:grid;row-gap:.9em;text-transform:uppercase;font-size:var(--ffl-s);letter-spacing:.3em;line-height:1;color:rgba(244,240,232,.9)}
+.ffl-head{position:absolute;left:13.5%;top:30.5%;max-width:62%;display:grid;row-gap:.9em;text-transform:uppercase;font-size:var(--ffl-s);letter-spacing:.3em;line-height:1;color:rgba(244,240,232,.9)}
 .ffl-title{margin:0 0 .25em;font-size:var(--ffl-t);font-weight:400;letter-spacing:.2em;color:#fbf8f2}
 .ffl-head p{margin:0}
 .ffl-foot{position:absolute;left:13.5%;right:8%;bottom:4.2%;display:flex;align-items:center;justify-content:space-between;gap:6%}
@@ -45,7 +45,7 @@
 .ffl-tone-burgundy{background:#4a1426;color:#fbf8f2}
 .ffl-tone-ink{background:#171416;color:#f4f0e8}
 .ffl-tone-paper{background:#e9e1d7;color:#171416}
-.ffl-big{font-family:var(--ffl-display,inherit);font-weight:900;font-size:min(30cqw,34cqh);line-height:.9;letter-spacing:-.03em}
+.ffl-big{font-family:var(--ffl-display,inherit);font-weight:900;font-size:min(24cqw,30cqh);overflow-wrap:anywhere;line-height:.9;letter-spacing:-.03em}
 .ffl-tone-paper .ffl-big{color:#641f37}
 .ffl-small{font-size:max(11px,6.6cqw);line-height:1.3}
 .ffl-lines{list-style:none;margin:0;padding:0;display:grid;gap:5cqh}
