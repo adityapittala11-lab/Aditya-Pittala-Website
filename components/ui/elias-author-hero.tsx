@@ -923,7 +923,10 @@ const HeroNavbar = () => {
             animate={started ? { transform: 'translateY(0%)' } : undefined}
             transition={reveal(reduceMotion, MOTION.delays.nav, 0.9)}
           >
-            {BRAND.name}
+            <svg className='ea-ap-logo' viewBox='60 50 570 205' role='img' aria-label={BRAND.name || 'AP'}>
+              <path className='ea-ap-a' d='M72,246 L243,58 L414,246 L356,246 L243,121 L130,246 Z M231,187 H277 L307,220 H201 Z' />
+              <path className='ea-ap-p' d='M323.7,62 H535 A61.5,61.5 0 0 1 535,185 H425 V234.3 L342.9,144 H528 A20.5,20.5 0 0 0 528,103 H361 Z' />
+            </svg>
           </m.span>
         </a>
 

@@ -1628,3 +1628,17 @@ html.ea-cursor-on textarea {
 :root[data-theme='dark'] .ea-ink-portrait {
   filter: url(#ea-ink-duotone-dark);
 }
+
+/* AP logo: ink A on cream (light), cream A on black (dark); P is always burgundy */
+.ea-ap-logo {
+  display: block;
+  height: 26px;
+  width: 72px;
+}
+
+.ea-ap-a { fill: var(--color-ea-ink); }
+.ea-ap-p { fill: #641F37; }
+
+@media (min-width: 1024px) {
+  .ea-ap-logo { height: 30px; width: 83px; }
+}
