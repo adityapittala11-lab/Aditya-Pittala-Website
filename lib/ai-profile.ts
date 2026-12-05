@@ -18,13 +18,13 @@ export const SUMMARY = `# Aditya Pittala
 
 ### Initiative: he builds the thing instead of waiting for it
 - He noticed that students his age had passionate ideas but no idea where to start, who to build with, or how to find connections and funding. So he built the bridge himself: Ridge Tank, from nothing to 60+ students in two meetings, with teams moving from finding a problem to pitching in the Tank.
-- He wrote his own cold-email bot, reached about 1,600 businesses, and turned the outreach into real money ($1,500 in two months) and 7 local sponsors.
+- He wrote his own cold-email bot, sent 1,831 emails, got 74 replies (a 4% reply rate, solid for cold outreach), and turned them into real money ($1,500 in two months) and 7 local sponsors.
 - He went straight to people most students never reach: the founder of Track3D, Sabin Lomac (co-founder of Shark Tank's Cousins Maine Lobster), the CEO of Suntec Concrete, a Glendale city councilmember as a Demo Day judge, a Greater Phoenix Chamber mentor, and Junior Achievement Arizona.
 
 ### Bold: he puts himself on the line
 - At 13 he was training a machine-learning trading model while most kids his age were still on Scratch, where he had already made 50+ projects.
 - At 14 he competed at FBLA Nationals.
-- At 15 he took a speaking workshop at FBLA Arizona's FLEX conference in front of 50 to 60 people, and won.
+- At 15 he won an impromptu speaking and problem-solving competition at FBLA Arizona's FLEX conference, run by state officer Saketh Velaga: no prep, 4 other competitors, about 50 people watching.
 - He took Microsoft's LightGBM, built his own trading AI on it (Vajra, about 350 trees), then mapped the whole system in 3D to understand how every piece connects.
 
 ### Disciplined: he works when no one is watching

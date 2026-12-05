@@ -189,7 +189,7 @@ export const TIMELINES: Timeline[] = [
     id: 'technology',
     title: 'Coding, AI & Technology',
     intro: 'The code behind my research, my trading system and Ridge Tank.',
-    highlight: '~1,600 businesses reached by my email bot',
+    highlight: '74 replies from 1,831 cold emails (4%)',
     story: [
       'I fell in love with coding through Scratch, building games, animations and stories just to see if I could.',
       'Then I saw what AI could really do: it lets one person build what used to take a whole team. Since then I use it to build everything, from my trading research to the tools that run Ridge Tank.'
@@ -286,12 +286,13 @@ export const TIMELINES: Timeline[] = [
         imageSlot: 10,
         intro: 'I automated Ridge Tank’s sponsor and speaker outreach, so it reaches far more businesses than I could email by hand.',
         metrics: [
-          { value: '~1,600', label: 'businesses contacted' },
+          { value: '1,831', label: 'cold emails sent' },
+          { value: '4.0%', label: 'reply rate (74 replies)' },
           { value: '$1,500', label: 'raised in two months' }
         ],
         details: [
           'Personalized emails to Arizona businesses and founders, run by the system and me together.',
-          'The reply rate was strong enough to turn into 7 sponsors and $1,500 in two months.'
+          '74 replies from 1,831 emails, a 4.0% reply rate. Those replies turned into 7 sponsors and $1,500 in two months.'
         ]
       },
       {
@@ -362,14 +363,14 @@ export const TIMELINES: Timeline[] = [
       {
         id: 'flex',
         short: 'FBLA FLEX',
-        title: 'Won a speaking workshop at FBLA FLEX',
+        title: 'Won an impromptu speaking competition at FBLA FLEX',
         date: 'Age 15',
         image: '/timeline/flex-stage.webp',
-        imageAlt: 'Aditya speaking at the podium during a workshop at the FBLA Arizona FLEX conference',
-        intro: 'At FLEX, FBLA Arizona’s leadership conference, I spoke in a workshop in front of 50–60 people, and won.',
+        imageAlt: 'Aditya speaking at the podium during the impromptu speaking competition at the FBLA Arizona FLEX conference',
+        intro: 'At FLEX, FBLA Arizona’s leadership conference, I won an impromptu speaking and problem-solving competition run by state officer Saketh Velaga. I beat 4 other competitors, speaking on the spot in front of about 50 people.',
         metrics: [
-          { value: '50–60', label: 'people in the room' },
-          { value: 'Won', label: 'the workshop' }
+          { value: '1st', label: 'out of 5 competitors' },
+          { value: '~50', label: 'people watching' }
         ],
         gallery: [
           { src: '/timeline/flex-stage.webp', alt: 'Aditya at the podium at FBLA FLEX' },
