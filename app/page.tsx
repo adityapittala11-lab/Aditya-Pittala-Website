@@ -49,7 +49,7 @@ export default function Home() {
             items: [
               { value: 'Vajra', label: 'My own trading AI, tweaked from Microsoft’s LightGBM', meta: 'Mapped in 3D. Small edge, big lessons', note: '', href: '#vajra' },
               { value: 'Press', label: 'Featured in the Peoria Independent', meta: 'For founding Ridge Tank. Nov 2026', note: '', href: '#press' },
-              { value: 'Nationals', label: 'FBLA Capstone, its highest award level', meta: 'Competed at the national level. Age 14', note: '', href: '#tl-business' },
+              { value: 'Nationals', label: 'FBLA Capstone, its highest award level', meta: 'Placed at States, qualified for Nationals. Age 14', note: '', href: '#tl-business' },
               { value: '4.42', label: 'GPA', meta: 'Weighted. Age 15', note: '', href: '#tl-education' },
               { value: 'Stage', label: 'Carnatic singer and violinist', meta: 'Performed at NBA and NFL events. Tennis, skating', note: '', href: '#beyond' }
             ]

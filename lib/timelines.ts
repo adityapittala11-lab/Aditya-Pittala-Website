@@ -349,9 +349,9 @@ export const TIMELINES: Timeline[] = [
         date: 'Ages 14–15',
         image: '/work/fbla-stage.webp',
         imageAlt: 'Aditya on stage at an FBLA conference receiving recognition',
-        intro: 'At Arizona States I placed in Graphic Design for FBLA and was a finalist in Financial Planning. In DECA I was a finalist for my Innovation Plan, one spot away from ICDC. Then I competed at FBLA Nationals with my Capstone.',
+        intro: 'At Arizona States I placed in Graphic Design for FBLA and was a finalist in Financial Planning. In DECA I was a finalist for my Innovation Plan, one spot away from ICDC. Placing at States qualified me for FBLA Nationals, where I competed with my Capstone.',
         metrics: [
-          { value: 'Nationals', label: 'FBLA Capstone, competitive review' },
+          { value: 'Nationals', label: 'qualified by placing at States' },
           { value: '1 spot', label: 'from DECA ICDC' }
         ],
         details: [

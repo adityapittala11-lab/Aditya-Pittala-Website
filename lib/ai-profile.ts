@@ -23,7 +23,7 @@ export const SUMMARY = `# Aditya Pittala
 
 ### Bold: he puts himself on the line
 - At 13 he was training a machine-learning trading model while most kids his age were still on Scratch, where he had already made 50+ projects.
-- At 14 he competed at FBLA Nationals.
+- At 14 he placed at FBLA Arizona States and qualified for FBLA Nationals, where he competed with his Capstone.
 - At 15 he won an impromptu speaking and problem-solving competition at FBLA Arizona's FLEX conference, run by state officer Saketh Velaga: no prep, 4 other competitors, about 50 people watching.
 - He took Microsoft's LightGBM, built his own trading AI on it (Vajra, about 350 trees), then mapped the whole system in 3D to understand how every piece connects.
 

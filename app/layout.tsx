@@ -20,7 +20,7 @@ const PERSON_LD = {
   founder: { '@type': 'Organization', name: 'Ridge Tank', description: 'Student-led Shark Tank-style startup club at Mountain Ridge High School with 60+ students and 7 local business sponsors.' },
   knowsAbout: ['Quantitative finance', 'Machine learning', 'LightGBM', 'Python', 'Entrepreneurship', 'Carnatic music'],
   memberOf: ['FBLA', 'DECA', 'Tri-M Music Honor Society'],
-  award: ['FBLA National Leadership Conference competitor (Capstone), age 14', 'DECA Innovation Plan state finalist, one spot from ICDC', 'FBLA Arizona States: placed in Graphic Design, finalist in Financial Planning', 'Won an impromptu speaking competition at FBLA Arizona FLEX, December 2026', 'FBLA Member of the Month']
+  award: ['Qualified for the FBLA National Leadership Conference by placing at Arizona States (Capstone), age 14', 'DECA Innovation Plan state finalist, one spot from ICDC', 'FBLA Arizona States: placed in Graphic Design, finalist in Financial Planning', 'Won an impromptu speaking competition at FBLA Arizona FLEX, December 2026', 'FBLA Member of the Month']
 }
 
 export const metadata: Metadata = {
