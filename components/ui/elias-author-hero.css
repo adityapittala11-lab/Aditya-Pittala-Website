@@ -537,18 +537,20 @@
   content: '';
   display: block;
   width: 72cqw;
-  height: 112cqw;
+  height: 78cqw;
   margin: 3cqw auto 0;
   border-radius: 10px 10px 0 0;
   background: var(--color-ea-paper);
 }
 
+/* On phones the portrait stands on the paper below the name, so PITTALA stays fully readable */
 .ea-portrait {
+  --ea-ph: 78cqw;
   position: absolute;
   z-index: 1;
-  top: 6cqw;
-  left: 28cqw;
-  height: calc(100% - 6cqw);
+  top: calc(100% - var(--ea-ph));
+  left: calc(50cqw - var(--ea-ph) * 361 / 2400);
+  height: var(--ea-ph);
   width: auto;
   max-width: none;
 }
@@ -618,11 +620,11 @@
   }
 
   .ea-figure::after {
-    height: 80cqw;
+    height: 58cqw;
   }
 
   .ea-portrait {
-    left: 33cqw;
+    --ea-ph: 58cqw;
   }
 }
 

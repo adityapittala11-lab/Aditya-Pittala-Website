@@ -429,7 +429,7 @@ export function FrostedFolderLookbook({
     "--ffl-paper": paper,
     "--ffl-t": (L ? Math.max(11, Math.min(19, fw * 0.031)) : 12).toFixed(2) + "px",
     "--ffl-s": (L ? Math.max(7, Math.min(10.5, fw * 0.0165)) : 8).toFixed(2) + "px",
-    "--ffl-c": (L ? Math.max(11, Math.min(13.5, pw * 0.058)) : 11).toFixed(2) + "px",
+    "--ffl-c": (L ? Math.max(L.compact ? 12.5 : 11, Math.min(14, pw * 0.062)) : 12).toFixed(2) + "px",
     "--ffl-m": (L ? Math.max(6, Math.round(pw * 0.05)) : 8) + "px",
     "--ffl-lx": "50%",
     "--ffl-ly": "38%",

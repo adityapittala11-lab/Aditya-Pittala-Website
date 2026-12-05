@@ -202,5 +202,5 @@ export const LATEST = {
   date: 'December 2026',
   image: '/timeline/flex-stage.webp',
   imageAlt: 'Aditya speaking at the podium at the FBLA Arizona FLEX conference',
-  href: '#tl-business'
+  href: '#tl-business/flex'
 }

@@ -76,13 +76,18 @@ export default function Timelines({ timelines }: { timelines: Timeline[] }) {
   const headIn = useInView(headRef, { once: true, amount: 0.5 })
   const listIn = useInView(listRef, { once: true, amount: 0.2 })
   const [open, setOpen] = useState< string | null >(null)
+  const [pick, setPick] = useState< { tl: string; m: string; n: number } | null >(null)
 
-  // A link to #tl-<id> (from the hero cards or the nav) opens that timeline
+  // A link to #tl-<id> opens that timeline; #tl-<id>/<milestone> also selects that milestone
   useEffect(() => {
     const sync = () => {
-      const match = timelines.find(item => window.location.hash === `#tl-${item.id}`)
+      const [tl, ms] = window.location.hash.replace(/^#tl-/, '').split('/')
+      const match = window.location.hash.startsWith('#tl-') ? timelines.find(item => item.id === tl) : undefined
 
-      if (match) setOpen(match.id)
+      if (match) {
+        setOpen(match.id)
+        if (ms) setPick(prev => ({ tl: match.id, m: ms, n: (prev?.n ?? 0) + 1 }))
+      }
     }
 
     sync()
@@ -116,6 +121,7 @@ export default function Timelines({ timelines }: { timelines: Timeline[] }) {
               index={index}
               play={listIn}
               open={open === timeline.id}
+              pick={pick && pick.tl === timeline.id ? pick : null}
               onToggle={() => setOpen(current => (current === timeline.id ? null : timeline.id))}
             />
           ))}
@@ -130,12 +136,14 @@ function TimelineRow({
   index,
   play,
   open,
+  pick,
   onToggle
 }: {
   timeline: Timeline
   index: number
   play: boolean
   open: boolean
+  pick?: { m: string; n: number } | null
   onToggle: () => void
 }) {
   const { milestones } = timeline
@@ -145,6 +153,12 @@ function TimelineRow({
   const [selected, setSelected] = useState(0)
   const rowRef = useRef< HTMLLIElement >(null)
   const tabRefs = useRef< (HTMLButtonElement | null)[] >([])
+
+  useEffect(() => {
+    if (!pick) return
+    const index = milestones.findIndex(item => item.id === pick.m)
+    if (index >= 0) setSelected(index)
+  }, [pick, milestones])
 
   // Bring the opened row to the top so the whole timeline sits on screen
   useEffect(() => {

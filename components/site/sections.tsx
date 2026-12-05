@@ -290,15 +290,25 @@ export function Beyond({ groups }: { groups: { group: string; items: string[] }[
 export function FloatingContact() {
   const [show, setShow] = useState(false)
 
+  // Shown only when it can't cover what you're reading: hidden while scrolling down (reading), back when scrolling up (looking for something)
   useEffect(() => {
-    const onScroll = () => {
+    let lastY = window.scrollY
+    const allowed = () => {
       const contact = document.getElementById('contact')
       const nearContact = contact ? contact.getBoundingClientRect().top < window.innerHeight : false
-
-      setShow(window.scrollY > window.innerHeight * 0.8 && !nearContact)
+      const modalOpen = !!document.querySelector('.work-modal')
+      return window.scrollY > window.innerHeight * 0.8 && !nearContact && !modalOpen
+    }
+    const onScroll = () => {
+      const y = window.scrollY
+      const down = y > lastY + 4
+      const up = y < lastY - 4
+      lastY = y
+      if (down) setShow(false)
+      else if (up) setShow(allowed())
     }
 
-    onScroll()
+    setShow(false)
     window.addEventListener('scroll', onScroll, { passive: true })
 
     return () => window.removeEventListener('scroll', onScroll)

@@ -620,13 +620,14 @@ const InkCursor = () => {
   const { dot, ring, disc, readLabel } = MOTION.cursor
 
   useEffect(() => {
-    // The cursor follows the pointer across the whole page, not just the hero
-    const root = document.documentElement
-
-    root.classList.add('ea-cursor-on')
-
+    // The ink cursor lives in the hero only; everywhere else the normal cursor comes back, so it never covers text
     const handleMove = (event: PointerEvent) => {
       if (event.pointerType !== 'mouse') return
+      const inHero = event.target instanceof Element && !!event.target.closest('.ea-hero')
+      if (!inHero) {
+        visible.set(0)
+        return
+      }
 
       const next = modeFor(event.target)
 
@@ -647,7 +648,6 @@ const InkCursor = () => {
     window.addEventListener('blur', handleLeave)
 
     return () => {
-      root.classList.remove('ea-cursor-on')
       window.removeEventListener('pointermove', handleMove)
       document.removeEventListener('pointerleave', handleLeave)
       window.removeEventListener('blur', handleLeave)

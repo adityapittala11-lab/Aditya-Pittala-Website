@@ -5,7 +5,7 @@
  * page, so the open spread never overlaps its neighbours; Escape, the close button or a click outside closes it.
  */
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import FrostedFolderLookbook from '@/components/ui/frosted-folder-lookbook'
 import type { ProjectFile } from '@/lib/site-content'
@@ -17,15 +17,36 @@ export default function WorkGrid({ projects }: { projects: ProjectFile[] }) {
 
   useEffect(() => setMounted(true), [])
 
-  const close = () => {
-    setActive(null)
-    setResetKey(key => key + 1)
-  }
+  const dialogRef = useRef< HTMLDivElement >(null)
+  const returnTo = useRef< string | null >(null)
+
+  const close = () => setActive(null)
+
+  // Focus moves into the open file, stays there (Tab cycles), and returns to the folder's button on close
+  useEffect(() => {
+    if (active) {
+      const id = window.setTimeout(() => dialogRef.current?.querySelector< HTMLElement >('.ffl-hint')?.focus(), 60)
+      return () => window.clearTimeout(id)
+    }
+    if (returnTo.current) {
+      document.querySelector< HTMLElement >(`#${returnTo.current} .ffl-hint`)?.focus({ preventScroll: true })
+      returnTo.current = null
+    }
+  }, [active])
 
   useEffect(() => {
     if (!active) return
     const onKey = (event: KeyboardEvent) => {
       if (event.key === 'Escape') close()
+      if (event.key === 'Tab' && dialogRef.current) {
+        const items = Array.from(dialogRef.current.querySelectorAll< HTMLElement >('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')).filter(el => el.offsetParent !== null || el === document.activeElement)
+        if (!items.length) return
+        const first = items[0]
+        const last = items[items.length - 1]
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus() }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus() }
+        else if (!dialogRef.current.contains(document.activeElement)) { event.preventDefault(); first.focus() }
+      }
     }
     const prev = document.body.style.overflow
     document.body.style.overflow = 'hidden'
@@ -61,6 +82,7 @@ export default function WorkGrid({ projects }: { projects: ProjectFile[] }) {
               height='340px'
               onOpenChange={open => {
                 if (open) {
+                  returnTo.current = project.id
                   setActive(project)
                   setResetKey(key => key + 1)
                 }
@@ -73,11 +95,15 @@ export default function WorkGrid({ projects }: { projects: ProjectFile[] }) {
       {mounted &&
         active &&
         createPortal(
-          <div className='work-modal' role='dialog' aria-modal='true' aria-label={`${active.title} project file`} onClick={close}>
-            <div className='work-modal-inner' onClick={event => event.stopPropagation()}>
-              <button type='button' className='work-modal-close' onClick={close} aria-label='Close project file'>
-                ✕
-              </button>
+          <div
+            className='work-modal'
+            role='dialog'
+            aria-modal='true'
+            aria-label={`${active.title} project file`}
+            onClick={close}
+            style={{ backdropFilter: 'blur(18px) saturate(0.8)', WebkitBackdropFilter: 'blur(18px) saturate(0.8)' }}
+          >
+            <div ref={dialogRef} className='work-modal-inner' onClick={event => event.stopPropagation()}>
               <FrostedFolderLookbook
                 title={active.title}
                 subtitle={active.subtitle}

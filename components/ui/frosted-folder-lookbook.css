@@ -14,9 +14,9 @@
 .ffl-photo{position:relative;flex:1 1 0;min-height:0;overflow:hidden;background:#4a1426}
 .ffl-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .ffl-cap{flex:none;display:grid;grid-template-columns:1fr auto;column-gap:8px;row-gap:3px;align-items:baseline;padding-top:var(--ffl-m);color:#171416;font-size:var(--ffl-c);line-height:1.25}
-.ffl-name{font-weight:600;letter-spacing:-.005em;white-space:nowrap}
+.ffl-name{font-weight:600;letter-spacing:-.005em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .ffl-code{font-size:.78em;letter-spacing:.16em;text-transform:uppercase;color:#6e655f;white-space:nowrap}
-.ffl-det{grid-column:1 / -1;font-size:.86em;color:#6e655f;white-space:nowrap}
+.ffl-det{grid-column:1 / -1;font-size:.86em;color:#6e655f;white-space:normal;line-height:1.25}
 .ffl-open .ffl-sheet:hover .ffl-in{transform:translateY(-8px);box-shadow:0 0 0 1px rgba(45,12,24,.14),0 26px 44px -14px rgba(0,0,0,.7)}
 .ffl-cover{position:absolute;z-index:3;top:0;bottom:0;right:0;border-radius:2px 11px 11px 2px;background:linear-gradient(90deg,color-mix(in srgb,var(--ffl-tint) 30%,transparent),transparent 9%,transparent 93%,color-mix(in srgb,var(--ffl-tint) 26%,transparent)),linear-gradient(180deg,color-mix(in srgb,var(--ffl-tint) 50%,rgba(45,12,24,.5)),rgba(74,20,38,.93) 18%,rgba(42,11,22,.97) 56%,rgba(64,18,34,.93) 80%,color-mix(in srgb,var(--ffl-tint) 60%,rgba(56,15,29,.7)));-webkit-backdrop-filter:blur(7px) saturate(1.15);backdrop-filter:blur(7px) saturate(1.15);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ffl-tint) 62%,transparent),inset 0 0 46px color-mix(in srgb,var(--ffl-tint) 20%,transparent)}
 .ffl-cover:before{content:'';position:absolute;inset:0;border-radius:inherit;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>");opacity:.11;mix-blend-mode:overlay;pointer-events:none}
@@ -53,3 +53,6 @@
 .ffl-lines span{display:block;font-size:max(10.5px,5.8cqw);line-height:1.25;opacity:.85}
 .ffl-link{grid-column:1 / -1;justify-self:start;color:#641f37;font-weight:600;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 .ffl-link:focus-visible{outline:2px solid #641f37;outline-offset:2px}
+
+/* Phones: the sheet code is decoration, so it gives its room to the title and detail */
+@media (max-width:640px){.ffl-code{display:none}.ffl-cap{grid-template-columns:1fr}.ffl-small{font-size:max(12.5px,6.8cqw)}.ffl-lines span{font-size:max(12px,6cqw)}}
