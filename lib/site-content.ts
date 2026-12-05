@@ -118,11 +118,11 @@ export const PROJECTS: ProjectFile[] = [
     subtitle: 'AI-driven trading strategy',
     line: 'Early stage · paper first',
     footer: 'In development',
-    intro: 'An AI pipeline that turns trade ideas into structured orders and enforces hard risk limits. Early stage, with no results claimed yet.',
+    intro: 'An AI pipeline that turns trade ideas into structured orders and enforces hard risk limits. On paper so far: +$1,196 across 71 tracked trades, priced at real fills.',
     sheets: [
       { code: 'Sheet 01', title: 'Model ladder', detail: 'Fast model first, stronger one when needed', panel: { big: 'AI', small: 'fast model, strong model, and a backup', tone: 'burgundy' } },
       { code: 'Sheet 02', title: 'Risk engine', detail: 'Rules, not gut feeling', panel: { big: 'Stop', small: 'a stop-loss floor on every position, scaled exits', tone: 'ink' } },
-      { code: 'Sheet 03', title: 'Testing', detail: 'Before anything real', panel: { big: 'Paper', small: 'tested on paper first, no results claimed', tone: 'paper' } }
+      { image: '/timeline/vixvin-paper.webp', alt: 'VixVin paper-trading results chart, blue line up $1,196 over 71 trades', code: 'Sheet 03', title: 'Paper results', detail: '+$1,196, 71 trades, real fills' }
     ]
   },
   {

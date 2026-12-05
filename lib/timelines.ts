@@ -77,14 +77,11 @@ export const TIMELINES: Timeline[] = [
         image: '/timeline/1.webp',
         imageAlt: 'Aditya as a kid at his desk, giving a thumbs-up in front of two monitors full of stock charts',
         intro: 'I started reading about markets on my own and kept a handwritten stock journal: price levels, chart patterns and why stocks moved.',
-        metrics: [
-          { value: '~30', label: 'stock research entries' },
-          { value: '$1,000', label: 'paper-trading account', note: 'simulated' }
-        ],
+        metrics: [{ value: '~30', label: 'stock research entries' }],
         details: [
           'Started at nine, writing down what I noticed about how stocks moved.',
           'By ten my journal had dated entries (September 2021) on Tesla, DocuSign, Moderna, Uber, Palantir and more, with support and resistance levels, breakouts and MACD crosses, all drawn by hand.',
-          'I joined the Stock Market Challenge and ran a $1,000 paper-trading account. That’s where I stopped asking “what goes up?” and started asking “why did it move?”'
+          'At 9 I first had the idea of trading on paper. In 8th grade I actually did it: I joined the Stock Market Challenge and ran a $1,000 paper-trading account. That’s where I stopped asking “what goes up?” and started asking “why did it move?”'
         ],
         gallery: [
           { src: '/timeline/logs/3.webp', alt: 'Journal page dated 9/6/21: 3 stocks to buy, DocuSign and Tesla with breakout levels and a drawn chart' },
@@ -162,8 +159,12 @@ export const TIMELINES: Timeline[] = [
         date: 'Ages 14–15',
         status: 'in-progress',
         imageSlot: 5,
-        image: '/timeline/5.webp',
-        imageAlt: 'VixVin dashboard in paper mode: equity panel, AI decision view, Vajra integration with a confidence threshold, and a live SPY chart',
+        image: '/timeline/vixvin-paper.webp',
+        imageAlt: 'VixVin paper-trading chart: the blue line is VixVin at +$1,196 over 71 tracked trades, against a simulated benchmark in purple and an old sizing test in orange',
+        metrics: [
+          { value: '+$1,196', label: 'on paper so far', note: 'real fill prices' },
+          { value: '71', label: 'trades tracked' }
+        ],
         intro: 'The culmination of everything I’ve learned: Alpha’s baseline lesson, the published-strategy study and Vajra’s testing, combined into one AI-driven strategy for same-day options on SPY, QQQ and IWM.',
         details: [
           'It started with an audit. I checked 383 real trade alerts from a paid signal group against real option prices. Following them exactly lost money, and the problem was the exits. That finding shaped how VixVin manages every trade.',
@@ -172,7 +173,11 @@ export const TIMELINES: Timeline[] = [
           'Hard risk limits on every position. It never relies on gut feeling.',
           'What I learned building it: pricing contracts, filtering out wide bid-ask spreads, capping risk and choosing when in the day to trade.',
           'Monte Carlo simulations replay thousands of possible outcomes to see how bad the worst cases get.',
+          'Paper results so far (pictured): VixVin (blue) is up $1,196 across 71 tracked trades, priced at real fills. Purple is a simulated benchmark of what the same setup could make at larger size. Orange is an old sizing test I dropped.',
           'The specific rules stay private until it proves itself.'
+        ],
+        gallery: [
+          { src: '/timeline/5.webp', alt: 'VixVin dashboard in paper mode with the Vajra confidence filter' }
         ],
         notes: ['In development and tested on paper first. Full details once it proves itself with real profit.']
       }
@@ -522,7 +527,7 @@ export const TIMELINES: Timeline[] = [
         imageAlt: 'The main stage at the FBLA National Leadership Conference',
         intro: 'I took college-level Economics, covering micro and macro in a single year.',
         metrics: [{ value: '~97%', label: 'in college-level Economics' }],
-        details: ['Also: Stock Market Challenge, DECA States and FBLA Nationals.']
+        details: ['Also: DECA States, and competing at FBLA Nationals.']
       },
       {
         id: 'sophomore',

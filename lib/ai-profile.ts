@@ -23,7 +23,7 @@ export const SUMMARY = `# Aditya Pittala
 - He built a full platform for Ridge Tank: member sign-in, a 20-level Academy where students pitch to AI sharks, a bounties board and meeting check-in.
 
 ### Competing and speaking
-- At 14 he placed at FBLA Arizona States and qualified for FBLA Nationals, where he competed with his Capstone.
+- At 14 he placed at FBLA Arizona States and qualified for FBLA Nationals; at 15 he competed there with his Capstone.
 - At 15 he won an impromptu speaking and problem-solving competition at FBLA Arizona's FLEX conference, against 4 other competitors with about 50 people watching.
 
 ### Research habits
@@ -34,6 +34,7 @@ export const SUMMARY = `# Aditya Pittala
 ### Reporting results as they are
 - His first model, Project Alpha, did not beat its baseline: 54.1% accuracy against 54.4% for simply guessing "no" every time, over 133 unseen months. The lesson: a high number means nothing until it beats the simplest possible guess.
 - Vajra, a trading model he built on Microsoft's LightGBM (about 350 trees), won 66.5% of 2,927 simulated trades on 16 years of data it had never seen. He then found the options in that test were simulated and priced too cheaply, stress-tested costs, and found the edge was too small after realistic costs.
+- VixVin, his main project, is up $1,196 on paper across 71 tracked trades, priced at real fills.
 - Before building VixVin, he audited 383 real alerts from a paid trading signal group against real option prices. Following them as given lost money; the exits were the problem.
 
 ### Learning

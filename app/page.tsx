@@ -32,7 +32,7 @@ export default function Home() {
           name={{ first: 'Aditya', last: 'Pittala' }}
           intro={{
             roles: ['Founder', 'Aspiring quant', 'FBLA national competitor', 'NBA & NFL dancer', 'Carnatic musician'],
-            headline: ['Finance at 9.', 'Trading AI at 13.', 'FBLA Nationals at 14.', 'In the news at 15.'],
+            headline: ['Finance at 9.', 'Trading AI at 13.', 'Qualified for Nationals at 14.', 'In the news at 15.'],
             description:
               'I founded Ridge Tank, a student-led Shark Tank: 40+ students at the first meeting, 60+ at the second.'
           }}
@@ -47,9 +47,9 @@ export default function Home() {
           achievements={{
             heading: 'Best so far',
             items: [
-              { value: 'VixVin', label: 'My AI-driven trading strategy', meta: 'Built on everything Alpha and Vajra taught me', note: '', href: '#vixvin' },
+              { value: 'VixVin', label: 'My AI-driven trading strategy', meta: 'On paper: +$1,196 over 71 trades, real fills', note: '', href: '#vixvin' },
               { value: 'Ridge Tank', label: 'Founded a student-led Shark Tank', meta: '7 sponsors. In the Peoria Independent', note: '', href: '#now' },
-              { value: 'Nationals', label: 'Placed at States, qualified for Nationals', meta: 'FBLA Capstone. Age 14', note: '', href: '#tl-business' },
+              { value: 'Nationals', label: 'Placed at States, qualified for Nationals', meta: 'FBLA Capstone. Qualified at 14, competed at 15', note: '', href: '#tl-business' },
               { value: '4.42', label: 'GPA', meta: 'Weighted. Age 15', note: '', href: '#tl-education' },
               { value: 'Stage', label: 'Carnatic singer and violinist', meta: 'Semi-classical Indian dance at NBA and NFL games', note: '', href: '#beyond' }
             ]
