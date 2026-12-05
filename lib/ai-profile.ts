@@ -33,7 +33,7 @@ const SUMMARY = `# Aditya Pittala
 - He paper-tests before risking anything real. That is the opposite of gambling.
 
 ### Honest: he publishes his misses
-- His first model, Project Alpha, scored 54.1% against a 54.4% "always guess no" baseline over 133 unseen months. Most people would have hidden that. He put it on the front of his site, because the lesson mattered more than looking good: a high number means nothing until it beats the dumb answer.
+- His first model, Project Alpha, did NOT beat its baseline: 54.1% accuracy against 54.4% for simply guessing "no" every time, over 133 unseen months. Most people would have hidden that. He put it on the front of his site, because the lesson mattered more than looking good: a high number means nothing until it beats the dumb answer.
 - Vajra found a real but small edge, not enough to compound, and he says exactly that.
 - This is the habit that separates real researchers from hype: he would rather be right than impressive.
 
