@@ -191,14 +191,18 @@ export function Press({
 }
 
 /** The address is only put together in the browser, so scrapers reading the HTML never see it */
+// Addresses arrive encoded (reversed, then base64) and are decoded only in the browser, so the page HTML
+// never contains a readable address for scrapers
+const decodeEmail = (enc: string) => atob(enc).split('').reverse().join('')
+
 function Email({ parts }: { parts: string }) {
   const [address, setAddress] = useState< string | null >(null)
 
   useEffect(() => {
-    setAddress(parts.split('|').reverse().join('@'))
+    setAddress(decodeEmail(parts))
   }, [parts])
 
-  if (!address) return <span>{parts.split('|').reverse().join(' [at] ')}</span>
+  if (!address) return <span aria-hidden>…</span>
 
   return <a href={`mailto:${address}`}>{address}</a>
 }
@@ -207,7 +211,7 @@ function Email({ parts }: { parts: string }) {
 // email parts the page uses, so the plain address never sits in the HTML or in a file for scrapers.
 function SaveContact({ parts }: { parts: string }) {
   const save = () => {
-    const email = parts.split('|').reverse().join('@')
+    const email = decodeEmail(parts)
     const site = 'https://aditya-pittala-website.vercel.app'
     const card = [
       'BEGIN:VCARD',

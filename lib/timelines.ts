@@ -382,10 +382,11 @@ export const TIMELINES: Timeline[] = [
         date: 'Age 15',
         image: '/timeline/flex-stage.webp',
         imageAlt: 'Aditya speaking at the podium during the impromptu speaking competition at the FBLA Arizona FLEX conference',
-        intro: 'At FLEX, FBLA Arizona’s leadership conference, I won an impromptu speaking and problem-solving competition run by two FBLA state officers, including Saketh Velaga. I beat 4 other competitors, speaking on the spot in front of about 50 people.',
-        metrics: [
-          { value: '1st', label: 'out of 5 competitors' },
-          { value: '~50', label: 'people watching' }
+        intro: 'At FLEX, FBLA Arizona’s leadership conference, I won an impromptu speaking and problem-solving competition.',
+        details: [
+          'Run by two FBLA state officers, including Saketh Velaga.',
+          'No prep: the topic was revealed on the spot.',
+          'Beat 4 other competitors, in front of about 50 people.'
         ],
         gallery: [
           { src: '/timeline/flex-stage.webp', alt: 'Aditya at the podium at FBLA FLEX' },
@@ -513,9 +514,9 @@ export const TIMELINES: Timeline[] = [
         intro: 'Awards in science and biology, and top 5% of my class three times at BASIS Peoria before I moved to Mountain Ridge.',
         metrics: [{ value: 'Top 5%', label: 'of my class three times, BASIS Peoria' }],
         details: [
-          'Fifth grade: three recognitions in different areas, plus a science award.',
+          'Fifth grade: named “King Bee,” with three awards for best in the grade, plus a science award.',
           'Middle school: a biology award and academic recognition.',
-          'Middle school at BASIS Peoria, an academically demanding school, where I ranked in the top 5% of my class three times and the top 15% several more.'
+          'Middle school at BASIS Peoria, an academically demanding school, where I ranked in the top 5% of my class three times and the top 15% three times.'
         ]
       },
       {

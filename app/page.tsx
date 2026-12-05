@@ -3,7 +3,6 @@ import FrostedFolderLookbook from '@/components/ui/frosted-folder-lookbook'
 import ThemeToggle from '@/components/theme-toggle'
 import Timelines from '@/components/site/timelines'
 import WorkGrid from '@/components/site/work-grid'
-import LongVersion from '@/components/site/long-version'
 import { TIMELINES } from '@/lib/timelines'
 import { Beyond, CurrentFocus, Latest, Contact, FloatingContact, Press } from '@/components/site/sections'
 import { ACTIVITIES, LATEST, QUOTES, ARTICLE_URL, BOOKS, EMAIL, FOCUS_STATS, PRESS, PROJECTS, RIDGE_TANK_EMAIL, RIDGE_TANK_FILE, RIDGE_TANK_URL } from '@/lib/site-content'
@@ -32,7 +31,7 @@ export default function Home() {
           name={{ first: 'Aditya', last: 'Pittala' }}
           intro={{
             roles: ['Founder', 'Aspiring quant', 'FBLA national competitor', 'NBA & NFL dancer', 'Carnatic musician'],
-            headline: ['Finance at 9.', 'Trading AI at 13.', 'Qualified for Nationals at 14.', 'In the news at 15.'],
+            headline: ['Finance at 9.', 'Finance AI at 13.', 'Qualified for Nationals at 14.', 'In the news at 15.'],
             description:
               'I founded Ridge Tank, a student-led Shark Tank: 40+ students at the first meeting, 60+ at the second.'
           }}
@@ -63,10 +62,8 @@ export default function Home() {
         />
 
         <Latest item={LATEST} />
-        <Timelines timelines={TIMELINES} />
-
-
         <CurrentFocus file={RIDGE_TANK_FILE} stats={FOCUS_STATS} link={{ label: 'Visit Ridge Tank', href: RIDGE_TANK_URL }} quotes={QUOTES} />
+        <Timelines timelines={TIMELINES} />
 
         <section id='work' className='work' aria-labelledby='work-title'>
           <div className='work-head'>
@@ -79,11 +76,10 @@ export default function Home() {
 
         <Press press={PRESS} />
         <Beyond groups={ACTIVITIES} />
-        <LongVersion />
         <Contact
           emails={[
-            { label: 'Me', address: EMAIL.split('@').reverse().join('|') },
-            { label: 'Ridge Tank', address: RIDGE_TANK_EMAIL.split('@').reverse().join('|') }
+            { label: 'Me', address: btoa(EMAIL.split('').reverse().join('')) },
+            { label: 'Ridge Tank', address: btoa(RIDGE_TANK_EMAIL.split('').reverse().join('')) }
           ]}
           links={[
             { label: 'Ridge Tank website', href: RIDGE_TANK_URL }

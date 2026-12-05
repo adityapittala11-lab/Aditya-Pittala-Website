@@ -165,7 +165,7 @@ export const FOCUS_STATS = [
   { value: '60+', label: 'students in Ridge Tank' },
   { value: '$1,500', label: 'raised' },
   { value: '7', label: 'local business sponsors' },
-  { value: '2', label: 'founders have spoken to members' }
+  { value: '~111', label: 'hours in its first two months' }
 ]
 
 export const PRESS = {

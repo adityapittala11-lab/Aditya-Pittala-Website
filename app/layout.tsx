@@ -8,6 +8,8 @@ import './globals.css'
 // Switch to https://adityapittala.com once the domain is bought
 const SITE_URL = 'https://aditya-pittala-website.vercel.app'
 
+import { SUMMARY } from '@/lib/ai-profile'
+
 const PERSON_LD = {
   '@context': 'https://schema.org',
   '@type': 'Person',
@@ -15,7 +17,7 @@ const PERSON_LD = {
   url: SITE_URL,
   image: SITE_URL + '/aditya-portrait.webp',
   jobTitle: 'Student founder and aspiring quant',
-  description: 'Sophomore at Mountain Ridge High School in Glendale, Arizona. Founder of Ridge Tank, a student-led Shark Tank-style startup club. Builds and tests trading models, including Vajra, a trading model he built on Microsoft LightGBM.',
+  description: SUMMARY.replace(/^# .*\n/, '').replace(/[#>*`]/g, '').replace(/\n+/g, ' ').trim(),
   affiliation: { '@type': 'HighSchool', name: 'Mountain Ridge High School', address: 'Glendale, Arizona' },
   founder: { '@type': 'Organization', name: 'Ridge Tank', description: 'Student-led Shark Tank-style startup club at Mountain Ridge High School with 60+ students and 7 local business sponsors.' },
   knowsAbout: ['Quantitative finance', 'Machine learning', 'LightGBM', 'Python', 'Entrepreneurship', 'Carnatic music'],
@@ -59,6 +61,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
       <body>
+        <link rel='alternate' type='text/plain' href='/llms-full.txt' title='Full profile for AI tools' />
         <script type='application/ld+json' dangerouslySetInnerHTML={{ __html: JSON.stringify(PERSON_LD) }} />
         <noscript>
           <style>{`.ea-splash{display:none!important}.ea-hero [style]{transform:none!important;clip-path:none!important;opacity:1!important}[style*='opacity:0']{opacity:1!important;transform:none!important;clip-path:none!important}[style*='translateY(105%)'],[style*='translateY(-105%)']{transform:none!important}`}</style>
