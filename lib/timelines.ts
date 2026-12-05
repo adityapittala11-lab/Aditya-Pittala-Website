@@ -192,14 +192,13 @@ export const TIMELINES: Timeline[] = [
         imageAlt: 'VixVin dashboard in paper mode: equity panel, AI decision view, Vajra integration with a confidence threshold, and a live SPY chart',
         intro: 'A strategy for same-day options on SPY, QQQ and IWM that uses tuned hyperparameters and AI to decide on trades, with hard risk limits on every position.',
         details: [
-          'An advanced strike engine pulls live data from multiple APIs to find the ideal contract and price.',
-          'Vajra plugs straight in: it can block trades below a confidence threshold and run its own paper positions (dashboard pictured, in paper mode). It works, but not yet well enough for real money.',
-          'Every position has a stop-loss floor and an optional profit target. It never relies on gut feeling.',
-          'Positions are scaled out in stages, so one bad move can’t wipe out a trade.',
-          'Execution research: pricing contracts, filtering out wide bid-ask spreads, capping risk and choosing when in the day to trade.',
-          'Monte Carlo simulations replay thousands of possible outcomes to see how bad the worst cases get.'
+          'It started with an audit. I checked 383 real trade alerts from a paid signal group against real option prices. Following them exactly lost money, and the problem was the exits. That finding shaped how VixVin manages every trade.',
+          'An advanced strike engine pulls live data from multiple APIs to pick the contract and price.',
+          'Vajra plugs in as a confidence filter (dashboard pictured, in paper mode).',
+          'Hard risk limits on every position. It never relies on gut feeling.',
+          'About 10,000 setups tested along the way. The rest stays private until it proves itself.'
         ],
-        notes: ['Early stage: no trading results yet. Tested on paper first.']
+        notes: ['In development and tested on paper first. Full details once it proves itself with real profit.']
       }
     ]
   },
@@ -263,6 +262,9 @@ export const TIMELINES: Timeline[] = [
           'Named after the vajra, the god Indra’s thunderbolt: it was designed to compute fast, decide fast and stay precise.',
           'A separate model from Project Alpha, built after it with everything Alpha taught me.',
           'I study its mistakes, find out why it was wrong and feed that back in.',
+          'Tested on 16 years of data it had never seen (2003–2018), plus a separate stretch that no tuning ever touched.',
+          'On paper it won 66.5% of 2,927 trades. Then I checked my own assumptions: the backtest priced every option at one fixed, cheap volatility, and real same-day options cost more. That number was flattering me, so I don’t trust it.',
+          'I wrote stress tests for option pricing and trading costs. Under realistic conditions the edge shrank to small.',
           'It took a lot of work. The edge was real but too small to beat costs and changing market conditions, so I took what it taught me into VixVin and my other research.'
         ]
       },

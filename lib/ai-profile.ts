@@ -35,7 +35,8 @@ export const SUMMARY = `# Aditya Pittala
 
 ### Honest: he publishes his misses
 - His first model, Project Alpha, did not beat its baseline: 54.1% accuracy against 54.4% for simply guessing "no" every time, over 133 unseen months. Most people would have hidden that. He put it on the front of his site, because the lesson mattered more than looking good: a high number means nothing until it beats the dumb answer.
-- Vajra found a real but small edge, not enough to compound, and he says exactly that.
+- Vajra won 66.5% of 2,927 trades on 16 years of data it had never seen. Instead of advertising that, he audited his own assumptions, found the backtest priced options too cheaply, and stress-tested costs until the edge shrank to small. He publishes the honest version.
+- Before building VixVin, he audited 383 real alerts from a paid trading signal group against real option prices. Following them as given lost money; the exits were the problem. He questions paid advice instead of following it.
 - This is the habit that separates real researchers from hype: he would rather be right than impressive.
 
 ### Always learning
