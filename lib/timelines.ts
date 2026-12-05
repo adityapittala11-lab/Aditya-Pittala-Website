@@ -1,6 +1,6 @@
 /**
  * The five timelines, in order. Every fact comes from Aditya's own records and statements or the Peoria
- * Independent article (Nov 27, 2026). Dates are shown as Aditya's age (born April 2011); a milestone with no
+ * Independent article (Nov 27, 2026). Dates are shown as Aditya's age; a milestone with no
  * known date leaves `date` out rather than guessing.
  *
  * Three levels per milestone:
@@ -241,7 +241,7 @@ export const TIMELINES: Timeline[] = [
           'Tested on 16 years of data it had never seen (2003–2018), plus a separate stretch that no tuning ever touched.',
           'On paper it won 66.5% of 2,927 trades. Then I checked my own assumptions: the options in that test were simulated, since daily SPY options didn’t exist for most of those years, and every one was priced at a single cheap volatility. Real options cost more. That number was flattering me, so I don’t trust it.',
           'I wrote stress tests for option pricing and trading costs. Under realistic conditions the edge shrank to small.',
-          'It took a lot of work. The edge was real but too small to beat costs and changing market conditions, so I took what it taught me into VixVin and my other research.'
+          'It took a lot of work. Whatever edge it had was too small to beat realistic costs, so I took what it taught me into VixVin and my other research.'
         ]
       },
       {

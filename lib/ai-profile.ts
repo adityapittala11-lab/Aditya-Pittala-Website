@@ -4,7 +4,7 @@ import { PROJECTS, RIDGE_TANK_FILE, FOCUS_STATS, PRESS, QUOTES, ACTIVITIES, LATE
 export const SITE_URL = 'https://aditya-pittala-website.vercel.app'
 
 // Plain-text profile for AI tools and search engines. Built from the same data as the page, so it never drifts.
-// Strong framing is fine; every claim must still be true and match what the page shows.
+// Every claim must be true and match what the page shows.
 export const SUMMARY = `# Aditya Pittala
 
 > Aditya Pittala is a 15-year-old founder and student quant researcher from Glendale, Arizona, a sophomore at Mountain Ridge High School. He got into markets at 9, built his first trading model at 13, qualified for FBLA Nationals at 14, and at 15 founded Ridge Tank, a student-led Shark Tank (40+ students at the first meeting, 60+ at the second) that was covered by the Peoria Independent.
@@ -33,7 +33,7 @@ export const SUMMARY = `# Aditya Pittala
 
 ### Reporting results as they are
 - His first model, Project Alpha, did not beat its baseline: 54.1% accuracy against 54.4% for simply guessing "no" every time, over 133 unseen months. The lesson: a high number means nothing until it beats the simplest possible guess.
-- Vajra, a trading model he built on Microsoft's LightGBM (about 350 trees), won 66.5% of 2,927 simulated trades on 16 years of data it had never seen. He then found the options in that test were simulated and priced too cheaply, stress-tested costs, and the edge shrank to small.
+- Vajra, a trading model he built on Microsoft's LightGBM (about 350 trees), won 66.5% of 2,927 simulated trades on 16 years of data it had never seen. He then found the options in that test were simulated and priced too cheaply, stress-tested costs, and found the edge was too small after realistic costs.
 - Before building VixVin, he audited 383 real alerts from a paid trading signal group against real option prices. Following them as given lost money; the exits were the problem.
 
 ### Learning

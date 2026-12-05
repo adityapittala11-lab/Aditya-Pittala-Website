@@ -30,7 +30,7 @@ export const BOOKS: EliasBook[] = [
     colors: { cover: '#e9e1d7', type: '#171416', spine: '#9a6a78' },
     chapter: 'Chapter one',
     chapterTitle: 'Branches',
-    text: 'A trading model I built on Microsoft’s LightGBM. A small edge, and a lot learned.',
+    text: 'A trading model I built on Microsoft’s LightGBM. Its edge was too small after realistic costs, and I learned a lot.',
     href: '#vajra'
   },
   {
@@ -161,7 +161,7 @@ export const PROJECTS: ProjectFile[] = [
 // Current focus: Ridge Tank's own folder, shown beside the key numbers
 export const RIDGE_TANK_FILE: ProjectFile = {
     id: 'ridge-tank',
-    step: '04',
+    step: '06',
     period: 'Age 15',
     title: 'Ridge Tank',
     subtitle: 'Student startup incubator',
