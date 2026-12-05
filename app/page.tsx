@@ -34,7 +34,7 @@ export default function Home() {
             roles: ['Founder', 'Aspiring quant', 'FBLA national competitor', 'NBA & NFL performer', 'Carnatic musician'],
             headline: ['Finance at 9.', 'Trading AI at 13.', 'FBLA Nationals at 14.', 'In the news at 15.'],
             description:
-              'I founded Ridge Tank, a student-led Shark Tank that grew to 60+ students in two meetings.'
+              'I founded Ridge Tank, a student-led Shark Tank: 40+ students at the first meeting, 60+ at the second.'
           }}
           portrait={{
             src: '/aditya-portrait.webp',
@@ -47,7 +47,7 @@ export default function Home() {
           achievements={{
             heading: 'Best so far',
             items: [
-              { value: 'Vajra', label: 'My own trading AI, tweaked from Microsoft’s LightGBM', meta: 'Mapped in 3D. Small edge, big lessons', note: '', href: '#vajra' },
+              { value: 'VixVin', label: 'My AI-driven trading strategy', meta: 'Built on everything Alpha and Vajra taught me', note: '', href: '#vixvin' },
               { value: 'Press', label: 'Featured in the Peoria Independent', meta: 'For founding Ridge Tank. Nov 2026', note: '', href: '#press' },
               { value: 'Nationals', label: 'FBLA Capstone, its highest award level', meta: 'Placed at States, qualified for Nationals. Age 14', note: '', href: '#tl-business' },
               { value: '4.42', label: 'GPA', meta: 'Weighted. Age 15', note: '', href: '#tl-education' },

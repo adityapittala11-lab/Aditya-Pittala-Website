@@ -141,27 +141,6 @@ export const TIMELINES: Timeline[] = [
         ]
       },
       {
-        id: 'strategy-search',
-        short: 'Strategy search',
-        title: 'Searching 10,000 setups for VixVin',
-        date: 'Ages 14–15',
-        imageSlot: 3,
-        intro: 'For my VixVin strategy, I tested about 10,000 setups across several optimization projects. A handful survived out-of-sample data, and only 2 met the extra conditions I set to cut the risk of overfitting.',
-        metrics: [
-          { value: '~10,000', label: 'strategy setups tested' },
-          { value: 'A handful', label: 'survived out-of-sample data' },
-          { value: '2', label: 'passed my anti-overfitting rules' }
-        ],
-        details: [
-          'Not one giant search: several separate projects, each with its own held-out data.',
-          'Setups that looked good had to hold up on data they were never tuned on, then in paper trading. That is how I guard against overfitting.',
-          'Combinations of indicators, entry rules and exit rules.',
-          'Genetic algorithms to tune settings: the best setups “breed” and the weak ones drop out each round.',
-          'Compared each strategy across different market periods so one lucky stretch couldn’t fool me.',
-          'Studied risk, execution and how positions fit together in a portfolio, across 13 tickers.'
-        ]
-      },
-      {
         id: 'etf-data',
         short: 'Five-minute data',
         title: 'Five-minute data on SPY, QQQ and IWM',
@@ -190,7 +169,7 @@ export const TIMELINES: Timeline[] = [
         imageSlot: 5,
         image: '/timeline/5.webp',
         imageAlt: 'VixVin dashboard in paper mode: equity panel, AI decision view, Vajra integration with a confidence threshold, and a live SPY chart',
-        intro: 'The culmination of everything I’ve learned: Alpha’s honesty, the published-strategy study, Vajra’s testing and 10,000 setups, combined into one AI-driven strategy for same-day options on SPY, QQQ and IWM.',
+        intro: 'The culmination of everything I’ve learned: Alpha’s baseline lesson, the published-strategy study and Vajra’s testing, combined into one AI-driven strategy for same-day options on SPY, QQQ and IWM.',
         details: [
           'It started with an audit. I checked 383 real trade alerts from a paid signal group against real option prices. Following them exactly lost money, and the problem was the exits. That finding shaped how VixVin manages every trade.',
           'An advanced strike engine pulls live data from multiple APIs to pick the contract and price.',
@@ -198,7 +177,7 @@ export const TIMELINES: Timeline[] = [
           'Hard risk limits on every position. It never relies on gut feeling.',
           'What I learned building it: pricing contracts, filtering out wide bid-ask spreads, capping risk and choosing when in the day to trade.',
           'Monte Carlo simulations replay thousands of possible outcomes to see how bad the worst cases get.',
-          'About 10,000 setups tested along the way. The specific rules stay private until it proves itself.'
+          'The specific rules stay private until it proves itself.'
         ],
         notes: ['In development and tested on paper first. Full details once it proves itself with real profit.']
       }

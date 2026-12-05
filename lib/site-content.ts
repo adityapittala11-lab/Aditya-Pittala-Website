@@ -138,7 +138,7 @@ export const RIDGE_TANK_FILE: ProjectFile = {
     footer: 'Founder and president',
     intro: 'I launched Ridge Tank so students could pitch real business ideas to student Sharks and hear from real founders.',
     sheets: [
-      { image: '/work/ridge-tank-meeting.webp', alt: 'Students at a Ridge Tank meeting in the school media center', code: 'Sheet 01', title: 'Meetings', detail: '60+ students at the second meeting' },
+      { image: '/work/ridge-tank-meeting.webp', alt: 'Students at a Ridge Tank meeting in the school media center', code: 'Sheet 01', title: 'Meetings', detail: '40+ at the first meeting, 60+ at the second' },
       { image: '/work/ridge-tank-hoodie-sponsors.webp', alt: 'Ridge Tank poster thanking its hoodie sponsors', code: 'Sheet 02', title: 'Sponsors', detail: '$1,500 raised so far' },
       { image: '/work/cousins-maine-lobster.webp', alt: 'Cousins Maine Lobster co-founders with Barbara Corcoran from Shark Tank', code: 'Sheet 03', title: 'Speaker: Sabin Lomac', detail: 'Co-founder, Cousins Maine Lobster' }
     ]
@@ -178,19 +178,19 @@ export const QUOTES: { text: string; name: string; role: string; source?: string
   {
     text: 'More than that, it gives our students an opportunity to connect with other successful entrepreneurs who can help shape their future long after high school.',
     name: 'Paul Hintz',
-    role: 'Ridge Tank adviser, Mountain Ridge FBLA',
+    role: 'Ridge Tank adviser, Mountain Ridge FBLA (on Ridge Tank, which I founded)',
     source: 'Peoria Independent'
   },
   {
     text: 'This student organization gives students real opportunity to create businesses, get feedback on market ideas, interact with successful business entrepreneurs, and create business relationships that will last a lifetime.',
     name: 'Shawna Kessler',
-    role: 'Career and Technical Education, Mountain Ridge High School',
+    role: 'Career and Technical Education, Mountain Ridge High School (on Ridge Tank, which I founded)',
     source: 'Peoria Independent'
   },
   {
     text: 'Joining a club or being part of something like Ridge Tank can boost students’ chances at earning private scholarships. It also helps build essential skills such as public speaking and critical thinking.',
     name: 'Jennifer Osuna Rosas',
-    role: 'Student Recruitment Coordinator, Northern Arizona University, who knows my work through Ridge Tank'
+    role: 'Student Recruitment Coordinator, Northern Arizona University (on Ridge Tank, which I founded)'
   }
 ]
 

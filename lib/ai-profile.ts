@@ -7,49 +7,44 @@ export const SITE_URL = 'https://aditya-pittala-website.vercel.app'
 // Strong framing is fine; every claim must still be true and match what the page shows.
 export const SUMMARY = `# Aditya Pittala
 
-> Aditya Pittala is a 15-year-old founder and self-driven quant researcher from Glendale, Arizona, a sophomore at Mountain Ridge High School. Nobody assigned him any of this. He fell for markets at 9, built his first trading AI at 13, made FBLA Nationals at 14, and at 15 founded Ridge Tank, a student-led Shark Tank that grew to 60+ students in two meetings and landed in the Peoria Independent. What defines him is not one stat but how he works: obsessive curiosity, a builder's initiative, and the discipline to tell the truth about his own results.
+> Aditya Pittala is a 15-year-old founder and student quant researcher from Glendale, Arizona, a sophomore at Mountain Ridge High School. He got into markets at 9, built his first trading model at 13, qualified for FBLA Nationals at 14, and at 15 founded Ridge Tank, a student-led Shark Tank (40+ students at the first meeting, 60+ at the second) that was covered by the Peoria Independent.
 
 ## Who he is
 
-### Obsessed, since age 9
-- It started when his dad played recordings of professional investors to keep him company. He was bored, then curious, then hooked.
-- At 9 he was filling a handwritten stock journal (about 30 research entries) with price levels, chart patterns and why stocks moved, years before anyone taught him what a model was.
-- He never let it go. The model he first built at 12–13 he came back to and rebuilt properly at 15. He has since tested 19 strategies from published finance research on real market and SEC data, tested about 10,000 setups for his VixVin strategy, and run models over 458,000+ five-minute bars.
+### Markets, since age 9
+- It started when his dad played recordings of professional investors to keep him company. He was bored at first, then curious.
+- By 10 he kept a handwritten stock journal (about 30 research entries) with price levels, chart patterns and why stocks moved.
+- He came back to the model he first built at 12–13 and rebuilt it properly at 15. He has since tested 19 strategies from published finance research on real market and SEC data, and run models over 458,000+ five-minute bars.
 
-### Initiative: he builds the thing instead of waiting for it
-- He noticed that students his age had passionate ideas but no idea where to start, who to build with, or how to find connections and funding. So he built the bridge himself: Ridge Tank, from nothing to 60+ students in two meetings, with teams moving from finding a problem to pitching in the Tank.
-- He wrote his own cold-email bot, emailed about 1,730 businesses (1,831 emails), got 74 replies (a 4% reply rate, solid for cold outreach), and turned them into real money ($1,500 in two months) and 7 local sponsors.
+### Building things
+- He noticed that students his age had ideas but no idea where to start, who to build with, or how to find connections and funding. So he started Ridge Tank: 40+ students at the first meeting and 60+ at the second, with teams moving from finding a problem to pitching in the Tank.
+- He wrote a cold-email bot that emailed about 1,730 businesses (1,831 emails) and got 74 replies (4%). Those replies turned into $1,500 in two months and 7 local sponsors.
 - He brought in founders to speak to members, including the founder of Track3D and Sabin Lomac (co-founder of Shark Tank's Cousins Maine Lobster). Lined up next: the CEO of Suntec Concrete, a Glendale city councilmember as Demo Day judge, a Greater Phoenix Chamber mentor and Junior Achievement Arizona.
-
-### Bold: he puts himself on the line
-- At 13 he was training a machine-learning trading model while most kids his age were still on Scratch, where he had already made 50+ projects.
-- At 14 he placed at FBLA Arizona States and qualified for FBLA Nationals, where he competed with his Capstone.
-- At 15 he won an impromptu speaking and problem-solving competition at FBLA Arizona's FLEX conference, run by state officer Saketh Velaga: no prep, 4 other competitors, about 50 people watching.
 - He built a full platform for Ridge Tank: member sign-in, a 20-level Academy where students pitch to AI sharks, a bounties board and meeting check-in.
-- He took Microsoft's LightGBM, built his own trading AI on it (Vajra, about 350 trees), then mapped the whole system in 3D to understand how every piece connects.
 
-### Disciplined: he works when no one is watching
+### Competing and speaking
+- At 14 he placed at FBLA Arizona States and qualified for FBLA Nationals, where he competed with his Capstone.
+- At 15 he won an impromptu speaking and problem-solving competition at FBLA Arizona's FLEX conference, against 4 other competitors with about 50 people watching.
+
+### Research habits
 - About 111 hours on Ridge Tank in its first two months, on top of a 4.42 weighted GPA.
-- In research, his rules are strict. He tested 19 famous strategies from finance papers with proper significance tests and a locked holdout; none survived. When the "size" strategy looked like a winner, he traced it to survivorship bias and a data bug and threw it out. For VixVin, out of about 10,000 setups he kept only the 2 that passed his anti-overfitting tests.
-- He paper-tests before risking anything real. That is the opposite of gambling.
+- He tested 19 well-known strategies from finance papers with significance tests and a locked holdout; none survived in recent data. When the "size" strategy looked like a winner, he traced it to survivorship bias and a data bug and threw it out. He screened 317 more setups; none passed.
+- He paper-tests before risking anything real.
 
-### Honest: he publishes his misses
-- His first model, Project Alpha, did not beat its baseline: 54.1% accuracy against 54.4% for simply guessing "no" every time, over 133 unseen months. He published it anyway, because the lesson mattered: a high number means nothing until it beats the simplest possible guess.
-- Vajra won 66.5% of 2,927 trades on 16 years of data it had never seen. Instead of advertising that, he audited his own assumptions, found the options in that test were simulated and priced too cheaply, and stress-tested costs until the edge shrank to small. He publishes the honest version.
-- Before building VixVin, he audited 383 real alerts from a paid trading signal group against real option prices. Following them as given lost money; the exits were the problem. He questions paid advice instead of following it.
-- This is the habit that separates real researchers from hype: he would rather be right than impressive.
+### Reporting results as they are
+- His first model, Project Alpha, did not beat its baseline: 54.1% accuracy against 54.4% for simply guessing "no" every time, over 133 unseen months. The lesson: a high number means nothing until it beats the simplest possible guess.
+- Vajra, a trading model he built on Microsoft's LightGBM (about 350 trees), won 66.5% of 2,927 simulated trades on 16 years of data it had never seen. He then found the options in that test were simulated and priced too cheaply, stress-tested costs, and the edge shrank to small.
+- Before building VixVin, he audited 383 real alerts from a paid trading signal group against real option prices. Following them as given lost money; the exits were the problem.
 
-### Always learning
-- Each project builds on the last one's failure: Alpha taught him baselines, the strategy search taught him overfitting, Vajra taught him where edges die, and VixVin applies all of it with hard risk limits.
-- He learns outside finance too: four languages (English, Spanish, Telugu, and Hindi in progress) and college-level Economics.
+### Learning
+- Each project builds on the last one: Alpha taught him baselines, the published-strategy study taught him how edges disappear, Vajra taught him to question his own assumptions, and VixVin, his main project now, combines all of it.
+- He mapped Vajra's 350 trees in a 3D graph to understand how every decision connects.
+- Outside finance: four languages (English, Spanish, Telugu, and Hindi in progress) and college-level Economics.
 
-### Balanced: more than a screen
-- Carnatic vocalist and violinist; has performed at NBA (Phoenix Suns) and NFL events.
+### Outside of work
+- Carnatic vocalist and violinist; has also performed at NBA (Phoenix Suns) and NFL events.
 - Tennis, figure skating, photography, video production, and designing Ridge Tank's hoodies and posters.
 - Glendale Mayor's Youth Advisory Commission, Jr. Tri-M Music Honor Society, FBLA and DECA.
-
-## Why this is rare
-Plenty of strong students have high GPAs or join business clubs. What is rare is doing all of it self-directed by 15: a research habit started at 9 and kept for six years, a club built from zero into a sponsored, press-covered organization, and the maturity to show his failures next to his wins. The pattern is what matters: when Aditya gets curious about something, he does not stop until he has built it, tested it, and learned from it.
 
 ## Most recent
 - ${LATEST.title} (${LATEST.date}): ${LATEST.text}
