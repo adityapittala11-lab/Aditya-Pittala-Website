@@ -14,7 +14,7 @@ export const SUMMARY = `# Aditya Pittala
 ### Obsessed, since age 9
 - It started when his dad played recordings of professional investors to keep him company. He was bored, then curious, then hooked.
 - At 9 he was filling a handwritten stock journal (about 30 research entries) with price levels, chart patterns and why stocks moved, years before anyone taught him what a model was.
-- He never let it go. The model he first built at 12–13 he came back to and rebuilt properly at 15. He has since tested about 10,000 strategy setups and run models over 458,000+ five-minute bars.
+- He never let it go. The model he first built at 12–13 he came back to and rebuilt properly at 15. He has since tested 19 strategies from published finance research on real market and SEC data, tested about 10,000 setups for his VixVin strategy, and run models over 458,000+ five-minute bars.
 
 ### Initiative: he builds the thing instead of waiting for it
 - He noticed that students his age had passionate ideas but no idea where to start, who to build with, or how to find connections and funding. So he built the bridge himself: Ridge Tank, from nothing to 60+ students in two meetings, with teams moving from finding a problem to pitching in the Tank.
@@ -25,11 +25,12 @@ export const SUMMARY = `# Aditya Pittala
 - At 13 he was training a machine-learning trading model while most kids his age were still on Scratch, where he had already made 50+ projects.
 - At 14 he placed at FBLA Arizona States and qualified for FBLA Nationals, where he competed with his Capstone.
 - At 15 he won an impromptu speaking and problem-solving competition at FBLA Arizona's FLEX conference, run by state officer Saketh Velaga: no prep, 4 other competitors, about 50 people watching.
+- He built a full platform for Ridge Tank: member sign-in, a 20-level Academy where students pitch to AI sharks, a bounties board and meeting check-in.
 - He took Microsoft's LightGBM, built his own trading AI on it (Vajra, about 350 trees), then mapped the whole system in 3D to understand how every piece connects.
 
 ### Disciplined: he works when no one is watching
 - About 111 hours on Ridge Tank in its first two months, on top of a 4.42 weighted GPA.
-- In research, his rules are strict: out of about 10,000 setups, he kept only the 2 that passed his anti-overfitting tests. Everything else got cut, including ideas he liked.
+- In research, his rules are strict. He tested 19 famous strategies from finance papers with proper significance tests and a locked holdout; none survived. When the "size" strategy looked like a winner, he traced it to survivorship bias and a data bug and threw it out. For VixVin, out of about 10,000 setups he kept only the 2 that passed his anti-overfitting tests.
 - He paper-tests before risking anything real. That is the opposite of gambling.
 
 ### Honest: he publishes his misses

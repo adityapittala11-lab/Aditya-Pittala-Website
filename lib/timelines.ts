@@ -62,7 +62,7 @@ export const TIMELINES: Timeline[] = [
     id: 'finance',
     title: 'Quant Research & Finance',
     intro: 'I started studying markets at nine. Now I build trading models and make them prove themselves against a simple baseline on data they have never seen.',
-    highlight: '2 of ~10,000 setups passed my anti-overfitting rules',
+    highlight: 'Tested 19 published strategies and caught my own false positive',
     story: [
       'When I was little and low on energy, my dad would put on recordings of professional investors talking about stocks. At first I was bored out of my mind.',
       'Then something clicked. The boredom turned into curiosity, and the curiosity turned into a deep passion: a handwritten stock journal at 10, my first trading AI at 13, and Vajra at 15.'
@@ -121,12 +121,32 @@ export const TIMELINES: Timeline[] = [
         notes: ['Simulated backtest on historical data, not live trading.']
       },
       {
+        id: 'published-strategies',
+        short: 'Testing the papers',
+        title: 'Testing 19 strategies from finance research',
+        date: 'Age 15',
+        intro: 'I took 19 famous strategies from published finance papers and tested each one on real data. None survived, and I caught one result that only looked like a win.',
+        metrics: [
+          { value: '19', label: 'published strategies tested' },
+          { value: '0', label: 'held up in recent data' },
+          { value: '317', label: 'more setups screened, 0 passed' }
+        ],
+        details: [
+          'Strategies from the classic papers: value (Fama & French), momentum (Jegadeesh & Titman), quality (Novy-Marx), post-earnings drift, short-term reversal, low volatility, accruals, share issuance and more.',
+          'Real data: S&P 500 prices, company financials pulled from SEC filings, and crypto funding rates.',
+          'Each result had to pass a statistical significance test built for overlapping returns, not just look good on a chart.',
+          'The "size" strategy looked like a winner. I traced it to survivorship bias and a data bug, so I threw it out instead of counting it.',
+          'I locked part of the data away and did not open it until the final stage, so I could not tune to it by accident.',
+          'What I took from it: once an edge is published, the market tends to trade it away. Real edges have to be found, not copied.'
+        ]
+      },
+      {
         id: 'strategy-search',
         short: 'Strategy search',
-        title: 'Searching 10,000 strategies',
+        title: 'Searching 10,000 setups for VixVin',
         date: 'Ages 14–15',
         imageSlot: 3,
-        intro: 'Across several optimization projects I tested about 10,000 strategy setups. A handful survived out-of-sample data, and only 2 met the extra conditions I set to cut the risk of overfitting.',
+        intro: 'For my VixVin strategy, I tested about 10,000 setups across several optimization projects. A handful survived out-of-sample data, and only 2 met the extra conditions I set to cut the risk of overfitting.',
         metrics: [
           { value: '~10,000', label: 'strategy setups tested' },
           { value: 'A handful', label: 'survived out-of-sample data' },
@@ -296,15 +316,28 @@ export const TIMELINES: Timeline[] = [
         ]
       },
       {
+        id: 'ridge-tank-platform',
+        short: 'Ridge Tank platform',
+        title: 'Ridge Tank’s platform, built from scratch',
+        date: 'Age 15',
+        intro: 'Ridge Tank’s website is a full platform: members sign in, learn in a 20-level Academy, and pitch to AI sharks.',
+        details: [
+          'Tank Academy: students practice pitching to AI “sharks” that push back like real investors.',
+          'Member sign-in, a bounties board with claims, announcements and a check-in page for meetings.',
+          'Built on Supabase and Vercel. The AI key stays on the server, and only signed-in members can use the sharks.',
+          'I also designed the posters, business cards and promo materials for it.'
+        ],
+        links: [{ label: 'Ridge Tank website', href: RIDGE_TANK_SITE }]
+      },
+      {
         id: 'websites',
-        short: 'Websites',
-        title: 'Ridge Tank’s website and this one',
+        short: 'This site',
+        title: 'This website',
         date: 'Age 15',
         imageSlot: 12,
-        intro: 'I built and deployed Ridge Tank’s site with its 20-level startup Academy, and this site in Next.js.',
+        intro: 'I designed and built this site in Next.js and TypeScript, deployed on Vercel.',
         details: [
-          'Ridge Tank site: program, meetings, sponsors and the Academy. Redesigned and relaunched this fall.',
-          'adityapittala.com: Next.js and TypeScript on Vercel, with dark mode and these timelines.'
+          'Dark mode, these timelines, a fact sheet for search engines and AI tools, and a one-tap save-contact button.'
         ],
         links: [{ label: 'Ridge Tank website', href: RIDGE_TANK_SITE }]
       }
