@@ -5,15 +5,34 @@ import '@fontsource-variable/figtree'
 import '@fontsource/ibm-plex-mono/400.css'
 import './globals.css'
 
+// Switch to https://adityapittala.com once the domain is bought
+const SITE_URL = 'https://aditya-pittala-website.vercel.app'
+
+const PERSON_LD = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Aditya Pittala',
+  url: SITE_URL,
+  image: SITE_URL + '/aditya-portrait.webp',
+  jobTitle: 'Student founder and aspiring quant',
+  description: 'Sophomore at Mountain Ridge High School in Glendale, Arizona. Founder of Ridge Tank, a student-led Shark Tank-style startup club. Builds and tests trading models, including Vajra, his own trading AI built on Microsoft LightGBM.',
+  affiliation: { '@type': 'HighSchool', name: 'Mountain Ridge High School', address: 'Glendale, Arizona' },
+  founder: { '@type': 'Organization', name: 'Ridge Tank', description: 'Student-led Shark Tank-style startup club at Mountain Ridge High School with 60+ students and 7 local business sponsors.' },
+  knowsAbout: ['Quantitative finance', 'Machine learning', 'LightGBM', 'Python', 'Entrepreneurship', 'Carnatic music'],
+  memberOf: ['FBLA', 'DECA', 'Tri-M Music Honor Society'],
+  award: ['FBLA National Leadership Conference competitor (Capstone), age 14', 'DECA Innovation Plan state finalist, one spot from ICDC', 'FBLA Arizona States: placed in Graphic Design, finalist in Financial Planning', 'Won a speaking workshop at FBLA Arizona FLEX, December 2026', 'FBLA Member of the Month']
+}
+
 export const metadata: Metadata = {
-  metadataBase: new URL('https://adityapittala.com'),
+  metadataBase: new URL(SITE_URL),
+  alternates: { canonical: '/' },
   title: 'Aditya Pittala | Trading models and startups',
   description: 'Aditya Pittala builds and tests trading models in Python and founded Ridge Tank, a Shark Tank-style startup club with 60+ students.',
   icons: { icon: '/favicon.png', apple: '/apple-touch-icon.png' },
   openGraph: {
     title: 'Aditya Pittala',
     description: 'I build and test trading models, and founded Ridge Tank, a Shark Tank-style startup club.',
-    url: 'https://adityapittala.com',
+    url: SITE_URL,
     siteName: 'Aditya Pittala',
     images: [{ url: '/og.png', width: 1200, height: 630, alt: 'Aditya Pittala' }],
     type: 'website'
@@ -39,6 +58,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
       <body>
+        <script type='application/ld+json' dangerouslySetInnerHTML={{ __html: JSON.stringify(PERSON_LD) }} />
         <noscript>
           <style>{`.ea-splash{display:none!important}.ea-hero [style]{transform:none!important;clip-path:none!important;opacity:1!important}`}</style>
         </noscript>
