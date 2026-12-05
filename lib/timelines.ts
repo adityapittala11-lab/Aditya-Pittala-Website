@@ -286,13 +286,13 @@ export const TIMELINES: Timeline[] = [
         imageSlot: 10,
         intro: 'I automated Ridge Tank’s sponsor and speaker outreach, so it reaches far more businesses than I could email by hand.',
         metrics: [
-          { value: '1,831', label: 'cold emails sent' },
+          { value: '~1,730', label: 'businesses emailed' },
           { value: '4.0%', label: 'reply rate (74 replies)' },
           { value: '$1,500', label: 'raised in two months' }
         ],
         details: [
           'Personalized emails to Arizona businesses and founders, run by the system and me together.',
-          '74 replies from 1,831 emails, a 4.0% reply rate. Those replies turned into 7 sponsors and $1,500 in two months.'
+          '1,831 emails to about 1,730 different businesses: 74 replies, a 4.0% reply rate. Those replies turned into 7 sponsors and $1,500 in two months.'
         ]
       },
       {
@@ -429,30 +429,14 @@ export const TIMELINES: Timeline[] = [
   /* ───────────────────────── 04 Leadership ───────────────────────── */
   {
     id: 'leadership',
-    title: 'Leadership & Community',
-    intro: 'Groups I’ve led or served in.',
+    title: 'Leadership, Community & Stage',
+    intro: 'Groups I’ve led or served in, and the stages I perform on.',
     highlight: 'FBLA Member of the Month',
     story: [
       'Somewhere along the way I realized all of these passions had one thing in common: community.',
       'Markets, code and business mean the most when they open doors for other people. Leading, giving back and helping other students start is the part I care about most.'
     ],
     milestones: [
-      {
-        id: 'music',
-        short: 'Music & stage',
-        title: 'Carnatic music and live performance',
-        date: 'Age 14',
-        imageSlot: 19,
-        image: '/timeline/19.webp',
-        imageAlt: 'Aditya and his Indian dance group on the arena jumbotron at a Phoenix Suns game',
-        intro: 'I sing and play violin in the Carnatic (South Indian classical) tradition, and I have performed Indian dance at NBA and NFL events.',
-        details: [
-          'Carnatic vocal and Carnatic violin training.',
-          'Featured by Gurupadam Institute of Music for Navaratri: a kirtan in raga Arabhi, composed by Muthuswami Dikshitar.',
-          'Performed Indian dance at a Phoenix Suns game, on the arena’s big screen (pictured), and at NFL events.'
-        ],
-        links: [{ label: 'Watch me sing', href: 'https://www.facebook.com/watch/?v=2312187059533569' }]
-      },
       {
         id: 'tri-m',
         short: 'Jr. Tri-M',
@@ -478,6 +462,22 @@ export const TIMELINES: Timeline[] = [
         image: '/work/ridge-tank-thank-you-fbla.webp',
         imageAlt: 'Ridge Tank poster thanking the Mountain Ridge FBLA chapter for giving Ridge Tank a home',
         intro: 'My FBLA chapter named me Member of the Month. Ridge Tank runs inside the chapter.'
+      },
+      {
+        id: 'music',
+        short: 'Music & stage',
+        title: 'Carnatic music and live performance',
+        date: 'Age 14',
+        imageSlot: 19,
+        image: '/timeline/19.webp',
+        imageAlt: 'Aditya and his Indian dance group on the arena jumbotron at a Phoenix Suns game',
+        intro: 'I sing and play violin in the Carnatic (South Indian classical) tradition, and I have performed Indian dance at NBA and NFL events.',
+        details: [
+          'Carnatic vocal and Carnatic violin training.',
+          'Featured by Gurupadam Institute of Music for Navaratri: a kirtan in raga Arabhi, composed by Muthuswami Dikshitar.',
+          'Performed Indian dance at a Phoenix Suns game, on the arena’s big screen (pictured), and at NFL events.'
+        ],
+        links: [{ label: 'Watch me sing', href: 'https://www.facebook.com/watch/?v=2312187059533569' }]
       }
     ]
   },
