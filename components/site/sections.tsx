@@ -203,6 +203,41 @@ function Email({ parts }: { parts: string }) {
   return <a href={`mailto:${address}`}>{address}</a>
 }
 
+// One tap saves Aditya to the visitor's phone contacts. The card is built on click from the same reversed
+// email parts the page uses, so the plain address never sits in the HTML or in a file for scrapers.
+function SaveContact({ parts }: { parts: string }) {
+  const save = () => {
+    const email = parts.split('|').reverse().join('@')
+    const site = 'https://aditya-pittala-website.vercel.app'
+    const card = [
+      'BEGIN:VCARD',
+      'VERSION:3.0',
+      'N:Pittala;Aditya;;;',
+      'FN:Aditya Pittala',
+      'ORG:Ridge Tank',
+      'TITLE:Founder',
+      `EMAIL;TYPE=INTERNET:${email}`,
+      `URL:${site}`,
+      'NOTE:Founder of Ridge Tank. Builds and tests trading models.',
+      'END:VCARD'
+    ].join('\r\n')
+    const url = URL.createObjectURL(new Blob([card], { type: 'text/vcard;charset=utf-8' }))
+    const a = document.createElement('a')
+    a.href = url
+    a.download = 'Aditya-Pittala.vcf'
+    document.body.appendChild(a)
+    a.click()
+    a.remove()
+    window.setTimeout(() => URL.revokeObjectURL(url), 2000)
+  }
+
+  return (
+    <button type='button' className='sx-save-contact' onClick={save}>
+      <span aria-hidden>+</span> Save contact
+    </button>
+  )
+}
+
 export function Contact({ links, emails }: { links: Link[]; emails?: { label: string; address: string }[] }) {
   const ref = useRef< HTMLElement >(null)
   const play = useInView(ref, { once: true, amount: 0.4 })
@@ -217,6 +252,7 @@ export function Contact({ links, emails }: { links: Link[]; emails?: { label: st
           </h2>
           {emails && (
             <m.dl
+              key='emails'
               className='sx-contact-emails'
               initial={{ opacity: 0, transform: 'translateY(10px)' }}
               animate={play ? { opacity: 1, transform: 'translateY(0px)' } : undefined}
@@ -230,6 +266,12 @@ export function Contact({ links, emails }: { links: Link[]; emails?: { label: st
                   </dd>
                 </div>
               ))}
+              <div>
+                <dt>Your phone</dt>
+                <dd>
+                  <SaveContact parts={emails[0].address} />
+                </dd>
+              </div>
             </m.dl>
           )}
           <m.ul

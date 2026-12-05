@@ -479,3 +479,26 @@
 :root[data-theme='dark'] .lv-body h3 { color: #B07A8C; }
 .lv-body ul { margin: 0; padding-left: 1.1em; break-inside: avoid-column; }
 .lv-body li, .lv-body p { font-size: 14px; line-height: 1.55; margin: 0 0 6px; max-width: 68ch; }
+
+/* Save contact: one tap adds Aditya to the visitor's phone */
+.sx-save-contact {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid #641f37;
+  border-radius: 999px;
+  background: transparent;
+  color: #641f37;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.sx-save-contact span { font-size: 17px; line-height: 1; }
+.sx-save-contact:hover { background: #641f37; color: #fbf8f2; }
+.sx-save-contact:focus-visible { outline: 2px solid #641f37; outline-offset: 3px; }
+:root[data-theme='dark'] .sx-save-contact { border-color: #b07a8c; color: #e8c9d3; }
+:root[data-theme='dark'] .sx-save-contact:hover { background: #b07a8c; color: #171416; }

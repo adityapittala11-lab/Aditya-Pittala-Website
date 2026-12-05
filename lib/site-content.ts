@@ -190,7 +190,7 @@ export const QUOTES: { text: string; name: string; role: string; source?: string
   {
     text: 'Joining a club or being part of something like Ridge Tank can boost students’ chances at earning private scholarships. It also helps build essential skills such as public speaking and critical thinking.',
     name: 'Jennifer Osuna Rosas',
-    role: 'Student Recruitment Coordinator, Northern Arizona University'
+    role: 'Student Recruitment Coordinator, Northern Arizona University, who knows my work through Ridge Tank'
   }
 ]
 
