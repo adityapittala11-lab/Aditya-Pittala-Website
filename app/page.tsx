@@ -88,7 +88,7 @@ export default function Home() {
       </main>
       <FloatingContact />
       <footer className='site-footer'>
-        <span>Designed and built by me, with AI as my coding partner. Next.js, TypeScript, Vercel.</span>
+        <span>Designed and built by me. Next.js, TypeScript, Vercel.</span>
         <span>© 2026 Aditya Pittala</span>
       </footer>
     </>

@@ -318,7 +318,7 @@ export const TIMELINES: Timeline[] = [
         title: 'This website',
         date: 'Age 15',
         imageSlot: 12,
-        intro: 'I designed this site and built it with AI as my coding partner, in Next.js and TypeScript on Vercel. Every section, photo, number and line of copy went through me.',
+        intro: 'I designed and built this site in Next.js and TypeScript, on Vercel. Every section, photo, number and line of copy went through me.',
         details: [
           'Dark mode, these timelines, a fact sheet for search engines and AI tools, and a one-tap save-contact button.'
         ]
