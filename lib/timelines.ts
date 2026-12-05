@@ -190,13 +190,15 @@ export const TIMELINES: Timeline[] = [
         imageSlot: 5,
         image: '/timeline/5.webp',
         imageAlt: 'VixVin dashboard in paper mode: equity panel, AI decision view, Vajra integration with a confidence threshold, and a live SPY chart',
-        intro: 'A strategy for same-day options on SPY, QQQ and IWM that uses tuned hyperparameters and AI to decide on trades, with hard risk limits on every position.',
+        intro: 'The culmination of everything I’ve learned: Alpha’s honesty, the published-strategy study, Vajra’s testing and 10,000 setups, combined into one AI-driven strategy for same-day options on SPY, QQQ and IWM.',
         details: [
           'It started with an audit. I checked 383 real trade alerts from a paid signal group against real option prices. Following them exactly lost money, and the problem was the exits. That finding shaped how VixVin manages every trade.',
           'An advanced strike engine pulls live data from multiple APIs to pick the contract and price.',
           'Vajra plugs in as a confidence filter (dashboard pictured, in paper mode).',
           'Hard risk limits on every position. It never relies on gut feeling.',
-          'About 10,000 setups tested along the way. The rest stays private until it proves itself.'
+          'What I learned building it: pricing contracts, filtering out wide bid-ask spreads, capping risk and choosing when in the day to trade.',
+          'Monte Carlo simulations replay thousands of possible outcomes to see how bad the worst cases get.',
+          'About 10,000 setups tested along the way. The specific rules stay private until it proves itself.'
         ],
         notes: ['In development and tested on paper first. Full details once it proves itself with real profit.']
       }
