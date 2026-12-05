@@ -265,7 +265,7 @@ export const TIMELINES: Timeline[] = [
           'A separate model from Project Alpha, built after it with everything Alpha taught me.',
           'I study its mistakes, find out why it was wrong and feed that back in.',
           'Tested on 16 years of data it had never seen (2003–2018), plus a separate stretch that no tuning ever touched.',
-          'On paper it won 66.5% of 2,927 trades. Then I checked my own assumptions: the backtest priced every option at one fixed, cheap volatility, and real same-day options cost more. That number was flattering me, so I don’t trust it.',
+          'On paper it won 66.5% of 2,927 trades. Then I checked my own assumptions: the options in that test were simulated, since daily SPY options didn’t exist for most of those years, and every one was priced at a single cheap volatility. Real options cost more. That number was flattering me, so I don’t trust it.',
           'I wrote stress tests for option pricing and trading costs. Under realistic conditions the edge shrank to small.',
           'It took a lot of work. The edge was real but too small to beat costs and changing market conditions, so I took what it taught me into VixVin and my other research.'
         ]
@@ -283,7 +283,7 @@ export const TIMELINES: Timeline[] = [
         details: [
           'Obsidian’s graph view shows the whole model structure at once.',
           'I used it to study how the model’s size and structure relate to how well it predicts.',
-          'What stood out was how interconnected everything is: thousands of points depending on each other. It showed me the level of optimization a normal quant system can sometimes fail to reach.'
+          'What stood out was how interconnected everything is: thousands of points depending on each other.'
         ]
       },
       {
@@ -342,8 +342,7 @@ export const TIMELINES: Timeline[] = [
         intro: 'I designed and built this site in Next.js and TypeScript, deployed on Vercel.',
         details: [
           'Dark mode, these timelines, a fact sheet for search engines and AI tools, and a one-tap save-contact button.'
-        ],
-        links: [{ label: 'Ridge Tank website', href: RIDGE_TANK_SITE }]
+        ]
       }
     ]
   },

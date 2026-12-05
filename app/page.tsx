@@ -34,7 +34,7 @@ export default function Home() {
             roles: ['Founder', 'Aspiring quant', 'FBLA national competitor', 'NBA & NFL performer', 'Carnatic musician'],
             headline: ['Finance at 9.', 'Trading AI at 13.', 'FBLA Nationals at 14.', 'In the news at 15.'],
             description:
-              'For founding Ridge Tank, a student-led Shark Tank that grew to 60+ students in two meetings.'
+              'I founded Ridge Tank, a student-led Shark Tank that grew to 60+ students in two meetings.'
           }}
           portrait={{
             src: '/aditya-portrait.webp',
@@ -93,8 +93,7 @@ export default function Home() {
       </main>
       <FloatingContact />
       <footer className='site-footer'>
-        <span>adityapittala.com</span>
-        <span>© 2026 Aditya Pittala</span>
+                <span>© 2026 Aditya Pittala</span>
       </footer>
     </>
   )

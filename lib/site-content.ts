@@ -91,7 +91,7 @@ export const PROJECTS: ProjectFile[] = [
     sheets: [
       { image: '/timeline/18.webp', alt: 'Obsidian 3D graph of the Vajra model', code: 'Sheet 01', title: 'The map', detail: 'Obsidian graph view' },
       { code: 'Sheet 02', title: 'Features', detail: 'Which inputs actually help', panel: { big: 'Inputs', small: 'dozens of candidate features tested', tone: 'paper' } },
-      { code: 'Sheet 03', title: 'Result', detail: 'Real, but not enough yet', panel: { big: 'Small edge', small: 'not enough to compound in today’s market', tone: 'ink' } }
+      { code: 'Sheet 03', title: 'Result', detail: 'Too small after realistic costs', panel: { big: 'Small edge', small: 'too small to survive realistic trading costs', tone: 'ink' } }
     ]
   },
   {

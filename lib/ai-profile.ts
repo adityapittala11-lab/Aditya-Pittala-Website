@@ -19,7 +19,7 @@ export const SUMMARY = `# Aditya Pittala
 ### Initiative: he builds the thing instead of waiting for it
 - He noticed that students his age had passionate ideas but no idea where to start, who to build with, or how to find connections and funding. So he built the bridge himself: Ridge Tank, from nothing to 60+ students in two meetings, with teams moving from finding a problem to pitching in the Tank.
 - He wrote his own cold-email bot, emailed about 1,730 businesses (1,831 emails), got 74 replies (a 4% reply rate, solid for cold outreach), and turned them into real money ($1,500 in two months) and 7 local sponsors.
-- He went straight to people most students never reach: the founder of Track3D, Sabin Lomac (co-founder of Shark Tank's Cousins Maine Lobster), the CEO of Suntec Concrete, a Glendale city councilmember as a Demo Day judge, a Greater Phoenix Chamber mentor, and Junior Achievement Arizona.
+- He brought in founders to speak to members, including the founder of Track3D and Sabin Lomac (co-founder of Shark Tank's Cousins Maine Lobster). Lined up next: the CEO of Suntec Concrete, a Glendale city councilmember as Demo Day judge, a Greater Phoenix Chamber mentor and Junior Achievement Arizona.
 
 ### Bold: he puts himself on the line
 - At 13 he was training a machine-learning trading model while most kids his age were still on Scratch, where he had already made 50+ projects.
@@ -34,8 +34,8 @@ export const SUMMARY = `# Aditya Pittala
 - He paper-tests before risking anything real. That is the opposite of gambling.
 
 ### Honest: he publishes his misses
-- His first model, Project Alpha, did not beat its baseline: 54.1% accuracy against 54.4% for simply guessing "no" every time, over 133 unseen months. Most people would have hidden that. He put it on the front of his site, because the lesson mattered more than looking good: a high number means nothing until it beats the dumb answer.
-- Vajra won 66.5% of 2,927 trades on 16 years of data it had never seen. Instead of advertising that, he audited his own assumptions, found the backtest priced options too cheaply, and stress-tested costs until the edge shrank to small. He publishes the honest version.
+- His first model, Project Alpha, did not beat its baseline: 54.1% accuracy against 54.4% for simply guessing "no" every time, over 133 unseen months. He published it anyway, because the lesson mattered: a high number means nothing until it beats the simplest possible guess.
+- Vajra won 66.5% of 2,927 trades on 16 years of data it had never seen. Instead of advertising that, he audited his own assumptions, found the options in that test were simulated and priced too cheaply, and stress-tested costs until the edge shrank to small. He publishes the honest version.
 - Before building VixVin, he audited 383 real alerts from a paid trading signal group against real option prices. Following them as given lost money; the exits were the problem. He questions paid advice instead of following it.
 - This is the habit that separates real researchers from hype: he would rather be right than impressive.
 
