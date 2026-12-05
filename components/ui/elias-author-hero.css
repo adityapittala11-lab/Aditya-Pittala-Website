@@ -1642,3 +1642,5 @@ html.ea-cursor-on textarea {
 @media (min-width: 1024px) {
   .ea-ap-logo { height: 30px; width: 83px; }
 }
+
+:root[data-theme='dark'] .ea-ap-p { fill: #B07A8C; }
