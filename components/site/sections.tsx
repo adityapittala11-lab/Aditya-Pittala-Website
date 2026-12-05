@@ -46,7 +46,7 @@ export function CurrentFocus({
   quotes?: { text: string; name: string; role: string; source?: string }[]
 }) {
   const ref = useRef< HTMLElement >(null)
-  const play = useInView(ref, { once: true, amount: 0.3 })
+  const play = useInView(ref, { once: true, amount: 0.08 })
   const { t } = useT()
 
   return (
@@ -117,7 +117,7 @@ export function CurrentFocus({
         </div>
         {quotes && quotes.length > 0 && (
           <div className='sx-wrap sx-quotes'>
-            <p className='sx-quotes-heading'>What people say about Ridge Tank</p>
+            <p className='sx-quotes-heading'>What people say</p>
             <ul>
               {quotes.map((quote, index) => (
                 <m.li
@@ -147,7 +147,7 @@ export function Press({
   press: { outlet: string; title: string; author: string; date: string; summary: string; image: string; imageAlt: string; href: string }
 }) {
   const ref = useRef< HTMLElement >(null)
-  const play = useInView(ref, { once: true, amount: 0.3 })
+  const play = useInView(ref, { once: true, amount: 0.08 })
   const { t } = useT()
 
   return (
@@ -244,7 +244,7 @@ function SaveContact({ parts }: { parts: string }) {
 
 export function Contact({ links, emails }: { links: Link[]; emails?: { label: string; address: string }[] }) {
   const ref = useRef< HTMLElement >(null)
-  const play = useInView(ref, { once: true, amount: 0.4 })
+  const play = useInView(ref, { once: true, amount: 0.08 })
   const { t } = useT()
 
   return (
@@ -298,7 +298,7 @@ export function Contact({ links, emails }: { links: Link[]; emails?: { label: st
 
 export function Beyond({ groups }: { groups: { group: string; items: string[] }[] }) {
   const ref = useRef< HTMLElement >(null)
-  const play = useInView(ref, { once: true, amount: 0.25 })
+  const play = useInView(ref, { once: true, amount: 0.08 })
   const { t } = useT()
 
   return (
@@ -370,7 +370,7 @@ export function FloatingContact() {
 
 export function Latest({ item }: { item: { label: string; title: string; text: string; date: string; image: string; imageAlt: string; href: string } }) {
   const ref = useRef< HTMLElement >(null)
-  const play = useInView(ref, { once: true, amount: 0.4 })
+  const play = useInView(ref, { once: true, amount: 0.08 })
   const { t } = useT()
 
   return (

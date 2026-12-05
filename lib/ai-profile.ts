@@ -19,7 +19,7 @@ export const SUMMARY = `# Aditya Pittala
 ### Building things
 - He noticed that students his age had ideas but no idea where to start, who to build with, or how to find connections and funding. So he started Ridge Tank: 40+ students at the first meeting and 60+ at the second, with teams moving from finding a problem to pitching in the Tank.
 - He wrote a cold-email bot that emailed about 1,730 businesses (1,831 emails) and got 74 replies (4%). Those replies turned into $1,500 in two months and 7 local sponsors.
-- He brought in founders to speak to members, including the founder of Track3D and Sabin Lomac (co-founder of Shark Tank's Cousins Maine Lobster). Lined up next: the CEO of Suntec Concrete, a Glendale city councilmember as Demo Day judge, a Greater Phoenix Chamber mentor and Junior Achievement Arizona.
+- He brought in founders to speak to members, including the founder of Track3D and Sabin Lomac (co-founder of Shark Tank's Cousins Maine Lobster). Lined up next: the CEO of Suntec Concrete, a Glendale city councilmember as Demo Day judge and Junior Achievement Arizona. He is mentored by the Greater Phoenix Chamber.
 - He built a full platform for Ridge Tank: member sign-in, a 20-level Academy where students pitch to AI sharks, a bounties board and meeting check-in.
 
 ### Competing and speaking

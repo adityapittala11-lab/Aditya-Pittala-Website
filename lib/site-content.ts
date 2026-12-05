@@ -192,21 +192,20 @@ export const ACTIVITIES: { group: string; items: string[] }[] = [
 // Quotes. The adviser and CTE quotes were published in the Peoria Independent (Nov 27, 2026).
 export const QUOTES: { text: string; name: string; role: string; source?: string }[] = [
   {
-    text: 'More than that, it gives our students an opportunity to connect with other successful entrepreneurs who can help shape their future long after high school.',
+    text: 'You did your homework, personalized your outreach, made a compelling pitch, and gave me a pretty easy decision to make. That’s a skill many adults in business haven’t mastered.',
+    name: 'Caleb Lihn',
+    role: 'Attorney and owner, Lihn Law Group (Ridge Tank sponsor)'
+  },
+  {
+    text: 'He’s got some really great plans ahead of him.',
     name: 'Paul Hintz',
-    role: 'Ridge Tank adviser, Mountain Ridge FBLA (on Ridge Tank, which I founded)',
-    source: 'Peoria Independent'
+    role: 'Ridge Tank adviser, Mountain Ridge FBLA'
   },
   {
     text: 'This student organization gives students real opportunity to create businesses, get feedback on market ideas, interact with successful business entrepreneurs, and create business relationships that will last a lifetime.',
     name: 'Shawna Kessler',
-    role: 'Career and Technical Education, Mountain Ridge High School (on Ridge Tank, which I founded)',
+    role: 'Career and Technical Education, Mountain Ridge High School',
     source: 'Peoria Independent'
-  },
-  {
-    text: 'Joining a club or being part of something like Ridge Tank can boost students’ chances at earning private scholarships. It also helps build essential skills such as public speaking and critical thinking.',
-    name: 'Jennifer Osuna Rosas',
-    role: 'Student Recruitment Coordinator, Northern Arizona University (on Ridge Tank, which I founded)'
   }
 ]
 

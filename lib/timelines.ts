@@ -408,7 +408,8 @@ export const TIMELINES: Timeline[] = [
           'Teams of 2–3 move through Spark (finding a problem), Build & Launch, the Tank and a Finale.',
           'Founders speak at meetings: Chaitanya NK of Track3D and Sabin Lomac of Cousins Maine Lobster so far.',
           'About 111 hours logged on Ridge Tank in its first two months.',
-          'Lined up next: the CEO of Suntec Concrete in December, a trip to Cartel Coffee in January, a Glendale city councilmember judging Demo Day, plus mentoring from the Greater Phoenix Chamber and support from Junior Achievement Arizona.',
+          'Lined up next: the CEO of Suntec Concrete in December, a trip to Cartel Coffee in January, a Glendale city councilmember judging Demo Day, and support from Junior Achievement Arizona.',
+          'Mentored by the Greater Phoenix Chamber.',
           'Ridge Tank Academy is a 20-level online course that takes a team from idea to launch.'
         ],
         links: [{ label: 'Ridge Tank website', href: RIDGE_TANK_SITE }]
@@ -509,11 +510,12 @@ export const TIMELINES: Timeline[] = [
         id: 'early-school',
         short: 'Before high school',
         title: 'Before high school',
-        date: 'Ages 10–14',
+        date: 'Ages 7–14',
         imageSlot: 16,
         intro: 'Awards in science and biology, and top 5% of my class three times at BASIS Peoria before I moved to Mountain Ridge.',
         metrics: [{ value: 'Top 5%', label: 'of my class three times, BASIS Peoria' }],
         details: [
+          'Second grade: top math and science student of the year at BASIS Peoria Primary. My teacher, Ms. Gopalani, wrote: “Your curiosity is wonderful. Never stop wondering.”',
           'Fifth grade: named “King Bee,” with three awards for best in the grade, plus a science award.',
           'Middle school: a biology award and academic recognition.',
           'Middle school at BASIS Peoria, an academically demanding school, where I ranked in the top 5% of my class three times and the top 15% three times.'
