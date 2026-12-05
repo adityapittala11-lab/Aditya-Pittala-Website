@@ -162,7 +162,7 @@ export const TIMELINES: Timeline[] = [
         image: '/timeline/vixvin-paper.webp',
         imageAlt: 'VixVin paper-trading chart: the blue line is VixVin at +$1,196 over 71 tracked trades, against a simulated benchmark in purple and an old sizing test in orange',
         metrics: [
-          { value: '+$1,196', label: 'on paper so far', note: 'real fill prices' },
+          { value: '+$1,196', label: 'paper trading so far', note: 'priced at real market quotes' },
           { value: '71', label: 'trades tracked' }
         ],
         intro: 'The culmination of everything I’ve learned: Alpha’s baseline lesson, the published-strategy study and Vajra’s testing, combined into one AI-driven strategy for same-day options on SPY, QQQ and IWM.',
@@ -173,7 +173,7 @@ export const TIMELINES: Timeline[] = [
           'Hard risk limits on every position. It never relies on gut feeling.',
           'What I learned building it: pricing contracts, filtering out wide bid-ask spreads, capping risk and choosing when in the day to trade.',
           'Monte Carlo simulations replay thousands of possible outcomes to see how bad the worst cases get.',
-          'Paper results so far (pictured): VixVin (blue) is up $1,196 across 71 tracked trades, priced at real fills. Purple is a simulated benchmark. Orange is an old sizing test I dropped.',
+          'Paper results so far (pictured): VixVin (blue) is up $1,196 across 71 tracked paper trades, priced at real market quotes. Purple is a simulated benchmark. Orange is an old sizing test I dropped.',
           'The specific rules stay private until it proves itself.'
         ],
         gallery: [
@@ -189,7 +189,7 @@ export const TIMELINES: Timeline[] = [
     id: 'technology',
     title: 'Coding, AI & Technology',
     intro: 'The code behind my research, my trading system and Ridge Tank.',
-    highlight: '74 replies from 1,831 cold emails (4%)',
+    highlight: 'Built an outreach bot, a club platform and this site',
     story: [
       'I fell in love with coding through Scratch, building games, animations and stories just to see if I could.',
       'Then I saw what AI could really do: it lets one person build what used to take a whole team. Since then I use it to build everything, from my trading research to the tools that run Ridge Tank.'
@@ -318,7 +318,7 @@ export const TIMELINES: Timeline[] = [
         title: 'This website',
         date: 'Age 15',
         imageSlot: 12,
-        intro: 'I designed and built this site in Next.js and TypeScript, deployed on Vercel.',
+        intro: 'I designed this site and built it with AI as my coding partner, in Next.js and TypeScript on Vercel. Every section, photo, number and line of copy went through me.',
         details: [
           'Dark mode, these timelines, a fact sheet for search engines and AI tools, and a one-tap save-contact button.'
         ]

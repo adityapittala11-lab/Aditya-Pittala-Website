@@ -6,6 +6,7 @@
    and no remote demo images. The folder's physics and motion are unchanged. */
 
 import * as React from "react"
+import { createPortal } from "react-dom"
 import "./frosted-folder-lookbook.css"
 
 /* Frosted Folder Lookbook: a translucent plastic document folder on a dark table. It turns
@@ -31,6 +32,8 @@ export type FolderSheet = {
   /** A real link printed under the caption. */
   link?: { href: string; label: string }
   alt?: string
+  /** "contain" shows the whole image (charts, code) instead of cropping it to the card. */
+  fit?: "cover" | "contain"
   /** Small caps label, e.g. "Look 01". */
   code?: string
   title: string
@@ -102,12 +105,12 @@ function layoutFor(W: number, H: number, n: number) {
   const fw = Math.round(fh * ASPECT)
   const closed = { x: W / 2 - fw / 2, y: cy - fh / 2 }
   // prints keep one size, in the folder and on the table
-  const cols = compact ? 2 : Math.max(1, n)
+  const cols = compact ? 2 : n > 4 ? 3 : Math.max(1, n)
   const rows = Math.ceil(Math.max(1, n) / cols)
   const gap = Math.max(12, Math.round(fw * 0.06))
   // a turned print is wider than its box: keep the turned corners inside the gutter too
   const turn = Math.sin(((compact ? 1.5 : 3) * Math.PI) / 180) * (PRINT_RATIO / 2)
-  const pw = Math.floor(Math.min((W - g * 2 - gap * (cols - 1)) / (cols + turn * 2), fw * 0.66, compact ? (fh * 1.1 - gap * (rows - 1)) / rows / PRINT_RATIO : fw))
+  const pw = Math.floor(Math.min((W - g * 2 - gap * (cols - 1)) / (cols + turn * 2), fw * 0.66, compact ? (Math.max(fh * 1.1, rows > 2 ? areaH * 0.98 : 0) - gap * (rows - 1)) / rows / PRINT_RATIO : rows > 1 ? (areaH * 0.98 - gap * (rows - 1)) / rows / PRINT_RATIO : fw))
   const ph = Math.round(pw * PRINT_RATIO)
   const cards = []
   for (let i = 0; i < n; i++) {
@@ -254,10 +257,24 @@ export function FrostedFolderLookbook({
   height = "100svh",
   className,
 }: FrostedFolderLookbookProps) {
-  const list = React.useMemo(() => sheets.slice(0, 4), [sheets])
+  const list = React.useMemo(() => sheets.slice(0, 6), [sheets])
   const n = list.length
   const uid = React.useId().replace(/[^a-zA-Z0-9]/g, "")
   const [open, setOpen] = React.useState(defaultOpen)
+  // Full-screen view of one sheet's image
+  const [zoom, setZoom] = React.useState< FolderSheet | null >(null)
+  React.useEffect(() => {
+    if (!zoom) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.stopPropagation()
+        e.preventDefault()
+        setZoom(null)
+      }
+    }
+    document.addEventListener("keydown", onKey, true)
+    return () => document.removeEventListener("keydown", onKey, true)
+  }, [zoom])
   const [L, setL] = React.useState(null as Layout | null)
 
   const rootRef = React.useRef(null as HTMLDivElement | null)
@@ -491,7 +508,19 @@ export function FrostedFolderLookbook({
               <div className="ffl-in">
                 <div className="ffl-photo">
                   {sh.image ? (
-                    <img src={sh.image} alt={sh.alt || sh.title} width={502} height={759} loading="lazy" decoding="async" draggable={false} style={{ maxWidth: "none" }} />
+                    <button
+                      type="button"
+                      className={"ffl-zoom" + (sh.fit === "contain" ? " ffl-contain" : "")}
+                      aria-label={"View full screen: " + sh.title}
+                      tabIndex={open ? 0 : -1}
+                      onClick={(e) => {
+                        if (!m.current.open) return
+                        e.stopPropagation()
+                        setZoom(sh)
+                      }}
+                    >
+                      <img src={sh.image} alt={sh.alt || sh.title} width={502} height={759} loading="lazy" decoding="async" draggable={false} style={{ maxWidth: "none" }} />
+                    </button>
                   ) : sh.panel ? (
                     <div className={"ffl-panel ffl-tone-" + (sh.panel.tone || "burgundy")}>
                       {sh.panel.big ? <span className="ffl-big">{sh.panel.big}</span> : null}
@@ -622,6 +651,23 @@ export function FrostedFolderLookbook({
         <i aria-hidden="true" />
         {open ? closeLabel : openLabel}
       </button>
+      {zoom && typeof document !== "undefined"
+        ? createPortal(
+            <div className="ffl-lightbox" role="dialog" aria-modal="true" aria-label={zoom.title} onClick={() => setZoom(null)}>
+              <figure onClick={(e) => e.stopPropagation()}>
+                <img src={zoom.image} alt={zoom.alt || zoom.title} />
+                <figcaption>
+                  <b>{zoom.title}</b>
+                  {zoom.detail ? <span>{zoom.detail}</span> : null}
+                </figcaption>
+              </figure>
+              <button type="button" className="ffl-lightbox-close" onClick={() => setZoom(null)} aria-label="Close full screen view" autoFocus>
+                Close
+              </button>
+            </div>,
+            document.body,
+          )
+        : null}
     </div>
   )
 }

@@ -34,7 +34,7 @@ export const SUMMARY = `# Aditya Pittala
 ### Reporting results as they are
 - His first model, Project Alpha, did not beat its baseline: 54.1% accuracy against 54.4% for simply guessing "no" every time, over 133 unseen months. The lesson: a high number means nothing until it beats the simplest possible guess.
 - Vajra, a trading model he built on Microsoft's LightGBM (about 350 trees), won 66.5% of 2,927 simulated trades on 16 years of data it had never seen. He then found the options in that test were simulated and priced too cheaply, stress-tested costs, and found the edge was too small after realistic costs.
-- VixVin, his main project, is up $1,196 on paper across 71 tracked trades, priced at real fills.
+- VixVin, his main project, is up $1,196 on paper across 71 tracked trades, priced at real market quotes.
 - He built VixVin using his tuning experience, everything he learned from earlier projects, and a full multi-API key system.
 
 ### Learning

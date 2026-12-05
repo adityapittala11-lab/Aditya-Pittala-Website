@@ -219,7 +219,7 @@
 .sx-contact-row {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-end;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 20px 40px;
   padding-top: clamp(28px, 4vw, 44px);
@@ -271,10 +271,22 @@
 
 .sx-beyond-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-  gap: 24px 32px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
   padding-top: 20px;
   border-top: 1px solid color-mix(in srgb, var(--color-ea-ink) 16%, transparent);
+}
+
+.sx-beyond-group {
+  padding: 18px 20px 16px;
+  border-radius: 12px;
+  background: var(--color-ea-paper);
+}
+
+@media (max-width: 900px) {
+  .sx-beyond-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .sx-beyond-group h3 {
@@ -370,8 +382,8 @@
 /* Shorter page on phones */
 @media (max-width: 640px) {
   .sx-beyond-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px 16px;
+    grid-template-columns: 1fr;
+    gap: 10px;
   }
 
   .sx-beyond-group li {

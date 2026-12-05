@@ -89,9 +89,11 @@ export const PROJECTS: ProjectFile[] = [
     footer: 'Obsidian map',
     intro: 'A trading model I built on Microsoft’s LightGBM: about 350 decision trees, running locally on one computer. It found a small edge, not enough to compound, and taught me where edges die.',
     sheets: [
-      { image: '/timeline/18.webp', alt: 'Obsidian 3D graph of the Vajra model', code: 'Sheet 01', title: 'The map', detail: 'Obsidian graph view' },
-      { code: 'Sheet 02', title: 'Features', detail: 'Which inputs actually help', panel: { big: 'Inputs', small: 'dozens of candidate features tested', tone: 'paper' } },
-      { code: 'Sheet 03', title: 'Result', detail: 'Too small after realistic costs', panel: { big: 'Small edge', small: 'too small to survive realistic trading costs', tone: 'ink' } }
+      { image: '/timeline/18.webp', alt: 'Obsidian 3D graph of the Vajra model', code: 'Sheet 01', title: 'The map', detail: 'All 350 trees in Obsidian' },
+      { code: 'Sheet 02', title: 'Tree 1, first questions', detail: 'Read straight from the model', panel: { lines: [{ name: 'ATR above 0.23%?', note: 'is the market moving' }, { name: 'Yesterday’s range above 2.11%?', note: 'was it a wild day' }, { name: 'Volume above 0.37× normal?', note: 'is anyone trading' }], tone: 'paper' } },
+      { image: '/timeline/8.webp', fit: 'contain', alt: 'Bar chart of the inputs the model relied on most', code: 'Sheet 03', title: 'What it relied on', detail: 'Feature importance' },
+      { code: 'Sheet 04', title: 'The test', detail: 'Data it had never seen', panel: { big: '16 yrs', small: 'of unseen data, 2003 to 2018, plus a stretch no tuning touched', tone: 'burgundy' } },
+      { code: 'Sheet 05', title: 'Result', detail: 'Too small after realistic costs', panel: { big: 'Small edge', small: 'too small to survive realistic trading costs', tone: 'ink' } }
     ]
   },
   {
@@ -105,9 +107,11 @@ export const PROJECTS: ProjectFile[] = [
     intro: 'My first prediction model, rebuilt properly. It did not beat the baseline, and that taught me more than a win would have.',
     sheets: [
       { code: 'Sheet 01', title: 'The result', detail: 'No real edge', panel: { big: '54.1%', small: 'accuracy vs a 54.4% “always guess no” baseline', tone: 'burgundy' } },
-      { code: 'Sheet 02', title: 'The test', detail: 'Train 3 years, skip 4 days, test 1 month', panel: { big: '133', small: 'unseen test months, 2013 to 2024', tone: 'ink' } },
-      { image: '/timeline/7.webp', alt: 'SHAP summary plot of how each feature pushed predictions', code: 'Sheet 03', title: 'Explaining it', detail: 'SHAP values per feature' },
-      { image: '/timeline/1.webp', alt: 'Aditya as a kid at his desk in front of two monitors of stock charts', code: 'Sheet 04', title: 'Where it started', detail: 'Age 9' }
+      { image: '/timeline/alpha-rolling.webp', fit: 'contain', alt: 'Chart of the model’s accuracy in each unseen test month against the baseline, 2014 to 2024', code: 'Sheet 02', title: 'Every test month', detail: 'Model vs baseline, 133 months' },
+      { code: 'Sheet 03', title: 'The test', detail: 'Train 3 years, skip 4 days, test 1 month', panel: { big: '133', small: 'unseen test months, 2013 to 2024', tone: 'ink' } },
+      { image: '/timeline/alpha-features.webp', fit: 'contain', alt: 'Bar chart of the inputs the rebuilt model relied on most', code: 'Sheet 04', title: 'What it relied on', detail: 'Average importance across windows' },
+      { image: '/timeline/alpha-code.webp', fit: 'contain', alt: 'The original Project Alpha script open in VS Code, around line 1,300', code: 'Sheet 05', title: 'The original code', detail: '1,300+ lines, written at 12–13' },
+      { image: '/timeline/1.webp', alt: 'Aditya as a kid at his desk in front of two monitors of stock charts', code: 'Sheet 06', title: 'Where it started', detail: 'Age 9' }
     ]
   },
   {
@@ -118,11 +122,13 @@ export const PROJECTS: ProjectFile[] = [
     subtitle: 'AI-driven trading strategy',
     line: 'Early stage · paper first',
     footer: 'In development',
-    intro: 'An AI pipeline that turns trade ideas into structured orders and enforces hard risk limits. On paper so far: +$1,196 across 71 tracked trades, priced at real fills.',
+    intro: 'An AI pipeline that turns trade ideas into structured orders and enforces hard risk limits. Paper trading so far: +$1,196 across 71 tracked trades, priced at real market quotes.',
     sheets: [
-      { code: 'Sheet 01', title: 'Model ladder', detail: 'Fast model first, stronger one when needed', panel: { big: 'AI', small: 'fast model, strong model, and a backup', tone: 'burgundy' } },
-      { code: 'Sheet 02', title: 'Risk engine', detail: 'Rules, not gut feeling', panel: { big: 'Stop', small: 'a stop-loss floor on every position, scaled exits', tone: 'ink' } },
-      { image: '/timeline/vixvin-paper.webp', alt: 'VixVin paper-trading results chart, blue line up $1,196 over 71 trades', code: 'Sheet 03', title: 'Paper results', detail: '+$1,196, 71 trades, real fills' }
+      { image: '/timeline/vixvin-paper.webp', fit: 'contain', alt: 'VixVin paper-trading results chart, blue line up $1,196 over 71 trades', code: 'Sheet 01', title: 'Paper results', detail: '+$1,196, 71 trades, real market quotes' },
+      { image: '/timeline/5.webp', fit: 'contain', alt: 'VixVin dashboard in paper mode with the Vajra confidence filter', code: 'Sheet 02', title: 'The dashboard', detail: 'Paper mode, live SPY chart' },
+      { image: '/timeline/vixvin-flow.webp', fit: 'contain', alt: 'Table of options trade data: time, symbol, strike, expiry, side and premium', code: 'Sheet 03', title: 'Research data', detail: 'Options flow data I study' },
+      { code: 'Sheet 04', title: 'Model ladder', detail: 'Fast model first, stronger one when needed', panel: { big: 'AI', small: 'fast model, strong model, and a backup', tone: 'burgundy' } },
+      { code: 'Sheet 05', title: 'Risk', detail: 'Rules, not gut feeling', panel: { big: 'Limits', small: 'hard risk limits on every position', tone: 'ink' } }
     ]
   },
   {
@@ -136,9 +142,11 @@ export const PROJECTS: ProjectFile[] = [
     intro: 'I took 19 famous strategies from finance research and tested them on real data. None held up, and I caught one false positive before it fooled me.',
     sheets: [
       { code: 'Sheet 01', title: 'The test', detail: 'Value, momentum, quality and more', panel: { big: '19', small: 'strategies from published papers', tone: 'burgundy' } },
-      { code: 'Sheet 02', title: 'The result', detail: 'Significance tests, locked holdout', panel: { big: '0', small: 'held up in recent data', tone: 'ink' } },
-      { code: 'Sheet 03', title: 'The catch', detail: 'Survivorship bias and a data bug', panel: { big: 'Size', small: 'looked like a winner, so I checked why, and threw it out', tone: 'paper' } },
-      { code: 'Sheet 04', title: 'The screen', detail: 'More setups, same rules', panel: { big: '317', small: 'more setups screened, 0 passed', tone: 'burgundy' } }
+      { image: '/timeline/papers-tstats.webp', fit: 'contain', alt: 'Bar chart of each published strategy’s t-statistic against the 1.96 bar; none clear it except size, which was thrown out', code: 'Sheet 02', title: 'The scoreboard', detail: 'Each strategy vs the bar for “real”' },
+      { code: 'Sheet 03', title: 'The result', detail: 'Significance tests, locked holdout', panel: { big: '0', small: 'held up in recent data', tone: 'ink' } },
+      { code: 'Sheet 04', title: 'The catch', detail: 'Survivorship bias and a data bug', panel: { big: 'Size', small: 'looked like a winner, so I checked why, and threw it out', tone: 'paper' } },
+      { code: 'Sheet 05', title: 'The screen', detail: 'More setups, same rules', panel: { big: '317', small: 'more setups screened, 0 passed', tone: 'burgundy' } },
+      { code: 'Sheet 06', title: 'The lesson', detail: 'Why copying fails', panel: { big: 'Edges fade', small: 'once published, the market trades them away', tone: 'ink' } }
     ]
   }
 ]

@@ -55,4 +55,20 @@
 .ffl-link:focus-visible{outline:2px solid #641f37;outline-offset:2px}
 
 /* Phones: the sheet code is decoration, so it gives its room to the title and detail */
-@media (max-width:640px){.ffl-code{display:none}.ffl-cap{grid-template-columns:1fr}.ffl-small{font-size:max(12.5px,6.8cqw)}.ffl-lines span{font-size:max(12px,6cqw)}}
+@media (max-width:640px){.ffl-code{display:none}.ffl-cap{grid-template-columns:1fr}.ffl-small{font-size:max(11px,6.4cqw)}.ffl-lines span{font-size:max(12px,6cqw)}}
+
+/* Click an image to see it full screen */
+.ffl-zoom{all:unset;position:absolute;inset:0;cursor:zoom-in;display:block}
+.ffl-zoom img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ffl-zoom:focus-visible{outline:2px solid #641f37;outline-offset:-2px}
+.ffl-contain{background:#f4f0e8}
+.ffl-contain img{object-fit:contain}
+.ffl-lightbox{position:fixed;z-index:400;inset:0;display:grid;place-items:center;padding:clamp(16px,4vw,48px);background:rgba(15,12,14,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);animation:ffl-lb-in .22s ease both;cursor:zoom-out}
+.ffl-lightbox figure{margin:0;max-width:min(1200px,100%);max-height:100%;display:flex;flex-direction:column;gap:12px;cursor:default;animation:ffl-lb-zoom .32s cubic-bezier(.16,1,.3,1) both}
+.ffl-lightbox img{max-width:100%;max-height:calc(100svh - 140px);object-fit:contain;border-radius:6px;background:#f4f0e8;box-shadow:0 30px 80px -20px rgba(0,0,0,.7)}
+.ffl-lightbox figcaption{display:flex;flex-wrap:wrap;gap:6px 12px;color:#f4f0e8;font-size:14px}
+.ffl-lightbox figcaption span{opacity:.75}
+.ffl-lightbox-close{position:fixed;top:16px;right:16px;min-height:40px;padding:0 16px;border:1px solid rgba(244,240,232,.4);border-radius:999px;background:rgba(23,20,22,.6);color:#f4f0e8;font:inherit;font-size:14px;cursor:pointer}
+@keyframes ffl-lb-in{from{opacity:0}}
+@keyframes ffl-lb-zoom{from{opacity:0;transform:scale(.92)}}
+@media (prefers-reduced-motion:reduce){.ffl-lightbox,.ffl-lightbox figure{animation:none}}

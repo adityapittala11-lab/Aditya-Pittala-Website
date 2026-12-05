@@ -1652,3 +1652,10 @@ html.ea-cursor-on textarea {
 .ea-ink-top { clip-path: inset(0 0 50.5% 0); }
 .ea-ink-legs { clip-path: inset(49.5% 0 0 0); filter: url(#ea-ink-legs); }
 :root[data-theme='dark'] .ea-ink-legs { filter: url(#ea-ink-legs-dark); }
+
+/* Phones: a little more breathing room between the nav links and the screen edges */
+@media (max-width: 640px) {
+  .ea-nav {
+    padding-inline: 6px;
+  }
+}

@@ -271,7 +271,7 @@ export function Contact({ links, emails }: { links: Link[]; emails?: { label: st
                 </div>
               ))}
               <div>
-                <dt>Your phone</dt>
+                <dt>Save to your phone</dt>
                 <dd>
                   <SaveContact parts={emails[0].address} />
                 </dd>
