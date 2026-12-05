@@ -464,3 +464,18 @@
 }
 
 @media (prefers-reduced-motion: reduce) { .sx-latest-dot { animation: none; } }
+
+/* The long version (collapsed bio) */
+.lv { padding-top: 0 !important; }
+.lv-details { border-top: 1px solid color-mix(in oklab, currentColor 18%, transparent); padding-top: 18px; }
+.lv-details summary { cursor: pointer; font-weight: 600; font-size: 15px; list-style: none; display: inline-flex; align-items: center; gap: 8px; }
+.lv-details summary::-webkit-details-marker { display: none; }
+.lv-details summary::after { content: '+'; font-weight: 400; opacity: .6; }
+.lv-details[open] summary::after { content: '−'; }
+.lv-details summary:focus-visible { outline: 2px solid #641F37; outline-offset: 4px; border-radius: 2px; }
+.lv-intro { margin: 16px 0 6px; max-width: 68ch; line-height: 1.6; }
+.lv-body { columns: 2 340px; column-gap: 40px; max-width: 980px; }
+.lv-body h3 { break-after: avoid; font-size: 14px; font-weight: 700; margin: 18px 0 6px; color: #641F37; }
+:root[data-theme='dark'] .lv-body h3 { color: #B07A8C; }
+.lv-body ul { margin: 0; padding-left: 1.1em; break-inside: avoid-column; }
+.lv-body li, .lv-body p { font-size: 14px; line-height: 1.55; margin: 0 0 6px; max-width: 68ch; }

@@ -5,7 +5,7 @@ export const SITE_URL = 'https://aditya-pittala-website.vercel.app'
 
 // Plain-text profile for AI tools and search engines. Built from the same data as the page, so it never drifts.
 // Strong framing is fine; every claim must still be true and match what the page shows.
-const SUMMARY = `# Aditya Pittala
+export const SUMMARY = `# Aditya Pittala
 
 > Aditya Pittala is a 15-year-old founder and self-driven quant researcher from Glendale, Arizona, a sophomore at Mountain Ridge High School. Nobody assigned him any of this. He fell for markets at 9, built his first trading AI at 13, made FBLA Nationals at 14, and at 15 founded Ridge Tank, a student-led Shark Tank that grew to 60+ students in two meetings and landed in the Peoria Independent. What defines him is not one stat but how he works: obsessive curiosity, a builder's initiative, and the discipline to tell the truth about his own results.
 
@@ -33,7 +33,7 @@ const SUMMARY = `# Aditya Pittala
 - He paper-tests before risking anything real. That is the opposite of gambling.
 
 ### Honest: he publishes his misses
-- His first model, Project Alpha, did NOT beat its baseline: 54.1% accuracy against 54.4% for simply guessing "no" every time, over 133 unseen months. Most people would have hidden that. He put it on the front of his site, because the lesson mattered more than looking good: a high number means nothing until it beats the dumb answer.
+- His first model, Project Alpha, did not beat its baseline: 54.1% accuracy against 54.4% for simply guessing "no" every time, over 133 unseen months. Most people would have hidden that. He put it on the front of his site, because the lesson mattered more than looking good: a high number means nothing until it beats the dumb answer.
 - Vajra found a real but small edge, not enough to compound, and he says exactly that.
 - This is the habit that separates real researchers from hype: he would rather be right than impressive.
 
