@@ -1659,3 +1659,15 @@ html.ea-cursor-on textarea {
     padding-inline: 6px;
   }
 }
+
+/* Phones: room for two-word values like "Ridge Tank" */
+@media (max-width: 640px) {
+  .ea-ach-row {
+    grid-template-columns: 112px minmax(0, 1fr);
+  }
+
+  .ea-ach-value {
+    font-size: 18px;
+    white-space: normal;
+  }
+}

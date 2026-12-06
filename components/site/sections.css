@@ -347,8 +347,10 @@
   display: none;
   align-items: center;
   gap: 6px;
-  min-height: 44px;
-  padding: 0 18px;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
   border-radius: 999px;
   background: #641f37;
   color: #fbf8f2;
@@ -363,8 +365,8 @@
 }
 
 .sx-float-contact svg {
-  width: 16px;
-  height: 16px;
+  width: 20px;
+  height: 20px;
 }
 
 .sx-float-contact.is-shown {
@@ -514,3 +516,21 @@
 .sx-save-contact:focus-visible { outline: 2px solid #641f37; outline-offset: 3px; }
 :root[data-theme='dark'] .sx-save-contact { border-color: #b07a8c; color: #e8c9d3; }
 :root[data-theme='dark'] .sx-save-contact:hover { background: #b07a8c; color: #171416; }
+
+/* Even spacing: the Ridge Tank section sits closer under the latest-accomplishment bar */
+.sx-latest + .sx-focus {
+  padding-top: clamp(28px, 4vw, 48px);
+}
+
+/* Contact: title on the left, emails with the Ridge Tank link under them on the right */
+@media (min-width: 768px) {
+  .sx-contact-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .sx-contact-row > .sx-contact-links {
+    grid-column: 2;
+  }
+}

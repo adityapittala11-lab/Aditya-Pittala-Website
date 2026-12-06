@@ -72,3 +72,6 @@
 @keyframes ffl-lb-in{from{opacity:0}}
 @keyframes ffl-lb-zoom{from{opacity:0;transform:scale(.92)}}
 @media (prefers-reduced-motion:reduce){.ffl-lightbox,.ffl-lightbox figure{animation:none}}
+
+.ffl-mark.ffl-ap{flex:0 0 auto;width:min(26%,46px);height:auto;opacity:.9}
+@media (max-width:640px){.ffl-lines span{display:none}.ffl-lines b{font-size:max(11px,7cqw)}.ffl-lines{gap:3cqh}}

@@ -127,8 +127,12 @@ function layoutFor(W: number, H: number, n: number) {
   const bcW = fw * (compact ? 0.24 : 0.27)
   const jaw = { x: closed.x + fw - (bcW * 8) / 120, y: closed.y + fh * 0.415 }
   const hintTop = H - vp - HINT_H
+  // on phones the clip rests below the lowest print (or beside the hint), never on top of a caption
+  const lowest = cards.reduce((m, c) => Math.max(m, c.y + ph / 2), closed.y + fh)
   const rest = compact
-    ? { x: W / 2 + fw * 0.3, y: closed.y + fh + (hintTop - closed.y - fh) * 0.52, r: -16 }
+    ? hintTop - lowest > bcW * 0.5
+      ? { x: W / 2 + fw * 0.3, y: lowest + (hintTop - lowest) * 0.5, r: -16 }
+      : { x: W - g - bcW * 0.35, y: hintTop + HINT_H * 0.5, r: -70 }
     : { x: jaw.x + fw * 0.43 + bcW * 0.92, y: closed.y + fh * 0.97, r: 18 }
   const via = compact ? { x: jaw.x + bcW * 0.55, y: jaw.y + (rest.y - jaw.y) * 0.35 } : { x: jaw.x + (rest.x - jaw.x) * 0.85, y: jaw.y }
   return { W, H, compact, g, vp, cy, fw, fh, closed, pw, ph, gap, cards, n, bcW, jaw, rest, via }
@@ -563,34 +567,10 @@ export function FrostedFolderLookbook({
               <div className="ffl-foot">
                 {footer ? <p>{footer}</p> : <span />}
                 {wordmark ? (
-                  <svg className="ffl-mark" viewBox="0 0 300 84" role="img" aria-label={wordmark}>
-                    <defs>
-                      <linearGradient id={uid + "c"} x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0" stopColor="#ffffff" />
-                        <stop offset=".42" stopColor="#cfc5c3" />
-                        <stop offset=".56" stopColor="#fdf9f8" />
-                        <stop offset="1" stopColor="#a8999b" />
-                      </linearGradient>
-                      <filter id={uid + "f"} x="-8%" y="-30%" width="116%" height="160%" colorInterpolationFilters="sRGB">
-                        <feTurbulence type="fractalNoise" baseFrequency="0.016 0.03" numOctaves="2" seed="4" result="n" />
-                        <feDisplacementMap in="SourceGraphic" in2="n" scale="24" xChannelSelector="R" yChannelSelector="G" result="d" />
-                        <feGaussianBlur in="d" stdDeviation="1.5" result="b" />
-                        <feColorMatrix in="b" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 16 -6" result="goo" />
-                        <feGaussianBlur in="goo" stdDeviation="1.6" result="h" />
-                        <feSpecularLighting in="h" surfaceScale="4" specularConstant="1.25" specularExponent="18" lightingColor="#ffffff" result="s">
-                          <feDistantLight ref={lightRef} azimuth="235" elevation="44" />
-                        </feSpecularLighting>
-                        <feComposite in="s" in2="goo" operator="in" result="sp" />
-                        <feComposite in="goo" in2="sp" operator="arithmetic" k1="0" k2="0.78" k3="0.7" k4="0" />
-                      </filter>
-                    </defs>
-                    <text
-                      x="150" y="60" textAnchor="middle" textLength="270" lengthAdjust="spacingAndGlyphs"
-                      fontFamily="'Arial Black','Helvetica Neue',Impact,system-ui,sans-serif" fontWeight="900" fontStyle="italic" fontSize="60"
-                      fill="none" stroke={"url(#" + uid + "c)"} strokeWidth="4.6" strokeLinejoin="round" filter={"url(#" + uid + "f)"}
-                    >
-                      {wordmark}
-                    </text>
+                  <svg className="ffl-mark ffl-ap" viewBox="60 48 540 210" role="img" aria-label={wordmark}>
+                    {/* Aditya's AP mark: chevron A and slanted P */}
+                    <path fill="#f4f0e8" fillRule="evenodd" d="M72,246 L243,58 L414,246 L356,246 L243,121 L130,246 Z M231,187 H277 L307,220 H201 Z" />
+                    <path fill="#c9919f" fillRule="evenodd" d="M323.7,62 H535 A61.5,61.5 0 0 1 535,185 H425 V234.3 L342.9,144 H528 A20.5,20.5 0 0 0 528,103 H361 Z" />
                   </svg>
                 ) : null}
               </div>

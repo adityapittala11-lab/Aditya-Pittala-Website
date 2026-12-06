@@ -7,7 +7,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { domAnimation, LazyMotion, m, useInView } from 'motion/react'
-import { ArrowUpRightIcon } from 'lucide-react'
+import { ArrowUpRightIcon, MailIcon } from 'lucide-react'
 import FrostedFolderLookbook from '@/components/ui/frosted-folder-lookbook'
 import { Letters, useT } from '@/components/site/timelines'
 import type { ProjectFile } from '@/lib/site-content'
@@ -339,6 +339,7 @@ export function FloatingContact() {
   // Shown only when it can't cover what you're reading: hidden while scrolling down (reading), back when scrolling up (looking for something)
   useEffect(() => {
     let lastY = window.scrollY
+    let idle = 0
     const allowed = () => {
       const contact = document.getElementById('contact')
       const nearContact = contact ? contact.getBoundingClientRect().top < window.innerHeight : false
@@ -351,19 +352,25 @@ export function FloatingContact() {
       const up = y < lastY - 4
       lastY = y
       if (down) setShow(false)
-      else if (up) setShow(allowed())
+      else if (up) {
+        setShow(allowed())
+        window.clearTimeout(idle)
+        idle = window.setTimeout(() => setShow(false), 2500)
+      }
     }
 
     setShow(false)
     window.addEventListener('scroll', onScroll, { passive: true })
 
-    return () => window.removeEventListener('scroll', onScroll)
+    return () => {
+      window.clearTimeout(idle)
+      window.removeEventListener('scroll', onScroll)
+    }
   }, [])
 
   return (
-    <a href='#contact' className={`sx-float-contact${show ? ' is-shown' : ''}`} aria-hidden={!show} tabIndex={show ? 0 : -1}>
-      Contact
-      <ArrowUpRightIcon aria-hidden strokeWidth={2} />
+    <a href='#contact' className={`sx-float-contact${show ? ' is-shown' : ''}`} aria-hidden={!show} tabIndex={show ? 0 : -1} aria-label='Contact'>
+      <MailIcon aria-hidden strokeWidth={2} />
     </a>
   )
 }
