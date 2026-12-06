@@ -75,3 +75,6 @@
 
 .ffl-mark.ffl-ap{flex:0 0 auto;width:min(26%,46px);height:auto;opacity:.9}
 @media (max-width:640px){.ffl-lines span{display:none}.ffl-lines b{font-size:max(11px,7cqw)}.ffl-lines{gap:3cqh}}
+/* Show every photo whole inside its print (letterboxed on the print's paper), never cropped */
+.ffl-zoom{background:#efe9df}
+.ffl-zoom img,.ffl-photo .ffl-zoom img{object-fit:contain !important}
